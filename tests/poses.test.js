@@ -18,3 +18,10 @@ test('normal and thrust reach derived from front of corresponding active frame',
 test('long painted shafts exceed standing eye to foot length',()=>{for(let id of ['guan','zhao','zhang','boss'])for(let i of [0,1,2,3,4,5,6,7])assert.ok(P.frames[id][i].gear > -1.3*P.frames[id][0].face[1]);});
 test('ground props remain registered throughout the entire camera travel',()=>{for(let c=0;c<=1220;c+=.25)near(S.project(770,c)-S.project(-12,c),782);let p=['far','mid','ground','near'].map(l=>S.project(0,100,l));assert.deepEqual(p,[-15,-49,-100,-132]);});
 test('camera tracks during locked encounters, independent of body scale',()=>{let g=K.create();for(let i=0;i<32;i++)K.tick(g,{x:1});assert.equal(g.locked,true);assert.ok(g.cam>22&&g.cam<40);});
+test('Guan Yu is visibly taller in every grounded stride and retains a proportionate head',()=>{
+ const v=P.frames.guan;
+ for(let j=0;j<4;j++){
+  for(let id of ['zhao','zhang'])assert.ok(-v[j].face[1]+P.frames[id][j].face[1]>=20);
+ }
+ near(-v[0].face[1],152);assert.ok(v[0].head<=22);assert.ok(v[0].trunk>56);
+});

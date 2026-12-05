@@ -2,7 +2,7 @@
 
 原创中文横版街机战役，独立实现，开发中。当前可从虎牢关一路打到赤壁，也可以单独进入章节。尚未达到原作保真与正式发行门槛。与 Capcom 无关联。
 
-[角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
+[三将身高对照](docs/roles/heights.jpg) · [角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
 
 [下载静态开发包](dist/3K-Warriors.zip) · [验收记录](docs/qa/README.md) · [研究证据](docs/research/README.md) · [机制和参数](docs/design.md)
 

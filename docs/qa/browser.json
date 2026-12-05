@@ -1,8 +1,9 @@
 {
-  "zip": "8091ac2b9538eef504ab7c6d9bc6ba9715f2ac19080b5386841ba02722159321",
+  "zip": "c4ca3f24fe1d9a5c5dd9bdcf8fd99240f6ab1b2ed380ed7183aee88dee9c435b",
   "errors": [],
   "external": [],
   "checks": [
+    "Guan Yu and Zhao Yun share baseline and comparison viewport",
     "all 128 poses in review, play, pause, guide lines and exit",
     "codex, selection, guide, settings persist",
     "offline reload, move, pause freezes, exit and resume",
@@ -29,53 +30,53 @@
     {
       "stage": 1,
       "state": "won",
-      "score": 6220,
-      "t": 1587,
+      "score": 6715,
+      "t": 1467,
       "kills": 13,
-      "hp": 30,
+      "hp": 85,
       "save": {
         "hero": 0,
         "stage": 2,
-        "score": 6220,
+        "score": 6715,
         "from": 0
       }
     },
     {
       "stage": 2,
       "state": "won",
-      "score": 10510,
-      "t": 2367,
+      "score": 10825,
+      "t": 2547,
       "kills": 14,
-      "hp": 48,
+      "hp": 14,
       "save": null
     }
   ],
   "browser": "158.0.8127.108",
   "phone": {
     "draws": 181,
-    "drawCallsPerSecond": 60.33735582372159,
-    "drawCpuP95Ms": 0.30000000074505806,
+    "drawCallsPerSecond": 60.33534451148371,
+    "drawCpuP95Ms": 0.30000000447034836,
     "samples": 180,
-    "meanRafHz": 60.00400026668445,
+    "meanRafHz": 60.002000066668884,
     "p95Ms": 16.799999999999727,
     "maxMs": 16.800000000000182
   },
   "landscape": {
     "draws": 181,
-    "drawCallsPerSecond": 60.33735582372159,
-    "drawCpuP95Ms": 0.3999999985098839,
+    "drawCallsPerSecond": 60.33534451148371,
+    "drawCpuP95Ms": 0.30000000447034836,
     "samples": 180,
-    "meanRafHz": 60.00400026668445,
+    "meanRafHz": 60.002000066668884,
     "p95Ms": 16.700000000000273,
-    "maxMs": 16.800000000000182
+    "maxMs": 16.800000000000068
   },
   "android": {
     "draws": 181,
-    "drawCallsPerSecond": 60.335344511483726,
-    "drawCpuP95Ms": 0.4000000022351742,
+    "drawCallsPerSecond": 60.33534451148371,
+    "drawCpuP95Ms": 0.30000000447034836,
     "samples": 180,
-    "meanRafHz": 60.0020000666689,
-    "p95Ms": 16.799999999999955,
+    "meanRafHz": 60.002000066668884,
+    "p95Ms": 16.799999999999727,
     "maxMs": 16.800000000000182
   }
 }

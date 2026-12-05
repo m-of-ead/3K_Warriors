@@ -1,7 +1,7 @@
 {
-  "sha256": "8091ac2b9538eef504ab7c6d9bc6ba9715f2ac19080b5386841ba02722159321",
-  "compressed": 6969007,
-  "expanded": 7019701,
+  "sha256": "c4ca3f24fe1d9a5c5dd9bdcf8fd99240f6ab1b2ed380ed7183aee88dee9c435b",
+  "compressed": 7018815,
+  "expanded": 7070586,
   "files": {
     "ASSETS.txt": {
       "size": 647,
@@ -44,16 +44,16 @@
       "sha256": "6f1abf8368ae18a66b5190a4806b66e6e61d12fa286f383b6734501b7c3b7168"
     },
     "assets/guan-detail.webp": {
-      "size": 207762,
-      "sha256": "eeb77b89025f1d1787549b88a26f1b519a9b6d8968c5769d0579cd166f03d390"
+      "size": 219704,
+      "sha256": "7a1b1938f8f3bdb009dab887ee97aa5fa7c2da0d135f98bc773b2bbdf6b39f09"
     },
     "assets/guan-stand.webp": {
-      "size": 35080,
-      "sha256": "9a2015d9c28f6b51abf63f116c8752a5b9611983a08d787f6eec67fc08056772"
+      "size": 33510,
+      "sha256": "4a5445cb70eede9587d1de773b2f5b16a3c71ffb2efaf65bffc897295cefa695"
     },
     "assets/guan.webp": {
-      "size": 403132,
-      "sha256": "38b2059f6775ca7629ce2eff4de5d60718a53f2a012fd8c3cd0d4fd2ca1869be"
+      "size": 402330,
+      "sha256": "b11ec473ae39093b4e8a1c684ac6af2cd3bf2577f00516de61c6925136ccb4ee"
     },
     "assets/guard.webp": {
       "size": 250788,
@@ -72,8 +72,8 @@
       "sha256": "a555591b493153452450a545d6fdfc399084af56efd487d52e12580a6db48ae8"
     },
     "assets/rider.webp": {
-      "size": 158242,
-      "sha256": "a5fefca3b0813b89bef5729738a3b3dcbb9636ba94bbd24533070dfe5f50abda"
+      "size": 200258,
+      "sha256": "19b9e2df925533547abffc9aad2c64e9b9b8c13637cac8b79039d2ba3ffaffd6"
     },
     "assets/scene0.webp": {
       "size": 467332,
@@ -104,16 +104,16 @@
       "sha256": "44b5afd364ff8241949ea8537a24fcc98d693d3a37e9584951ae388e5bbee65e"
     },
     "assets/zhang-stand.webp": {
-      "size": 43204,
-      "sha256": "9742cd03ba456fb5e70b36d759e97bb367fdbf49f55c8834504775c4e8079b69"
+      "size": 41510,
+      "sha256": "7d98c2f259280094222d5049f9304fa51c4734f5da0a6220d46b0c71e4229aeb"
     },
     "assets/zhang.webp": {
       "size": 464670,
       "sha256": "4a1c0ea56faacffe7af57f9c970123702cb5e520277ab610a2fd257416e84362"
     },
     "assets/zhao-stand.webp": {
-      "size": 29974,
-      "sha256": "68b524597b7a527c8a80f5a6d6e3e2eb973b921f22899f4f5634384063f82e87"
+      "size": 30114,
+      "sha256": "192c33af61ca472f9438e49aba0cbf1e0f826f09dfb4e7b9f8843ecc0d8efc75"
     },
     "assets/zhao.webp": {
       "size": 352214,
@@ -140,8 +140,8 @@
       "sha256": "426e2c176f6c047da003c2bd5053a94c3f12e91729959bddb7acee07a35147e9"
     },
     "src/poses.js": {
-      "size": 24191,
-      "sha256": "4f78d124fe609e6e4afc85282b49118431308632792870c943b980d68e876b81"
+      "size": 24203,
+      "sha256": "a8641f8c16744e2bbd3016e0cc693f0a6d3b83450960979952cc3889765e661b"
     },
     "src/rects.js": {
       "size": 147,
@@ -152,16 +152,16 @@
       "sha256": "a6b470dc7eb095f2c276362c449e8bb98bfc1c6cf2a70d33d8565530d02b6bbc"
     },
     "src/review.js": {
-      "size": 5395,
-      "sha256": "4ad396a6291f166b2043a50ca7d75ee1d48579dc9400eac648727a807780bc34"
+      "size": 6069,
+      "sha256": "d626b8f2549e0efcbcc1a0e223c143a2d0c3db78119b31efdae3bb70fa3444db"
     },
     "src/staging.js": {
       "size": 2965,
       "sha256": "b43c8375c73b3eb9632445ba3561c88ea46e63f42a831d18cb8c2334df11a0e8"
     },
     "src/style.css": {
-      "size": 12762,
-      "sha256": "5c2499d08fa55db691bd5d3c5b152d40b6c3c3da6d3606f2fec83bf451c941e6"
+      "size": 12929,
+      "sha256": "f84e07fe5bd86b5284f53bc863ba6519f8822ee53f940a37690e4a16f585c91e"
     },
     "LICENSE.txt": {
       "size": 1081,
@@ -169,7 +169,7 @@
     },
     "sw.js": {
       "size": 1593,
-      "sha256": "2a8b1e95d007de71efa8219a500c67b5a433e38da0508ef0d947b1642394a3de"
+      "sha256": "4ca28c7c9324c4646588930fa012d03f3ed237578d3c1d943be0e2588e380764"
     }
   }
 }

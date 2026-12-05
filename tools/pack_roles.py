@@ -47,7 +47,11 @@ def build():
    q=p.resize(size,F);items.append(q)
    meta.update(origin=[root*s,floor*s],preview=[w,h],source=list(src))
    data.append({k:rounded(v) for k,v in meta.items()})
-   if i==0 and id in ('guan','zhao','zhang'):q.save(D/(id+'-stand.webp'),quality=89)
+   if i==0 and id in ('guan','zhao','zhang'):
+    # Same portrait artboard and sole baseline in both codex and pick screen.
+    card=Image.new('RGBA',(462,275))
+    card.paste(q,(round(116*DENSITY-root*s*DENSITY),round(174*DENSITY-floor*s*DENSITY)))
+    card.save(D/(id+'-stand.webp'),quality=89)
   frames[id]=pack(id,items,data,DENSITY,2 if id in ['rider','horse','guan-detail'] else 3)
  for id in ['scenery-mid','scenery-near']:
   master(id);ps=poses(id)
