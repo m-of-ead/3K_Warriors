@@ -1,0 +1,112 @@
+{
+  "from": "c2972b1222ee5f08064e8aa365e3feeb59f4fbed",
+  "zip": "8091ac2b9538eef504ab7c6d9bc6ba9715f2ac19080b5386841ba02722159321",
+  "camera": 100,
+  "method": "minimum per-channel mean absolute error over horizontal pixel shifts on 960 x 480 Chromium render",
+  "passes": {
+    "before": {
+      "far": {
+        "roi": [
+          440,
+          133,
+          102,
+          39
+        ],
+        "shift": 15,
+        "mae": 0
+      },
+      "mid": {
+        "roi": [
+          890,
+          244,
+          48,
+          11
+        ],
+        "shift": 15,
+        "mae": 6.92
+      },
+      "road": {
+        "roi": [
+          400,
+          355,
+          77,
+          41
+        ],
+        "shift": 15,
+        "mae": 0
+      },
+      "crate": {
+        "roi": [
+          655,
+          346,
+          30,
+          23
+        ],
+        "shift": 100,
+        "mae": 0.15
+      },
+      "near": {
+        "roi": [
+          917,
+          422,
+          15,
+          10
+        ],
+        "shift": 15,
+        "mae": 0
+      }
+    },
+    "after": {
+      "far": {
+        "roi": [
+          440,
+          133,
+          102,
+          39
+        ],
+        "shift": 15,
+        "mae": 0
+      },
+      "mid": {
+        "roi": [
+          890,
+          244,
+          48,
+          11
+        ],
+        "shift": 49,
+        "mae": 2.3
+      },
+      "road": {
+        "roi": [
+          400,
+          355,
+          77,
+          41
+        ],
+        "shift": 100,
+        "mae": 0
+      },
+      "crate": {
+        "roi": [
+          655,
+          346,
+          30,
+          23
+        ],
+        "shift": 100,
+        "mae": 0
+      },
+      "near": {
+        "roi": [
+          917,
+          422,
+          15,
+          10
+        ],
+        "shift": 132,
+        "mae": 0.18
+      }
+    }
+  }
+}

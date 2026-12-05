@@ -9,7 +9,7 @@ for row,id in enumerate(['pixel','guan']):
    sprite=sheet.crop((int(x0*sheet.width),0,int(x1*sheet.width),sheet.height))
   else:
    import json
-   rect=json.loads(open('src/rects.js').read().split('=')[1].strip().rstrip(';'))['guan'][[0,1,5][j]]
+   rect=json.loads(open('src/poses.js').read().split('const Poses=')[1].split(';')[0])['frames']['guan'][[0,1,5][j]]['crop']
    x,y,w,h=rect;sprite=Image.open('assets/guan.webp').crop((x,y,x+w,y+h))
   sprite=sprite.crop(sprite.getbbox());sprite.thumbnail((215,143 if j!=2 else 116),Image.Resampling.LANCZOS)
   bg=Image.open('assets/scene0.webp').resize((504,210)).crop((60,0,380,210))

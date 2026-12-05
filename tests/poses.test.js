@@ -1,0 +1,20 @@
+const test=require('node:test'),assert=require('node:assert/strict'),K=require('../src/engine'),P=require('../src/poses'),S=require('../src/staging');
+const ids=S.cast.slice(0,9).map(x=>x[0]),near=(a,b,t=.02)=>assert.ok(Math.abs(a-b)<=t,JSON.stringify([a,b,t]));
+for(let id of ids)test('body scale and floor '+id,()=>{
+ let m=P.frames[id];assert.equal(m.length,12);
+ for(let [i,v] of m.entries()){
+  near(v.trunk/m[0].trunk,1,.10);near(v.head/m[0].head,1,.10);
+  if(i<4)near(v.face[1],m[0].face[1],2.01);
+  if(i!==8&&i!==10)near(v.origin[1],v.crop[3]/P.density,2.4);
+ }
+});
+test('rider and foot share a body reference',()=>{for(let m of [...P.frames.rider,...P.frames['guan-detail']]){near(m.trunk/P.frames.guan[0].trunk,1,.10);near(m.head/P.frames.guan[0].head,1,.10)}});
+test('every horse keeps its trunk length and seat aligns with every rider frame',()=>{
+ for(let i=0;i<8;i++){let m=P.frames.horse[i];near(Math.hypot(m.croup[0]-m.withers[0],m.croup[1]-m.withers[1]),82);
+ for(let j=0;j<6;j++){let [horse,rider]=S.mounted(i,j),seat=P.frames.rider[j].origin;assert.deepEqual(horse,S.mounted(i)[0]);near(rider.x+seat[0],m.seat[0]);near(rider.y+seat[1],m.seat[1]);}}
+});
+test('unmount and mount transfer the actual same horse position and direction',()=>{let g=K.create();g.p.face=-1;K.tick(g,{b:true,y:1});let horse=g.items.find(o=>o.id==='horse');assert.equal(horse.face,-1);let [x,y]=[horse.x,horse.y];for(let i=0;i<50;i++)K.tick(g);K.tick(g,{a:true});assert.equal(g.p.x,x);assert.equal(g.p.y,y);assert.equal(g.p.face,-1);assert.ok(g.p.mount);});
+test('normal and thrust reach derived from front of corresponding active frame',()=>{for(let h=0;h<3;h++)for(let chain of [0,1,2]){let a=K.move(h,'normal',chain);let f=S.plan({id:K.heroes[h].id,hp:100,attack:{...a,t:a.startup+1}})[0];near(f.x+f.w,a.reach,1.1);assert.ok(K.touches({x:0,y:0,face:1},{x:a.reach,y:0},a));assert.ok(!K.touches({x:0,y:0,face:1},{x:a.reach+1,y:0},a));}});
+test('long painted shafts exceed standing eye to foot length',()=>{for(let id of ['guan','zhao','zhang','boss'])for(let i of [0,1,2,3,4,5,6,7])assert.ok(P.frames[id][i].gear > -1.3*P.frames[id][0].face[1]);});
+test('ground props remain registered throughout the entire camera travel',()=>{for(let c=0;c<=1220;c+=.25)near(S.project(770,c)-S.project(-12,c),782);let p=['far','mid','ground','near'].map(l=>S.project(0,100,l));assert.deepEqual(p,[-15,-49,-100,-132]);});
+test('camera tracks during locked encounters, independent of body scale',()=>{let g=K.create();for(let i=0;i<32;i++)K.tick(g,{x:1});assert.equal(g.locked,true);assert.ok(g.cam>22&&g.cam<40);});

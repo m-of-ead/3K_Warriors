@@ -1,0 +1,49 @@
+// In-game pose review. Uses the combat compositor and the exact packaged atlas.
+(()=>{
+const rows=StageArt.cast,open=document.createElement('button');open.className='secondary review-open';open.textContent='逐帧校阅 →';$('#roster .heading').append(open);
+const pane=document.createElement('section');pane.id='studio';pane.hidden=true;$('#roster').append(pane);
+pane.innerHTML='<div class="studio-top"><small>POSE STUDY　/　动作校阅</small><button class="secondary" id="studio-close">返回图鉴</button></div><div class="studio-layout"><div class="roster-list" aria-label="角色名单"></div><div class="bench"><small id="class-name"></small><h2 id="model-name"></h2><div class="twins"><figure><figcaption>基准姿势</figcaption><canvas id="neutral" width="500" height="315" aria-label="基准姿势"></canvas></figure><figure><figcaption id="action-name"></figcaption><canvas id="pose" width="500" height="315" aria-label="当前动作"></canvas></figure></div><div id="pose-buttons"></div><div class="transport"><button class="secondary" id="cycle">连播</button><label><input type="checkbox" id="lines" checked> 标定线</label><output id="metrics"></output></div><p>朱红线为落脚基准，金色标记为面部与腰带。战马标示马背与鞍点。左右共用相同画幅与比例。</p><p>按姿势逐张查看，连播用于检查尺寸变化。实战节奏以战场为准。</p></div></div><p class="pending">目标名册　/　黄忠、魏延尚未制作。</p>';
+let selected='guan',i=0,frames=[],gen=0,images={},timer=null;
+for(let [id,n,cat] of rows){let b=document.createElement('button');b.dataset.model=id;b.innerHTML='<span>'+n+'</span><small>'+cat+'</small>';b.onclick=()=>choose(id);$('.roster-list').append(b)}
+let grid=$('#roster .grid');
+function stop(){clearInterval(timer);timer=null;$('#cycle').textContent='连播';$('#cycle').setAttribute('aria-pressed','false')}
+function leave(){stop();gen++;pane.hidden=true;grid.hidden=false;open.hidden=false;images={}}
+open.onclick=()=>{pane.hidden=false;grid.hidden=true;open.hidden=true;choose(selected);$('#studio-close').focus()};
+$('#studio-close').onclick=()=>{leave();open.focus()};$$('[data-page]').forEach(b=>b.addEventListener('click',leave));document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pane.hidden&&page==='roster'&&!modal.open){e.preventDefault();e.stopPropagation();leave();open.focus()}},true);
+function line(c,x,y,X,Y,col){c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function dot(c,x,y){c.strokeStyle='#ffcd63';c.lineWidth=1.5;c.beginPath();c.arc(x,y,3,0,2*Math.PI);c.stroke()}
+function paint(canvas,id,n){
+ let c=canvas.getContext('2d'),x=190,y=273;
+ c.clearRect(0,0,canvas.width,canvas.height);
+ let parts=id==='rider'?StageArt.mounted(n===5?7:n===1?1:0,n):[StageArt.part(id,n)];
+ StageArt.paint(c,images,parts,x,y,1);
+ if(!$('#lines').checked)return;
+ c.lineWidth=1;c.setLineDash([6,5]);line(c,0,y,500,y,'#ff795b');line(c,x,17,x,294,'#eed7ab70');c.setLineDash([]);
+ for(let part of parts){
+  let m=Poses.frames[part.id][part.i],X=x+part.x+m.origin[0],Y=y+part.y+m.origin[1];
+  let a=m.face||m.croup,b=m.belt||m.withers;
+  line(c,X+a[0],Y+a[1],X+b[0],Y+b[1],'#ffcf70');for(let v of [a,b,m.seat].filter(Boolean))dot(c,X+v[0],Y+v[1]);
+ }
+}
+function draw(v){
+ if(!frames.length)return;i=v;let [id,n]=frames[i],m=Poses.frames[id][n];
+ $('#action-name').textContent=String(i+1).padStart(2,'0')+'　/　'+StageArt.name(id,n);
+ $('#metrics').textContent=(m.barrel?'马背基准 '+m.barrel:'面腰距约 '+Math.round(m.trunk))+' px';
+ paint($('#neutral'),selected,0);paint($('#pose'),id,n);
+ $$('#pose-buttons button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+}
+async function choose(key){
+ stop();let token=++gen;selected=key;frames=[];$('#pose-buttons').replaceChildren();
+ $('#studio').setAttribute('aria-busy','true');$('#metrics').textContent='载入中…';
+ let ids=[selected];if(selected==='guan')ids.push('guan-detail');
+ try{let next={};await Promise.all([...ids,...(selected==='rider'?['horse']:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
+ let [,name,group,gear]=rows.find(a=>a[0]===key);$('#model-name').textContent=name+' · '+gear;$('#class-name').textContent=group+'　/　'+key.toUpperCase();$$('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===key));
+ for(let id of ids)for(let j=0;j<Poses.frames[id].length;j++){let index=frames.length;frames.push([id,j]);let b=document.createElement('button');b.textContent=StageArt.name(id,j);b.onclick=()=>{stop();draw(index)};$('#pose-buttons').append(b)}
+ draw(0);
+ }catch{if(token===gen)$('#metrics').textContent='图集载入失败，可重新选择角色。'}finally{if(token===gen)$('#studio').setAttribute('aria-busy','false')}
+}
+$('#cycle').onclick=()=>{if(timer){stop();return}if(!frames.length)return;$('#cycle').textContent='暂停';$('#cycle').setAttribute('aria-pressed','true');timer=setInterval(()=>{if(page!=='roster'||pane.hidden||!frames.length)return stop();draw((i+1)%frames.length)},300)};
+$('#lines').onchange=()=>draw(i);
+})();
+if(new URLSearchParams(location.search).get('review')==='1'){show('roster');$('.review-open').click()}

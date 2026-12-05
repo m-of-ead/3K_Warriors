@@ -3,13 +3,13 @@ const run=(g,n,u={})=>{for(let i=0;i<n;i++)K.tick(g,u)};
 function fixture(x=75,y=0){let g=K.create(),e=g.enemies[0];g.enemies=[e];g.p.mount=0;Object.assign(e,{x:g.p.x+x,y:g.p.y+y,stun:1000,hp:500,max:500});return [g,e]}
 test('startup 7, first damage on tick 8, one hit per target',()=>{let [g,e]=fixture();run(g,7,{a:true});assert.equal(e.hp,500);K.tick(g);assert.equal(e.hp,484);run(g,22);assert.equal(e.hp,484)});
 test('hitstop holds poses and buffers input',()=>{let [g]=fixture();run(g,8,{a:true});let t=g.p.attack.t;run(g,4,{aPress:true});assert.equal(g.p.attack.t,t);run(g,10);assert.equal(g.p.attack.chain,1)});
-test('lane, facing and range exclusion',()=>{for(let [x,y] of [[60,28],[-30,0],[130,0]]){let [g,e]=fixture(x,y);run(g,14,{a:true});assert.equal(e.hp,500)}});
+test('lane, facing and range exclusion',()=>{for(let [x,y] of [[60,28],[-30,0],[K.move(0,"normal").reach+20,0]]){let [g,e]=fixture(x,y);run(g,14,{a:true});assert.equal(e.hp,500)}});
 test('contacts on depth boundary',()=>{let [g,e]=fixture(60,27);run(g,8,{a:true});assert.equal(e.hp,484)});
 test('combo chords and resource cost',()=>{let [g]=fixture();K.tick(g,{a:true,b:true});assert.equal(g.p.attack.type,'special');assert.equal(g.p.qi,15);run(g,60);K.tick(g,{s:true});assert.equal(g.p.attack,null)});
 test('jump → air strike → landing',()=>{let [g]=fixture();K.tick(g,{b:true});K.tick(g,{a:true});assert.equal(g.p.attack.type,'air');run(g,60);assert.equal(g.p.z,0)});
 test('double tap rush',()=>{let [g]=fixture();K.tick(g,{x:1});K.tick(g);K.tick(g,{x:1,a:true});assert.equal(g.p.attack.type,'rush')});
 test('throw transfers enemy behind player',()=>{let [g,e]=fixture(19);run(g,10,{x:1,a:true});assert.equal(g.p.attack.type,'throw');assert.ok(e.x<g.p.x)});
-test('mount and dismount',()=>{let [g]=fixture();g.p.x=895;K.tick(g,{a:true});assert.ok(g.p.mount);K.tick(g,{b:true,y:1});assert.equal(g.p.mount,0)});
+test('mount and dismount',()=>{let [g]=fixture();g.p.x=895;g.items.push({id:"horse",x:895,y:375});K.tick(g,{a:true});assert.ok(g.p.mount);K.tick(g,{b:true,y:1});assert.equal(g.p.mount,0)});
 test('break crate and recover',()=>{let [g]=fixture();g.items=[{id:'crate',x:g.p.x+25,y:g.p.y}];g.p.hp=10;run(g,9,{a:true});assert.equal(g.p.hp,42)});
 test('two arrows cannot deal double damage during invulnerability',()=>{let [g]=fixture();g.shots=Array.from({length:2},()=>({x:210,y:375,ttl:10,dir:1}));K.tick(g);assert.equal(g.p.hp,122)});
 test('encounter gate and walk bounds',()=>{let [g]=fixture();run(g,400,{x:1,y:1});assert.equal(g.zone,0);assert.equal(g.p.y,440);assert.equal(g.p.x,900)});

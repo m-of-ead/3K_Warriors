@@ -2,6 +2,8 @@
 
 原创中文横版街机战役，独立实现，开发中。当前可从虎牢关一路打到赤壁，也可以单独进入章节。尚未达到原作保真与正式发行门槛。与 Capcom 无关联。
 
+[角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
+
 [下载静态开发包](dist/3K-Warriors.zip) · [验收记录](docs/qa/README.md) · [研究证据](docs/research/README.md) · [机制和参数](docs/design.md)
 
 ![战役大厅](docs/qa/lobby.jpg)
@@ -14,7 +16,7 @@
 
 ## 复现
 
-- Node 20+ 运行 `node --test tests/engine.test.js`。游戏本身没有 npm 依赖。
+- Node 20+ 运行 `node --test tests/*.test.js`。游戏本身没有 npm 依赖。
 - Python 3.8+ 运行 `python3 tools/build.py` 生成 ZIP、逐文件校验清单和服务工作线程。保留目录结构部署，勿单独复制 HTML。
 - 浏览器测试需 Playwright、Chrome 和 Playwright 的 ffmpeg。用 `npm install --no-save playwright@1.62.1` 和 `npx playwright install ffmpeg` 准备环境，运行 `node tests/browser.cjs`。可设置 CHROME_BIN 指定 Chromium，SKIP_VIDEO=1 跳过录像。
 - 美术母版在 art/，提示词见 art/prompts.json。用 Pillow 运行 `python3 tools/art.py` 重新打包图集，然后重新构建及测试。PNG 生成原件仅在初始工作区保留，仓库保存全尺寸 WebP 母版。

@@ -1,8 +1,9 @@
 {
-  "zip": "dbc1be93fb954696fa2b37e002aa4a3cfeca0ffe1834b8b5a611e03b90f4180b",
+  "zip": "8091ac2b9538eef504ab7c6d9bc6ba9715f2ac19080b5386841ba02722159321",
   "errors": [],
   "external": [],
   "checks": [
+    "all 128 poses in review, play, pause, guide lines and exit",
     "codex, selection, guide, settings persist",
     "offline reload, move, pause freezes, exit and resume",
     "offline three chapters, three bosses, save transitions, victory, replay, defeat, retry",
@@ -14,38 +15,38 @@
     {
       "stage": 0,
       "state": "won",
-      "score": 3520,
-      "t": 1462,
+      "score": 2850,
+      "t": 1366,
       "kills": 10,
-      "hp": 130,
+      "hp": 82,
       "save": {
         "hero": 0,
         "stage": 1,
-        "score": 3520,
+        "score": 2850,
         "from": 0
       }
     },
     {
       "stage": 1,
       "state": "won",
-      "score": 7240,
-      "t": 1825,
+      "score": 6220,
+      "t": 1587,
       "kills": 13,
-      "hp": 44,
+      "hp": 30,
       "save": {
         "hero": 0,
         "stage": 2,
-        "score": 7240,
+        "score": 6220,
         "from": 0
       }
     },
     {
       "stage": 2,
       "state": "won",
-      "score": 11650,
-      "t": 2035,
+      "score": 10510,
+      "t": 2367,
       "kills": 14,
-      "hp": 72,
+      "hp": 48,
       "save": null
     }
   ],
@@ -56,25 +57,25 @@
     "drawCpuP95Ms": 0.30000000074505806,
     "samples": 180,
     "meanRafHz": 60.00400026668445,
-    "p95Ms": 16.700000000000273,
+    "p95Ms": 16.799999999999727,
     "maxMs": 16.800000000000182
   },
   "landscape": {
     "draws": 181,
-    "drawCallsPerSecond": 60.335344511483726,
-    "drawCpuP95Ms": 0.29999999701976776,
+    "drawCallsPerSecond": 60.33735582372159,
+    "drawCpuP95Ms": 0.3999999985098839,
     "samples": 180,
-    "meanRafHz": 60.0020000666689,
-    "p95Ms": 16.799999999999727,
+    "meanRafHz": 60.00400026668445,
+    "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   },
   "android": {
     "draws": 181,
-    "drawCallsPerSecond": 59.67492004879497,
-    "drawCpuP95Ms": 0.30000000074505806,
+    "drawCallsPerSecond": 60.335344511483726,
+    "drawCpuP95Ms": 0.4000000022351742,
     "samples": 180,
-    "meanRafHz": 59.345224357917644,
-    "p95Ms": 16.799999999999727,
-    "maxMs": 50
+    "meanRafHz": 60.0020000666689,
+    "p95Ms": 16.799999999999955,
+    "maxMs": 16.800000000000182
   }
 }
