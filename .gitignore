@@ -1,0 +1,12 @@
+.research-tools/
+node_modules/
+art/*.png
+.DS_Store
+*.rom
+*.bin
+*.7z
+*.zip
+!dist/3K-Warriors.zip
+private/
+__pycache__/
+docs/brief/

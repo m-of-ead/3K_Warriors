@@ -1,0 +1,73 @@
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const paths={flag:'M5 21V3m0 2c5-4 8 3 15-1l-1 10c-6 2-9-4-14 0',book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-8-1-10 1v14',pad:'M7 7h10q3 0 4 5l1 5q0 4-4 1l-3-2H9l-3 2q-4 3-4-1l1-5q1-5 4-5m0 3v5m-2-2.5h4m7-1h.6m2 2h.6',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',sound:'M3 10h4l5-5v14l-5-5H3zm13-2q4 4 0 8m2-11q7 7 0 14',mute:'M3 10h4l5-5v14l-5-5H3zm13 0 5 5m0-5-5 5',play:'M5 3 20 12 5 21Z',arrow:'M3 12h17m-6-6 6 6-6 6',cab:'M6 2h13l-2 11 1 8H4v-8l3-3zm2 3h8l-1 5H9zm-4 10h12'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>';
+$$('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));for(let i=0;i<4;i++)$('.hero').insertAdjacentHTML('beforeend','<b class="corner" style="'+(i>1?'bottom':'top')+':4px;'+(i===1||i===2?'right':'left')+':4px;transform:rotate('+i*90+'deg)"></b>');
+const read=(key)=>{try{return JSON.parse(localStorage.getItem('3kw1.'+key))}catch{return null}},write=(key,v)=>{try{localStorage.setItem('3kw1.'+key,JSON.stringify(v));return true}catch{return false}};
+let prefs=read('prefs'),cp=read('save'),chosen=0,chapter=0,game=null,paused=false,loading=false,token=0,kind='',page='lobby',origin=null;
+const validIndex=x=>Number.isInteger(x)&&x>=0&&x<3;
+if(!cp||!validIndex(cp.hero)||!validIndex(cp.stage)||!Number.isSafeInteger(cp.score)||cp.score<0)cp=null;
+prefs={sound:prefs?.sound!==false,size:[.85,1,1.15].includes(prefs?.size)?prefs.size:1,offset:Number.isFinite(prefs?.offset)?Math.max(4,Math.min(55,prefs.offset)):12,left:prefs?.left===true,buzz:prefs?.buzz===true};
+let toastId;function toast(s){$('#toast').textContent=s;clearTimeout(toastId);toastId=setTimeout(()=>$('#toast').textContent='',2200)}
+function settings(){Music.set(prefs.sound);$('#sound').innerHTML=icon(prefs.sound?'sound':'mute');$('#sound').setAttribute('aria-pressed',prefs.sound);$('#touch').classList.toggle('left',prefs.left);document.body.style.setProperty('--ctrl',prefs.size);document.body.style.setProperty('--offset',prefs.offset+'px');write('prefs',prefs);}
+settings();$('#sound').onclick=()=>{prefs.sound=!prefs.sound;settings();if(prefs.sound){Music.wake();Music.event('loot')}toast(prefs.sound?'声音已开启':'声音已关闭')};
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('此浏览器不支持全屏，可横屏游玩')}};
+function show(id){page=id;for(let s of ['lobby','roster','guide'])$('#'+s).hidden=s!==id;$$('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false')});$('#resume').hidden=!cp;window.scrollTo(0,0)}
+$$('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));show('lobby');
+const heading=(t,en)=>'<div class="heading"><h2>'+t+'</h2><small>'+en+'</small><hr></div>';
+$('#chapters').innerHTML=K.stages.map((s,i)=>'<button class="chapter" style="--art:url(../assets/scene'+i+'.webp)"><small>CHAPTER 0'+(i+1)+'</small><b>'+s.name+'</b><small>'+s.en+'</small>'+icon('arrow')+'</button>').join('');
+$$('.chapter').forEach((b,i)=>b.onclick=()=>select(i));
+$('#roster').innerHTML=heading('武将图鉴','WARRIOR CODEX')+'<div class="grid">'+K.heroes.map((h,i)=>'<article class="record"><small>WARRIOR 0'+(i+1)+' / '+h.en+'</small><img src="assets/'+h.id+'-stand.webp" alt="'+h.name+'"><h2>'+h.name+' · '+h.alias+'</h2><small>'+h.role+'</small><p>'+h.note+'</p><p>体力 '+h.hp+'　绝技 '+h.skill+'</p><button class="secondary">选择出征 →</button></article>').join('')+'</div>';
+$$('.record button').forEach((b,i)=>b.onclick=()=>{chosen=i;select(0)});
+$('#guide').innerHTML=heading('操作指南','FIELD MANUAL')+'<div class="grid"><article class="panel"><small>01 / CONTROLS</small><h3>基础操作</h3><p>方向键或 WASD 八向移动。J / Z 攻击，K / X 跳跃。L / C 或攻击与跳跃同时按下，耗 50 气发动绝技。</p><p>触屏用摇杆移动，A 攻击，B 跳跃。标准手柄用方向键或摇杆，西键攻击，南键跳跃，北键绝技。</p><p>Esc / Start 暂停。每章开战与过关时保存章节起点，新征战会覆盖存档。</p></article><article class="panel"><small>02 / TACTICS</small><h3>临阵要诀</h3><p>命中后连按攻击衔接三段。双击左右冲刺，冲刺或腾空时按攻击可变招。贴身移动并攻击可投掷普通兵。</p><p>红圈亮起时移出敌人所在纵深。破箱拾包子回血，击鼓取虎符增伤。关羽近马按攻击上马，骑乘时 B 扬蹄，↓+B 下马。</p><p>清阵后向右行军。每章三阵，末阵迎战主将。</p></article><article class="panel"><small>03 / TOUCH</small><h3>触控设置</h3><label>按键尺寸　<select id="size"><option value=".85">小</option><option value="1">标准</option><option value="1.15">大</option></select></label><label>按键离底距离 <input id="offset" type="range" min="4" max="55"></label><label><input type="checkbox" id="left"> 交换左右布局</label><label><input type="checkbox" id="buzz"> 命中振动（设备支持时）</label><p>横屏可扩大视野，切换应用自动暂停。</p></article></div>';
+for(let k of ['size','offset','left','buzz']){let e=$('#'+k),check=e.type==='checkbox';if(check)e.checked=prefs[k];else e.value=k==='size'&&prefs[k]===.85?'.85':prefs[k];e.oninput=()=>{prefs[k]=check?e.checked:Number(e.value);settings()}}
+const modal=$('#modal');
+function dialog(type,html){if(!modal.open)origin=document.activeElement;kind=type;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.querySelector('[autofocus]')?.focus()}
+function close(){kind='';if(modal.open)modal.close();origin?.focus()}
+function select(i){chapter=i;let s=K.stages[i];dialog('pick','<button class="icon close" aria-label="关闭">×</button><small>CHAPTER 0'+(i+1)+' / '+s.en+'</small><h2>'+s.name+' · 点将</h2><p>'+s.story+'</p><div class="grid">'+K.heroes.map(h=>'<button class="pick"><img src="assets/'+h.id+'-stand.webp" alt=""><b>'+h.name+'</b><small>'+h.role+'</small></button>').join('')+'</div><p id="bio"></p>'+(cp?'<p>出征将替换当前章节存档。</p>':'')+'<button id="go" class="primary" autofocus>领命出征 →</button>');
+ function update(){$$('.pick').forEach((b,j)=>b.setAttribute('aria-pressed',chosen===j));$('#bio').textContent=K.heroes[chosen].note}
+ $$('.pick').forEach((b,j)=>b.onclick=()=>{chosen=j;update()});update();$('.close').onclick=close;$('#go').onclick=()=>begin(chosen,chapter,0,chapter);}
+$('#start').onclick=()=>select(0);$('#resume').onclick=()=>cp&&begin(cp.hero,cp.stage,cp.score,validIndex(cp.from)&&cp.from<=cp.stage?cp.from:cp.stage);
+function save(v){cp=v;if(!write('save',v))toast('存储不可用，本次进度仅保留在内存')}
+async function begin(hero,stage,score=0,from=stage){if(loading)return;let t=++token;loading=true;Music.wake();dialog('loading','<small>DEPLOYING</small><h2>整军待发</h2><p>正在载入'+K.stages[stage].name+'…</p>');
+ try{await Paint.load(hero,stage);if(token!==t)return;close();game=K.create(hero,stage,score);game.from=from;save({hero,stage,score,from});document.body.classList.add('playing');$('#battle').hidden=false;paused=false;clear();last=performance.now();acc=1000/120;Paint.draw(game);$('#pause').focus();if(document.hidden)pause();}
+ catch(e){dialog('error','<h2>战场载入失败</h2><p>请检查游戏资源是否齐全。</p><button class="primary">重试</button><button class="secondary">返回大厅</button>');$('#modal .primary').onclick=()=>begin(hero,stage,score,from);$('#modal .secondary').onclick=home}
+ finally{loading=false}}
+function home(){close();Music.sleep();game=null;clear();$('#battle').hidden=true;document.body.classList.remove('playing');show('lobby');$('#start').focus()}
+function unpause(){close();clear();last=performance.now();acc=1000/120;paused=false;Music.wake()}
+function pause(){if(!game||paused||game.state!=='fight')return;paused=true;Music.sleep();clear();dialog('pause','<small>CAMPAIGN / PAUSED</small><h2>暂歇整军</h2><p>'+K.stages[game.stage].name+' · '+K.heroes[game.hero].name+'　当前得分 '+game.score+'</p><p>退出后可从本章起点继续。</p><button class="primary" autofocus>继续战斗</button> <button class="secondary">返回大厅</button>');$('#modal .primary').onclick=unpause;$('#modal .secondary').onclick=home}
+function finish(){clear();let {stage,hero,score,entry,from}=game,won=game.state==='won',end=stage===2&&won,all=end&&from===0;
+ if(won)save(end?null:{hero,stage:stage+1,score,from});
+ dialog('result','<small>CHAPTER 0'+(stage+1)+' / '+(won?'VICTORY':'DEFEAT')+'</small><h2>'+(all?'三章凯旋':end?'赤壁告捷':won?'破阵告捷':'出师未捷')+'</h2><p>'+K.stages[stage].name+' · '+K.heroes[hero].name+'</p><p>得分 '+score+'　击破 '+game.kills+'　最高连击 '+game.best+'</p><button class="primary" autofocus>'+(end?'重新征战':won?'进军'+K.stages[stage+1].name:'再战本章')+'</button> <button class="secondary">返回大厅</button>');
+ $('#modal .primary').onclick=()=>end?begin(hero,0):won?begin(hero,stage+1,score,from):begin(hero,stage,entry,from);$('#modal .secondary').onclick=home;}
+function back(){if(loading)return;if(kind==='pause')unpause();else if(kind==='result'||kind==='error')home();else if(kind)close();else if(game)pause();else show('lobby')}
+modal.oncancel=e=>{e.preventDefault();back()};$('#pause').onclick=pause;
+const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',KeyJ:'a',KeyZ:'a',KeyK:'b',KeyX:'b',KeyL:'s',KeyC:'s'};
+let held=new Map(),press={},stick=$('#stick'),pid=null,dx=0,dy=0,last=performance.now(),acc=0;
+function clear(){held.clear();press={};pid=null;dx=dy=0;stick.firstElementChild.style.transform='';$$('.held').forEach(b=>b.classList.remove('held'));if(game){game.pending={};game.prev={};game.p.queue=0}}
+function hold(id,k){held.set(id,k);press[k+'Press']=true}
+function focusStep(d){let nodes=[...(modal.open?modal:document).querySelectorAll('button,select,input')].filter(b=>b.offsetWidth&&!b.disabled);let i=nodes.indexOf(document.activeElement);nodes[(i+d+nodes.length)%nodes.length]?.focus()}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'){e.preventDefault();if(!e.repeat)back();return}
+ if(game&&!kind){if(map[e.code]){e.preventDefault();if(!e.repeat)hold(e.code,map[e.code])}return;}
+ if(e.target.matches('input,select'))return;
+ if(e.code.startsWith('Arrow')){e.preventDefault();focusStep(['ArrowUp','ArrowLeft'].includes(e.code)?-1:1)}
+ if(e.key==='Enter'&&e.target===document.body&&!kind&&page==='lobby'){e.preventDefault();select(0)}});
+document.addEventListener('keyup',e=>held.delete(e.code));
+function joy(e){if(pid!==e.pointerId)return;let r=stick.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y),ang=Math.round(Math.atan2(y,x)*4/Math.PI)*Math.PI/4;
+ dx=d<7?0:Math.round(Math.cos(ang));dy=d<7?0:Math.round(Math.sin(ang));let m=Math.min(1,r.width*.27/(d||1));stick.firstElementChild.style.transform='translate('+x*m+'px,'+y*m+'px)'}
+stick.onpointerdown=e=>{if(pid!=null)return;e.preventDefault();pid=e.pointerId;stick.setPointerCapture(pid);joy(e)};stick.onpointermove=joy;stick.onpointercancel=stick.onpointerup=stick.onlostpointercapture=e=>{if(e.pointerId===pid){pid=null;dx=dy=0;stick.firstElementChild.style.transform=''}};
+$$('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);hold(e.pointerId,b.dataset.key);b.classList.add('held')};b.onpointercancel=b.onpointerup=b.onlostpointercapture=e=>{held.delete(e.pointerId);b.classList.remove('held')}});
+window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();clear();Music.sleep()}});
+let padPrev={},pad={};
+function poll(){let gp;try{gp=Array.from(navigator.getGamepads?.()||[]).find(g=>g&&g.mapping==='standard')}catch{}let btn=n=>!!gp?.buttons[n]?.pressed,axis=n=>Math.abs(gp?.axes[n])>.45?Math.sign(gp.axes[n]):0;
+ pad={x:btn(15)-btn(14)||axis(0),y:btn(13)-btn(12)||axis(1),a:btn(2),b:btn(0),s:btn(3),menu:btn(9),back:btn(1)};
+ if(pad.menu&&!padPrev.menu&&game)back();else if(kind||!game){let d=pad.x||pad.y;if(d&&d!==(padPrev.x||padPrev.y))focusStep(d);if(pad.b&&!padPrev.b)(document.activeElement?.matches('button')?document.activeElement:$('#start')).click();if(pad.back&&!padPrev.back)back();}
+ padPrev=pad;}
+function input(){let set=new Set(held.values()),u={x:dx||set.has('right')-set.has('left')||pad.x,y:dy||set.has('down')-set.has('up')||pad.y,...press};press={};for(let k of ['a','b','s'])u[k]=set.has(k)||pad[k];return u;}
+function loop(t){poll();let elapsed=Math.max(0,Math.min(100,t-last));last=t;
+ if(game&&!kind&&!paused&&game.state==='fight'){acc+=elapsed;let n=0;while(acc>=1000/60&&game.state==='fight'){K.tick(game,input());for(let e of new Set(game.events)){Music.event(e);if(e==='hit'&&prefs.buzz)navigator.vibrate?.(12);}acc-=1000/60;n++}
+ if(n){Paint.draw(game);Music.play(game.stage)}if(game.state!=='fight')finish();}
+ requestAnimationFrame(loop)}requestAnimationFrame(loop);
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if(navigator.maxTouchPoints>0)document.body.classList.add("touchable");

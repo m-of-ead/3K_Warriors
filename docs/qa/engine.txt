@@ -1,0 +1,32 @@
+✔ startup 7, first damage on tick 8, one hit per target (1.368333ms)
+✔ hitstop holds poses and buffers input (0.158541ms)
+✔ lane, facing and range exclusion (0.158541ms)
+✔ contacts on depth boundary (0.296333ms)
+✔ combo chords and resource cost (0.239208ms)
+✔ jump → air strike → landing (0.239625ms)
+✔ double tap rush (0.078666ms)
+✔ throw transfers enemy behind player (0.090625ms)
+✔ mount and dismount (0.318375ms)
+✔ break crate and recover (0.12775ms)
+✔ two arrows cannot deal double damage during invulnerability (0.0695ms)
+✔ encounter gate and walk bounds (0.628667ms)
+✔ idle player loses, terminal frozen (4.603583ms)
+✔ input-only victory and exact replay 0/0 (6.764917ms)
+✔ input-only victory and exact replay 0/1 (3.963375ms)
+✔ input-only victory and exact replay 0/2 (3.706167ms)
+✔ input-only victory and exact replay 1/0 (2.210583ms)
+✔ input-only victory and exact replay 1/1 (2.095166ms)
+✔ input-only victory and exact replay 1/2 (3.29ms)
+✔ input-only victory and exact replay 2/0 (2.110875ms)
+✔ input-only victory and exact replay 2/1 (2.2265ms)
+✔ input-only victory and exact replay 2/2 (3.302666ms)
+✔ mounted B rears for 36 simulation ticks on whiff (0.182083ms)
+✔ mounted normalized displacement within 1 percentage point of single rendered sample (0.138417ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.797584

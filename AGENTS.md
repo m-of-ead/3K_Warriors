@@ -1,0 +1,15 @@
+# 项目交接
+
+项目目标见用户《Warriors of the Three Kingdoms》简报。指定远端 m-of-ead/3K_Warriors。开发版始终保留可玩入口与静态包。正式完成须逐项满足 [A–F](docs/qa/README.md)。本轮只交付可验证的三章独立战役。
+
+## 恢复顺序
+
+1. 检查 `git status`、[研究记录](docs/research/README.md)、[设计](docs/design.md)、[验收](docs/qa/README.md)。原作测量、推断与独立调参保持区分。不得发布商业代码、ROM、图像、声音、录屏或存档。
+2. 先跑 `node --test tests/engine.test.js`。修改数据后运行 `node tools/spec.cjs`，资产变化用 `python3 tools/art.py` 重建图集。代码变化运行 `python3 tools/build.py`，对解包后的 ZIP 跑 `node tests/browser.cjs`，macOS 可加 `bash tests/ios/run.sh`。比较 browser.json、ios.json 与 dist/inventory.json 中的包摘要。
+3. 下一轮优先获得可合法逐帧观测的同版基准，校准步战速度、空击时长及命中停顿。浏览器既有样本能验证骑乘相对位移。录像采样不能证明内部原生帧。保留同场景、同角色、同尺度的私有对照，仓库只收数值。
+4. 美术先补齐关羽动作过渡、投摔双方配合、分离地面与远景、精兵造型，再做同场景 3D 预渲染与实时路线对照。先做玩家评审，达到切片要求后再扩展五将九关和更完整的头目、道具、骑战体系。
+5. 真机回归需 Safari 主屏、Android Chrome、MakeTap 安装环境、蓝牙手柄。长期跑帧耗时、触控延迟、峰值内存和温升。最终发布前审查商标、生成资产相似性与分发授权。
+
+## 资源
+
+运行包完全本地。art/*.webp 是可恢复母版，PNG 初稿只在初始工作区。私有实验图像在系统临时目录，可能被清理，复现方法见 tools/capture.cjs 和 tools/measure.py。REA 版本与隔离安装方法见研究记录。没有常驻自动任务。

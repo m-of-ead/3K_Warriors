@@ -1,0 +1,51 @@
+{
+  "stages": [
+    {
+      "score": 3420,
+      "stage": 0,
+      "kills": 10
+    },
+    {
+      "stage": 1,
+      "kills": 13,
+      "score": 7140
+    },
+    {
+      "stage": 2,
+      "kills": 14,
+      "score": 11550
+    }
+  ],
+  "tickHz": 60,
+  "drawHz": 59.2,
+  "phase": "done",
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+  "touchPoints": 5,
+  "viewport": [
+    874,
+    402
+  ],
+  "controls": [
+    [
+      "#stick",
+      80,
+      308,
+      82
+    ],
+    [
+      "[data-key=a]",
+      740,
+      336,
+      54
+    ],
+    [
+      "[data-key=b]",
+      676,
+      336,
+      54
+    ]
+  ],
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+  "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+  "zip": "dbc1be93fb954696fa2b37e002aa4a3cfeca0ffe1834b8b5a611e03b90f4180b"
+}

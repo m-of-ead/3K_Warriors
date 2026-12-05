@@ -1,0 +1,11 @@
+(async()=>{let report={userAgent:navigator.userAgent,stages:[]},send=()=>webkit.messageHandlers.result.postMessage(report),check=(ok,msg)=>{if(!ok)throw Error(msg)},delay=n=>new Promise(ok=>setTimeout(ok,n)),wait=async f=>{for(let n=0;n<200;n++){if(f())return;await delay(50)}throw Error('timed out '+kind)};
+try{
+ await delay(700);report.viewport=[innerWidth,innerHeight];report.touchPoints=navigator.maxTouchPoints;
+ $('#start').click();check(kind==='pick','selection');$('#go').click();await wait(()=>game&&!kind);
+ report.controls=['#stick','[data-key=a]','[data-key=b]'].map(s=>{let r=$(s).getBoundingClientRect();check(r.width>0&&r.x>=0&&r.y>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,s);return [s,r.x,r.y,r.width]});
+ input=()=>pilot(game);report.phase='playing';send();let now=performance.now(),start=game.t,count=0;let draw=Paint.draw;Paint.draw=g=>{count++;draw(g)};await delay(5000);report.drawHz=count*1000/(performance.now()-now);report.tickHz=(game.t-start)*1000/(performance.now()-now);check(game.t>start,'animation');$('#pause').click();check(kind==='pause','pause');$('#modal .primary').click();
+ for(let j=0;j<3;j++){
+ await wait(()=>game?.stage===j&&!kind);let cb=requestAnimationFrame;window.requestAnimationFrame=()=>0;try{for(let i=0;i<1200&&!kind;i++)loop(last+100)}finally{window.requestAnimationFrame=cb;last=performance.now()}
+ check(game.state==='won','chapter '+j);report.stages.push({stage:j,score:game.score,kills:game.kills});check(j===2?read('save')===null:read('save')?.stage===j+1,'checkpoint');if(j<2)$('#modal .primary').click();}
+ check($('#modal').textContent.includes('三章凯旋'),'ending');report.phase='done';
+}catch(e){report.phase='failed';report.error=String(e)}send()})();void 0;

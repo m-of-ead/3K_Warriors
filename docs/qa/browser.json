@@ -1,0 +1,80 @@
+{
+  "zip": "dbc1be93fb954696fa2b37e002aa4a3cfeca0ffe1834b8b5a611e03b90f4180b",
+  "errors": [],
+  "external": [],
+  "checks": [
+    "codex, selection, guide, settings persist",
+    "offline reload, move, pause freezes, exit and resume",
+    "offline three chapters, three bosses, save transitions, victory, replay, defeat, retry",
+    "three mobile Chromium profiles, joystick + A+B, touchCancel, blur pause",
+    "Zhao Yun and Zhang Fei start in alternate chapters and perform air strikes",
+    "extracted file:// launch"
+  ],
+  "runs": [
+    {
+      "stage": 0,
+      "state": "won",
+      "score": 3520,
+      "t": 1462,
+      "kills": 10,
+      "hp": 130,
+      "save": {
+        "hero": 0,
+        "stage": 1,
+        "score": 3520,
+        "from": 0
+      }
+    },
+    {
+      "stage": 1,
+      "state": "won",
+      "score": 7240,
+      "t": 1825,
+      "kills": 13,
+      "hp": 44,
+      "save": {
+        "hero": 0,
+        "stage": 2,
+        "score": 7240,
+        "from": 0
+      }
+    },
+    {
+      "stage": 2,
+      "state": "won",
+      "score": 11650,
+      "t": 2035,
+      "kills": 14,
+      "hp": 72,
+      "save": null
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "phone": {
+    "draws": 181,
+    "drawCallsPerSecond": 60.33735582372159,
+    "drawCpuP95Ms": 0.30000000074505806,
+    "samples": 180,
+    "meanRafHz": 60.00400026668445,
+    "p95Ms": 16.700000000000273,
+    "maxMs": 16.800000000000182
+  },
+  "landscape": {
+    "draws": 181,
+    "drawCallsPerSecond": 60.335344511483726,
+    "drawCpuP95Ms": 0.29999999701976776,
+    "samples": 180,
+    "meanRafHz": 60.0020000666689,
+    "p95Ms": 16.799999999999727,
+    "maxMs": 16.800000000000182
+  },
+  "android": {
+    "draws": 181,
+    "drawCallsPerSecond": 59.67492004879497,
+    "drawCpuP95Ms": 0.30000000074505806,
+    "samples": 180,
+    "meanRafHz": 59.345224357917644,
+    "p95Ms": 16.799999999999727,
+    "maxMs": 50
+  }
+}
