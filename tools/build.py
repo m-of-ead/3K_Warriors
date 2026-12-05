@@ -2,7 +2,9 @@
 from pathlib import Path
 import json,hashlib,zipfile
 sha=lambda b:hashlib.sha256(b).hexdigest()
-names=['index.html','manifest.webmanifest','ASSETS.txt']+['src/'+n for n in ('poses.js','staging.js','engine.js','rects.js','render.js','app.js','review.js','audio.js','style.css')]+['assets/'+n+'.webp' for n in 'admiral archer banner boss guan guan-stand guard elite horse rider guan-detail ground0 ground1 ground2 scenery-mid scenery-near props scene0 scene1 scene2 title warden zhang zhang-stand zhao zhao-stand'.split()]+['assets/grain.png','assets/icon.png']
+names=['index.html','manifest.webmanifest','ASSETS.txt']+['src/'+n for n in ('poses.js','staging.js','route.js','engine.js','rects.js','render.js','app.js','review.js','audio.js','style.css')]+['assets/'+n+'.webp' for n in 'admiral archer banner boss guan guan-stand guard elite horse rider guan-detail ground0 ground1 ground2 scenery-mid scenery-near props scene0 scene1 scene2 title warden zhang zhang-stand zhao zhao-stand'.split()]+['assets/grain.png','assets/icon.png']
+from route_marks import marks
+names+=['assets/'+n+'.webp' for n in list(marks)+['scene'+str(i) for i in range(3,12)]+[i+'-stand' for i in ['guan-foot','zhao-foot','zhang-foot','huang','wei']]]
 files={n:Path(n).read_bytes() for n in sorted(names)}
 files['LICENSE.txt']=Path('LICENSE').read_bytes()
 version=sha(b''.join(files.values()))[:16]

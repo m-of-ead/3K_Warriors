@@ -2,11 +2,12 @@
 from image_util import *
 from inspect_pose import poses,source_id
 from landmarks import marks,targets,horses
-import math
+import math,route_marks as new
+marks.update(new.marks);targets.update(new.targets)
 DENSITY=1.5
 def length(m):return math.hypot(m[0]-m[2],m[1]-m[3])
-def preview(p):
- im=p.copy();im.thumbnail((180,110),F);return im.size
+def preview(p,id):
+ im=p.copy();im.thumbnail((95,70) if id in new.marks else (180,110),F);return im.size
 def rounded(x):
  if isinstance(x,list):return [rounded(k) for k in x]
  if isinstance(x,float):return round(x,2)
@@ -21,11 +22,16 @@ def pack(id,parts,meta,density,cols=3):
  return meta
 def build():
  frames={};ref={}
- for id in ['guan','zhao','zhang','boss','guard','elite','warden','admiral','archer','guan-detail','rider','horse']:
+ for id in ['guan','zhao','zhang','boss','guard','elite','warden','admiral','archer','guan-detail','rider','horse']+list(new.targets)+[k for k in new.marks if k not in new.targets]:
   master(source_id(id));ps=poses(id);items=[];data=[]
-  assert len(ps)==(len(horses) if id=='horse' else len(marks[id]))
+  coords=marks.get(id,[])
+  if id.endswith('-sig'):
+   key=id.split('-')[0];master(key+'-between')
+   ps=[img for pair in zip(ps,poses(key+'-between')) for img in pair]
+   coords=[row for pair in zip(coords,new.between[key]) for row in pair]
+  assert len(ps)==(len(horses) if id=='horse' else len(coords))
   for i,p in enumerate(ps):
-   w,h=preview(p)
+   w,h=preview(p,id)
    if id=='horse':
     m=horses[i];s=82/length(m);sx,sy,floor=m[4:]
     root=sx
@@ -33,11 +39,11 @@ def build():
     if i in (2,4,5):floor=sy+([0,0,105,0,102,107][i])/s
     meta={'croup':[(m[0]-root)*s,(m[1]-floor)*s],'withers':[(m[2]-root)*s,(m[3]-floor)*s],'seat':[0,(sy-floor)*s],'barrel':length(m)*s}
    else:
-    m=marks[id][i];hx,hy,bx,by,head,gear=m[:6];floor=m[6] if len(m)>6 else h;root=bx
-    parent='guan' if id in ('rider','guan-detail') else id
+    m=coords[i];hx,hy,bx,by,head,gear=m[:6];floor=m[6] if len(m)>6 else h;root=bx
+    parent='guan' if id in ('rider','guan-detail') else id.split('-')[0] if id.endswith(('-sig','-seat')) else id
     if i==0 and parent==id:
      s=targets[id]/(floor-hy);ref[id]=(length(m)*s,head*s)
-    trunk0,head0=ref[parent]
+    trunk0,head0=ref[parent+"-foot"] if id.endswith(("-sig","-seat")) and parent+"-foot" in ref else ref[parent]
     s=math.sqrt(trunk0/length(m)*head0/head)
     if parent==id and i<4:s=(targets[id]-[0,2,0,2][i])/(floor-hy)
     if parent==id and i==10:root=(bx+hx)/2-7
@@ -47,7 +53,7 @@ def build():
    q=p.resize(size,F);items.append(q)
    meta.update(origin=[root*s,floor*s],preview=[w,h],source=list(src))
    data.append({k:rounded(v) for k,v in meta.items()})
-   if i==0 and id in ('guan','zhao','zhang'):
+   if i==0 and id in ('guan','zhao','zhang','huang','wei','guan-foot','zhao-foot','zhang-foot'):
     # Same portrait artboard and sole baseline in both codex and pick screen.
     card=Image.new('RGBA',(462,275))
     card.paste(q,(round(116*DENSITY-root*s*DENSITY),round(174*DENSITY-floor*s*DENSITY)))
@@ -59,6 +65,14 @@ def build():
   frames[id]=pack(id,ps,[{} for p in ps],1,2)
  for j in range(3):
   id='ground'+str(j);im=master(id);im.resize((2180,330),F).save(D/(id+'.webp'),quality=80)
+ for j in range(3):
+  im=master('panorama'+str(j))
+  for k in range(3):
+   panel=im.crop((0,round(im.height*k/3)+3,im.width,round(im.height*(k+1)/3)-3))
+   # use central landscape window on the very wide sheet
+   w=min(panel.width,round(panel.height*2.55));x=(panel.width-w)//2
+   panel=panel.crop((x,0,x+w,panel.height))
+   panel.save(D/('scene'+str(3+j*3+k)+'.webp'),quality=87)
  v=dict(density=DENSITY,frames=frames)
  Path('src/poses.js').write_text('const Poses='+json.dumps(v,separators=(',',':'))+';\nif(typeof module!=="undefined")module.exports=Poses;\n')
 if __name__=='__main__':build()

@@ -7,16 +7,27 @@ const cast=[
  ['boss','吕布','主将','长戟'],['warden','许褚','主将','重锤'],['admiral','曹操','主将','剑'],
  ['horse','栗色战马','坐骑','空鞍'],['rider','关羽骑战','骑乘','偃月刀']
 ];
+const heroIds=['guan','zhao','zhang','huang','wei'];
+const foot=(id,classic)=>classic&&heroIds.slice(0,3).includes(id)?id+'-foot':id;
+const seat=id=>id==='guan'?'rider':id+'-seat',seated=id=>id==='rider'||id.endsWith('-seat');
+const skills=['断铠击','飞翔剑','粉碎拳','斩断弓','斩马蹴'];
+cast.splice(3,0,['huang','黄忠','武将','弓'],['wei','魏延','武将','刀']);
+cast.push(...[['li','李典'],['dun','夏侯惇'],['ren','曹仁'],['dao','淳于导'],['jie','夏侯杰'],['yan','晏明'],['liao','张辽'],['huangxu','徐晃']].map(([id,n])=>[id,n,'主将','步战']));
+for(let [i,id] of heroIds.entries()){
+ let n=cast[i][1];if(i<3)cast.push([id+'-foot',n+'步战','九关',i===1?'剑':'拳']);
+ cast.push([id+'-sig',n+'招式','名技',skills[i]]);
+}
+for(let id of [...heroIds.slice(1),'dun','huangxu'])cast.push([seat(id),cast.find(x=>x[0]===id)[1]+'骑战','骑乘','战马']);
 const labels=['待机','迈步','过步','换步','蓄势','挥击','收势','追击','腾空','受击','倒地','胜势'];
 const extras=['举刀','斜挥','归势','落地','擒拿','投摔'];
 const horseNames=['驻立','左触地','收腿','右触地','蹬地','腾跃','半扬蹄','扬蹄'];
 const riderNames=['驻马','行进','蓄势','骑击','收势','扬蹄'];
-function name(id,i){return (id==='horse'?horseNames:id==='rider'?riderNames:id==='guan-detail'?extras:labels)[i]}
+function name(id,i){return (id==='horse'?horseNames:seated(id)?riderNames:id.endsWith('-sig')?['起手','发力','出击','随势','收势','归位']:id==='guan-detail'?extras:labels)[i]}
 function part(id,i,x=0,y=0){let m=data.frames[id][i],r=m.crop;
  return {id,i,x:x-m.origin[0],y:y-m.origin[1],w:r[2]/data.density,h:r[3]/data.density};}
-function mounted(h,f=null,dx=0,dy=0){
+function mounted(h,f=null,dx=0,dy=0,id="rider"){
  let m=data.frames.horse[h],parts=[part('horse',h)];
- if(f!==null)parts.push(part('rider',f,m.seat[0]+dx,m.seat[1]+dy));
+ if(f!==null)parts.push(part(id,f,m.seat[0]+dx,m.seat[1]+dy));
  return parts;
 }
 function plan(o,win=false){
@@ -25,11 +36,15 @@ function plan(o,win=false){
  if(o.mount&&o.hp){
   let rear=a?.type==='rear',h=rear?(wind?6:active?7:a.t<=a.startup+a.active+7?6:0):o.walk?[1,2,4,3,2,5][step%6]:0;
   let rider=rear?5:a?(wind?2:active?3:4):o.walk?1:0;
-  return mounted(h,rider,((o.boardX||0)*(o.face||1))*(o.board||0)/10,(o.board||0)*3);
+  return mounted(h,rider,((o.boardX||0)*(o.face||1))*(o.board||0)/10,(o.board||0)*3,seat(o.id));
  }
- let id=o.id,i=o.walk?[1,2,3,2][step%4]:0;
+ if(a?.type==='signature'&&!o.stun&&o.hp&&!win){
+  let z=active?a.lift*Math.sin(Math.PI*(a.t-a.startup)/(a.active+1)):0;
+  return [part(o.id+'-sig',wind?(a.t<=a.startup*.64?0:1):active?(a.t<=a.startup+a.active*.63?2:3):(a.t<=a.startup+a.active+a.recovery*.53?4:5),0,-z)];
+ }
+ let id=foot(o.id,o.classic),i=o.walk?[1,2,3,2][step%4]:0;
  if(o.z)i=8;
- if(a)i=wind?4:active?(a.chain===1||a.charge?7:5):6;
+ if(a)i=wind?4:active?(a.chain===1||a.charge||(id==="wei"&&a.type==="rush")?7:5):6;
  if(o.stun)i=o.down&&o.stun>8?10:9;
  if(!o.hp)i=10;if(win)i=11;
  if(id==='guan'&&o.hp&&!win&&!o.stun){
@@ -43,10 +58,10 @@ function paint(c,art,list,x,y,face=1){
  for(let p of list)c.drawImage(art[p.id],...data.frames[p.id][p.i].crop,p.x,p.y,p.w,p.h);
  c.restore();
 }
-function reach(id,thrust=false){let i=id==='rider'?3:thrust?7:5;return Math.round(data.frames[id][i].front);}
+function reach(id,thrust=false){let i=id.endsWith('-sig')?2:seated(id)?3:thrust?7:5;return Math.round(data.frames[id][i].front);}
 const rate={far:.15,mid:.49,ground:1,near:1.32};
 function project(x,cam,plane='ground'){return x-cam*rate[plane]}
-const props={crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
-return {cast,name,part,plan,mounted,paint,reach,rate,project,props};
+const props={cache:[0,51,23],crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
+return {foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
 })();
 if(typeof module!=='undefined')module.exports=StageArt;

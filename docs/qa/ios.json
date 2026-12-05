@@ -1,22 +1,52 @@
 {
   "tickHz": 60.2,
+  "drawHz": 58.8,
   "phase": "done",
-  "drawHz": 56.2,
   "stages": [
     {
-      "score": 2730,
-      "stage": 0,
+      "stage": 3,
+      "score": 3090,
+      "kills": 8
+    },
+    {
+      "score": 7740,
+      "stage": 4,
+      "kills": 12
+    },
+    {
+      "score": 12840,
+      "kills": 10,
+      "stage": 5
+    },
+    {
+      "score": 17010,
+      "stage": 6,
       "kills": 10
     },
     {
-      "score": 6595,
-      "stage": 1,
-      "kills": 13
+      "score": 23855,
+      "stage": 7,
+      "kills": 20
     },
     {
-      "kills": 14,
-      "stage": 2,
-      "score": 10705
+      "kills": 9,
+      "score": 28365,
+      "stage": 8
+    },
+    {
+      "stage": 9,
+      "score": 32860,
+      "kills": 11
+    },
+    {
+      "kills": 13,
+      "stage": 10,
+      "score": 38055
+    },
+    {
+      "stage": 11,
+      "kills": 12,
+      "score": 43930
     }
   ],
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
@@ -43,9 +73,15 @@
       676,
       336,
       54
+    ],
+    [
+      "[data-key=sig]",
+      612,
+      314,
+      54
     ]
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "c4ca3f24fe1d9a5c5dd9bdcf8fd99240f6ab1b2ed380ed7183aee88dee9c435b"
+  "zip": "3cef78aa50078e5623f8a7f86032595d25505e616f3208ca7755596881c8a20c"
 }

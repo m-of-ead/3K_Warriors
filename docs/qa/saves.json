@@ -1,0 +1,22 @@
+{
+  "zip": "3cef78aa50078e5623f8a7f86032595d25505e616f3208ca7755596881c8a20c",
+  "old": {
+    "hero": 2,
+    "stage": 1,
+    "score": 1200,
+    "from": 0
+  },
+  "road": {
+    "hero": 4,
+    "stage": 5,
+    "score": 0,
+    "from": 5
+  },
+  "checks": [
+    "launch road with existing legacy slot",
+    "tap signature",
+    "legacy slot unchanged",
+    "resume legacy hero and score",
+    "resume new hero independently"
+  ]
+}

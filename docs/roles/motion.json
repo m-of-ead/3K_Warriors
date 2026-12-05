@@ -1,6 +1,6 @@
 {
   "from": "c2972b1222ee5f08064e8aa365e3feeb59f4fbed",
-  "zip": "c4ca3f24fe1d9a5c5dd9bdcf8fd99240f6ab1b2ed380ed7183aee88dee9c435b",
+  "zip": "3cef78aa50078e5623f8a7f86032595d25505e616f3208ca7755596881c8a20c",
   "camera": 100,
   "method": "minimum per-channel mean absolute error over horizontal pixel shifts on 960 x 480 Chromium render",
   "passes": {

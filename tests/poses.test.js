@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),K=require('../src/engine'),P=require('../src/poses'),S=require('../src/staging');
-const ids=S.cast.slice(0,9).map(x=>x[0]),near=(a,b,t=.02)=>assert.ok(Math.abs(a-b)<=t,JSON.stringify([a,b,t]));
+const ids=S.cast.filter(([id])=>P.frames[id].length===12).map(x=>x[0]),near=(a,b,t=.02)=>assert.ok(Math.abs(a-b)<=t,JSON.stringify([a,b,t]));
 for(let id of ids)test('body scale and floor '+id,()=>{
  let m=P.frames[id];assert.equal(m.length,12);
  for(let [i,v] of m.entries()){

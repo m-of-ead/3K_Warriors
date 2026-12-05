@@ -2,13 +2,18 @@
 (()=>{
 const rows=StageArt.cast,open=document.createElement('button');open.className='secondary review-open';open.textContent='逐帧校阅 →';$('#roster .heading').append(open);
 const pane=document.createElement('section');pane.id='studio';pane.hidden=true;$('#roster').append(pane);
-pane.innerHTML='<div class="studio-top"><small>POSE STUDY　/　动作校阅</small><button class="secondary" id="studio-close">返回图鉴</button></div><div class="studio-layout"><div class="roster-list" aria-label="角色名单"></div><div class="bench"><small id="class-name"></small><h2 id="model-name"></h2><div class="twins"><figure><figcaption id="reference-label">基准姿势</figcaption><canvas id="neutral" width="500" height="315" aria-label="基准姿势"></canvas></figure><figure><figcaption id="action-name"></figcaption><canvas id="pose" width="500" height="315" aria-label="当前动作"></canvas></figure></div><div id="pose-buttons"></div><div class="transport"><label>身高对照 <select id="ref"><option value="">本角色</option><option value="guan">关羽</option><option value="zhao">赵云</option><option value="zhang">张飞</option></select></label><button class="secondary" id="cycle">连播</button><label><input type="checkbox" id="lines" checked> 标定线</label><output id="metrics"></output></div><p>朱红线为落脚基准，金色标记为面部与腰带。战马标示马背与鞍点。左右共用相同画幅与比例。</p><p>按姿势逐张查看，连播用于检查尺寸变化。实战节奏以战场为准。</p></div></div><p class="pending">目标名册　/　黄忠、魏延尚未制作。</p>';
+pane.innerHTML='<div class="studio-top"><small>POSE STUDY　/　动作校阅</small><button class="secondary" id="studio-close">返回图鉴</button></div><div class="studio-layout"><div class="roster-list" aria-label="角色名单"></div><div class="bench"><small id="class-name"></small><h2 id="model-name"></h2><div class="twins"><figure><figcaption id="reference-label">基准姿势</figcaption><canvas id="neutral" width="500" height="315" aria-label="基准姿势"></canvas></figure><figure><figcaption id="action-name"></figcaption><canvas id="pose" width="500" height="315" aria-label="当前动作"></canvas></figure></div><div id="pose-buttons"></div><div class="transport"><label>身高对照 <select id="ref"><option value="">本角色</option><option value="guan">关羽</option><option value="zhao">赵云</option><option value="zhang">张飞</option><option value="guan-foot">关羽步战</option><option value="zhao-foot">赵云步战</option><option value="zhang-foot">张飞步战</option><option value="huang">黄忠</option><option value="wei">魏延</option></select></label><button class="secondary" id="cycle">连播</button><label><input type="checkbox" id="lines" checked> 标定线</label><output id="metrics"></output></div><p>朱红线为落脚基准，金色标记为面部与腰带。战马标示马背与鞍点。左右共用相同画幅与比例。</p><p>按姿势逐张查看，连播用于检查尺寸变化。实战节奏以战场为准。</p></div></div>';
 let selected='guan',i=0,frames=[],gen=0,images={},timer=null;
 for(let [id,n,cat] of rows){let b=document.createElement('button');b.dataset.model=id;b.innerHTML='<span>'+n+'</span><small>'+cat+'</small>';b.onclick=()=>choose(id);$('.roster-list').append(b)}
 let grid=$('#roster .grid');
+const gallery=document.createElement('section');gallery.className='gallery';grid.before(gallery);
+gallery.innerHTML='<div class="studio-top"><small>FIVE WARRIORS　/　五将同尺</small><button class="secondary" id="ink" aria-pressed="false">查看剪影</button></div><div class="lineup">'+K.heroes.map(h=>'<button data-who="'+h.id+'"><img alt="'+h.name+'九关步战" src="assets/'+StageArt.foot(h.id,true)+'-stand.webp"><b>'+h.name+'</b><small>'+h.signature+' ↗</small></button>').join('')+'</div><p>五将共用落脚线。点选武将，查看名技的六个动作姿势。</p>';
+$('#ink').onclick=e=>{let on=gallery.classList.toggle('ink');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'查看原画':'查看剪影'};
+$$('[data-who]').forEach(b=>b.onclick=()=>{selected=b.dataset.who+'-sig';$('#ref').value=StageArt.foot(b.dataset.who,true);open.click()});
+
 function stop(){clearInterval(timer);timer=null;$('#cycle').textContent='连播';$('#cycle').setAttribute('aria-pressed','false')}
-function leave(){stop();gen++;pane.hidden=true;grid.hidden=false;open.hidden=false;images={}}
-open.onclick=()=>{pane.hidden=false;grid.hidden=true;open.hidden=true;choose(selected);$('#studio-close').focus()};
+function leave(){stop();gen++;gallery.hidden=true;pane.hidden=true;grid.hidden=false;gallery.hidden=false;open.hidden=false;images={}}
+open.onclick=()=>{gallery.hidden=true;pane.hidden=false;grid.hidden=true;open.hidden=true;choose(selected);$('#studio-close').focus()};
 $('#studio-close').onclick=()=>{leave();open.focus()};$$('[data-page]').forEach(b=>b.addEventListener('click',leave));document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pane.hidden&&page==='roster'&&!modal.open){e.preventDefault();e.stopPropagation();leave();open.focus()}},true);
 function line(c,x,y,X,Y,col){c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
@@ -16,7 +21,7 @@ function dot(c,x,y){c.strokeStyle='#ffcd63';c.lineWidth=1.5;c.beginPath();c.arc(
 function paint(canvas,id,n){
  let c=canvas.getContext('2d'),x=190,y=273;
  c.clearRect(0,0,canvas.width,canvas.height);
- let parts=id==='rider'?StageArt.mounted(n===5?7:n===1?1:0,n):[StageArt.part(id,n)];
+ let parts=StageArt.seated(id)?StageArt.mounted(n===5?7:n===1?1:0,n,0,0,id):[StageArt.part(id,n)];
  StageArt.paint(c,images,parts,x,y,1);
  if(!$('#lines').checked)return;
  c.lineWidth=1;c.setLineDash([6,5]);line(c,0,y,500,y,'#ff795b');line(c,x,17,x,294,'#eed7ab70');c.setLineDash([]);
@@ -29,7 +34,7 @@ function paint(canvas,id,n){
 function draw(v){
  if(!frames.length)return;i=v;let [id,n]=frames[i],m=Poses.frames[id][n];
  $('#action-name').textContent=String(i+1).padStart(2,'0')+'　/　'+StageArt.name(id,n);
- $('#metrics').textContent=(n===0&&!['horse','rider','guan-detail'].includes(id)?'面部离地 '+Math.round(-m.face[1])+' px　':'')+(m.barrel?'马背基准 '+m.barrel:'面腰距约 '+Math.round(m.trunk))+' px';
+ $('#metrics').textContent=(n===0&&!StageArt.seated(id)&&!id.endsWith('-sig')&&!['horse','rider','guan-detail'].includes(id)?'面部离地 '+Math.round(-m.face[1])+' px　':'')+(m.barrel?'马背基准 '+m.barrel:'面腰距约 '+Math.round(m.trunk))+' px';
  let base=$('#ref').value||selected;$('#reference-label').textContent=rows.find(r=>r[0]===base)[1]+' / 基准姿势';paint($('#neutral'),base,0);paint($('#pose'),id,n);
  $$('#pose-buttons button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 }
@@ -37,13 +42,15 @@ async function choose(key){
  stop();let token=++gen;selected=key;frames=[];$('#pose-buttons').replaceChildren();
  $('#studio').setAttribute('aria-busy','true');$('#metrics').textContent='载入中…';
  let ids=[selected];if(selected==='guan')ids.push('guan-detail');
- try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(selected==='rider'?['horse']:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
+ try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(StageArt.seated(selected)?['horse']:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
  let [,name,group,gear]=rows.find(a=>a[0]===key);$('#model-name').textContent=name+' · '+gear;$('#class-name').textContent=group+'　/　'+key.toUpperCase();$$('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===key));
  for(let id of ids)for(let j=0;j<Poses.frames[id].length;j++){let index=frames.length;frames.push([id,j]);let b=document.createElement('button');b.textContent=StageArt.name(id,j);b.onclick=()=>{stop();draw(index)};$('#pose-buttons').append(b)}
  draw(0);
  }catch{if(token===gen)$('#metrics').textContent='图集载入失败，可重新选择角色。'}finally{if(token===gen)$('#studio').setAttribute('aria-busy','false')}
 }
 $('#cycle').onclick=()=>{if(timer){stop();return}if(!frames.length)return;$('#cycle').textContent='暂停';$('#cycle').setAttribute('aria-pressed','true');timer=setInterval(()=>{if(page!=='roster'||pane.hidden||!frames.length)return stop();draw((i+1)%frames.length)},300)};
-$('#lines').onchange=()=>draw(i);$('#ref').onchange=()=>choose(selected);let query=new URLSearchParams(location.search).get('compare');if(['guan','zhao','zhang'].includes(query))$('#ref').value=query;
+$('#lines').onchange=()=>draw(i);$('#ref').onchange=()=>choose(selected);let query=new URLSearchParams(location.search).get('compare');if(K.heroes.some(h=>h.id===query))$('#ref').value=query;
 })();
 if(new URLSearchParams(location.search).get('review')==='1'){show('roster');$('.review-open').click()}
+
+if(new URLSearchParams(location.search).has('lineup'))show('roster');

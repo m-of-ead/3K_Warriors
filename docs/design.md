@@ -1,4 +1,6 @@
-# 战役设计与实现规格
+# 三章别传 · 初版机制记录
+
+九关的当前规格见[原版游戏设计规范](original-game-specification.md)，角色与场景见[现代美术设计规范](modern-art-direction.md)。以下描述最初三将三章，技术架构沿用。
 
 本页描述独立版本。原作参数以研究目录为准。用 `node tools/spec.cjs` 从实际引擎生成 [角色、关卡和动作表](frame-data.json)。其中 originalFrames 留空，独立动作数据不作为原作事实。
 
