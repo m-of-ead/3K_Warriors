@@ -2,9 +2,9 @@ const Paint=(()=>{
 const art={},cream='#fff1ce',gold='#f1c479',canvas=document.querySelector('#screen canvas'),c=canvas.getContext('2d',{alpha:false});
 async function load(hero,stage){
  const id=K.heroes[hero].id,s=K.stages[stage];
- let names=[StageArt.foot(id,stage>=3),id+'-sig',StageArt.seat(id),'horse','scene'+stage,'ground'+s.biome,'scenery-mid','scenery-near','elite','guard','archer',...s.chiefs,'props'];
+ let names=[StageArt.foot(id,stage>=3),id+'-sig',StageArt.seat(id),'horse','scene'+stage,'ground'+s.biome,'scenery-mid','scenery-near','elite','guard','archer','levy','retainer','flight-arrow','waymarks',...s.extras,...s.chiefs,'props'];
  if(!hero&&stage<3)names.push('guan-detail');
- for(let id of s.chiefs)if(['dun','huangxu'].includes(id))names.push(StageArt.seat(id));
+ for(let id of [...s.chiefs,...s.extras])if(['dun','huangxu','chun'].includes(id))names.push(StageArt.seat(id));
  await Promise.all(names.map(id=>art[id]?Promise.resolve():new Promise((ok,no)=>{let im=new Image();im.onload=()=>{art[id]=id.startsWith("ground")?feather(im):im;ok()};im.onerror=()=>no(Error(id));im.src='assets/'+id+'.webp'})));
  for(let id in art)if(!names.includes(id))delete art[id];
 }
@@ -18,17 +18,25 @@ function shadow(x,y,rx,ry){
  c.fillStyle=grad;c.beginPath();c.arc(0,0,1,0,Math.PI*2);c.fill();c.restore();
 }
 function actor(g,o){
- let p=g.p===o,x=StageArt.project(o.x,g.cam),y=o.y-o.z,a=o.attack;
+ let p=g.p===o,x=StageArt.project(o.x,g.cam),y=o.y-o.z-(o.arc||0),a=o.attack;
  let parts=StageArt.plan(o,p&&g.state==='won');
  let top=parts.at(-1),meta=Poses.frames[top.id][top.i];
  let faceY=top.y+meta.origin[1]+(meta.face?.[1]||0)-21;
  c.save();
  if(!p&&!o.hp)c.globalAlpha=o.dead/32;
  shadow(x,o.y,o.mount?94:55,o.mount?10:8);
- if(!p&&a&&a.t<=a.startup){c.strokeStyle='#f34824';c.lineWidth=3;c.beginPath();c.ellipse(x,o.y,34,6,0,0,Math.PI*2);c.stroke();text('!',x,y+faceY,22,'#ffdf7c','center');}
+ if(!p&&a&&a.t<=a.startup){c.strokeStyle='#f34824';c.lineWidth=3;c.beginPath();c.ellipse(x,o.y,34,6,0,0,Math.PI*2);c.stroke();text(a.label||'!',x,y+faceY,17,'#ffdf7c','center');}
+ if(o.command&&a&&a.t<=a.startup){
+  let w=a.reach+a.active*a.step,back=a.all?a.reach:0;
+  c.save();c.translate(x,o.y);c.scale(o.face,1);c.fillStyle='#ff3e191f';
+  c.beginPath();c.moveTo(-back,-a.lane);c.lineTo(w,a.track*a.active-a.lane);c.lineTo(w,a.track*a.active+a.lane);c.lineTo(-back,a.lane);c.closePath();c.fill();
+  rect(0,-1,w*(a.t/a.startup),2,'#ffb558cc');c.restore();
+ }
  if(p){c.strokeStyle='#ffe5a17d';c.lineWidth=1.5;c.beginPath();c.ellipse(x,o.y,33,6,0,0,Math.PI*2);c.stroke();}
  if(p&&o.inv&&Math.floor(g.t/5)%2)c.globalAlpha=.94;
  StageArt.paint(c,art,parts,x,y,o.face);
+ if(StageArt.aiming(o)&&a.t<=a.startup){let v=StageArt.nock(o);drawArrow(v.x-g.cam,v.y,o.face,v.length,v.slope);}
+ if(o.command&&Duel.exposed(o))text('隙',x,y+faceY,14,gold,'center');
  c.restore();
  if(p&&g.t<120)text('1P ▾',x,y+faceY,13,gold,'center');
  if(!p&&o.hp&&o.hp<o.max){rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');}
@@ -58,14 +66,25 @@ function scenery(g,plane,layout){
 const middle=[[0,-88,292,315],[1,788,291,375],[0,1540,289,280]];
 // Near silhouettes only cross the bottom margin of the playfield.
 const near=[[0,-94,496,306],[1,688,499,298],[0,1295,500,328],[1,1990,500,300],[0,2480,493,285]];
+function tile(g,id,plane,y,w,h){
+ const off=StageArt.project(-12,g.cam,plane);
+ for(let i=Math.max(0,Math.floor((-8-off)/w));off+i*w<969;i++){
+  let left=Math.round(off+i*w);c.save();c.translate(left+(i%2?w:0),y);c.scale(i%2?-1:1,1);c.drawImage(art[id],0,0,w+1,h);c.restore();
+ }
+}
 function field(g){
- c.drawImage(art['scene'+g.stage],StageArt.project(-6,g.cam,'far'),-6,g.last===3?1255:1165,492);
+ tile(g,'scene'+g.stage,'far',-6,1165,492);
  rect(-8,-6,980,492,['rgba(194,161,123,.18)','rgba(145,164,180,.19)','rgba(157,111,88,.15)'][K.stages[g.stage].biome]);
  scenery(g,'mid',[3,7,11].includes(g.stage)?[[1,970,295,230]]:middle);
- // A single uninterrupted 2220px road, moving exactly with all grounded objects.
- c.drawImage(art['ground'+K.stages[g.stage].biome],StageArt.project(-12,g.cam),254,g.last===3?2830:2220,236);
+ const ids=[[0,1,0],[3,5,4],[6,7,3],[0,4,0],[1,4,1],[2,1,2],[3,5,3],[4,0,4],[5,3,5],[6,3,6],[7,6,7],[8,4,8]][g.stage];
+ for(let i=0;i<3;i++){
+  let x=StageArt.project(1040+i*760,g.cam,'mid'),r=Poses.frames.waymarks[ids[i]].crop,w=385,h=w*r[3]/r[2];
+  if(x>970||x+w<0)continue;c.save();c.globalAlpha=.9;c.drawImage(art.waymarks,...r,x,292-h,w,h);c.restore();
+ }
+ tile(g,'ground'+K.stages[g.stage].biome,'ground',254,2220,236);
  rect(-8,-6,980,492,'rgba(32,27,19,.14)');
 }
+function drawArrow(x,y,dir,len,slope){c.save();c.translate(x,y);c.transform(dir,slope,0,1,0,0);c.drawImage(art['flight-arrow'],0,-4,len,8);c.restore()}
 function draw(g){
  let w=Math.min(1920,Math.max(960,Math.round(canvas.clientWidth*(devicePixelRatio||1)/2)*2));if(canvas.width!==w){canvas.width=w;canvas.height=w/2;}
  c.setTransform(w/960,0,0,w/960,0,0);
@@ -76,22 +95,29 @@ function draw(g){
  for(let r of g.hazards){let x=r.x-g.cam;shadow(x,r.y,34,7);text('!',x,r.y,20);text('◆',x,r.y-Math.max(r.t,0)*8,39,'#625043');}
 
  for(let o of [...g.items,...g.enemies,p].sort((a,b)=>a.y-b.y))if(o.hp===undefined)prop(g,o);else if(o.hp||o===p||o.dead)actor(g,o);
- for(let q of g.shots)text(q.dir>0?'➞':'⟵',q.x-g.cam,q.y-(q.height||54),q.type==='wave'?42:26,q.friendly?gold:cream);
+ for(let q of g.shots){
+  let x=q.x-g.cam,y=q.y-q.height;
+  if(q.kind==='arrow'){drawArrow(x,y,q.dir,q.length,q.slope);continue;}
+  c.save();c.translate(x,y);c.scale(q.dir,1);c.fillStyle='#fff4ce';
+  c.beginPath();if(q.kind==='blade'){c.moveTo(-24,1);c.lineTo(2,-2);c.lineTo(-17,4);}
+  else {c.moveTo(-14,-22);c.quadraticCurveTo(32,0,-14,22);c.quadraticCurveTo(14,1,-14,-22);}
+  c.fill();c.restore();
+ }
  for(let f of g.fx){let x=f.x-g.cam,y=f.y;c.globalAlpha=1-f.t/30;
  if(f.kind==='hit'&&f.t<10){for(let i=0;i<10;i++){c.save();c.translate(x,y);c.rotate(i*2.5);rect(f.t*2,0,9+i%4*4,2,i%2?'#ffbd41':'#fff7cc');c.restore();}}
  text(f.label,x,y-21-f.t,18,f.kind==='hurt'?'#ff9374':cream,'center');c.globalAlpha=1;}
- scenery(g,'near',near);
+ let offset=Math.floor(g.cam*1.32/3200);for(let j=offset;j<=offset+1;j++)scenery(g,'near',near.map(([i,x,y,w])=>[i,x+j*3200,y,w]));
  c.restore();let grad=c.createLinearGradient(0,0,0,115);grad.addColorStop(0,'#100f0eeb');grad.addColorStop(1,'#120e0b00');rect(0,0,960,115,grad);
  text(h.name,24,34,23);text('1P   /   '+h.en,85,31,12,gold);text(p.hp+' / '+p.max,248,33,11,cream,'right');
  rect(24,44,226,11,'#b59d71');rect(25,45,224,9,'#332822');rect(26,46,222*p.hp/p.max,7,'#d54d33');
  rect(24,61,140,5,'#3c3430');rect(24,61,140*(p.classic?1:p.qi/100),5,gold);text(p.classic?h.signature:p.qi>=50?'绝技就绪':'蓄气',175,67,10,gold);
  text('CHAPTER   0'+s.number+'    /    '+s.name,480,29,14,gold,'center');text(s.zones[g.zone]+'   ·   '+(g.zone+1)+' / '+s.zones.length,480,54,18,cream,'center');
  text('S C O R E',855,27,10,gold,'right');text(String(g.score).padStart(7,'0'),855,53,24,cream,'right');
- let bosses=g.enemies.filter(e=>e.big&&e.hp);
+ let bosses=g.enemies.filter(e=>e.command&&e.hp);
  bosses.forEach((boss,i)=>{let y=70+23*i;rect(365,y,230,22,'#181512da');text(Route.names[boss.id]+' · '+(boss.phase===2?'贰':'壹'),373,y+15,12);rect(436,y+8,149*boss.hp/boss.max,6,'#e35b38');});
  if(g.combo>=2){text(g.combo,26,127,38);text('连 击',29,148,13,gold);}
  if(!g.locked&&g.state==='fight'){rect(800,122,135,36,'#181712db');text('继续行军  →',816,146,18,gold);}
- if(g.notice>30){c.globalAlpha=Math.min(1,(g.notice-30)/18);rect(393,119,174,35,'#241912db');text(bosses.length?'主将 · '+bosses.map(b=>Route.names[b.id]).join(' / '):g.relief?'援军 · 夹击':'第 '+['一','二','三','四'][g.zone]+' 阵  /  迎敌',480,143,17,cream,'center');c.globalAlpha=1;}
+ if(g.notice>30){c.globalAlpha=Math.min(1,(g.notice-30)/18);rect(393,119,174,35,'#241912db');text(bosses.length?'主将 · '+bosses.map(b=>Route.names[b.id]).join(' / '):g.relief?'援军 · 夹击':'第 '+'一二三四五六七八九'[g.zone]+' 阵  /  迎敌',480,143,17,cream,'center');c.globalAlpha=1;}
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 return {load,draw};

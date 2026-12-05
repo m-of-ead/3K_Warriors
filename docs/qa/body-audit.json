@@ -1,5 +1,5 @@
 {
-  "zip": "3cef78aa50078e5623f8a7f86032595d25505e616f3208ca7755596881c8a20c",
+  "zip": "09f021b9d55e3da56da17a9ac9a86d399c4d8f08392799363af091618ed0275c",
   "units": "virtual game px, manual landmarks",
   "heroes": {
     "guan": {
@@ -20,50 +20,50 @@
     },
     "zhao": {
       "n": 24,
-      "faceHeight": 128,
-      "head": 17.36,
-      "trunk": 52.16,
+      "faceHeight": 146,
+      "head": 18.84,
+      "trunk": 50.34,
       "maxHeadDelta": {
-        "pose": "zhao-foot 6",
-        "pixels": 0.97,
-        "percent": 5.6
+        "pose": "zhao-foot 11",
+        "pixels": -1.07,
+        "percent": -5.7
       },
       "maxTrunkDelta": {
-        "pose": "zhao-foot 6",
-        "pixels": -2.76,
-        "percent": -5.3
+        "pose": "zhao-foot 3",
+        "pixels": 3.36,
+        "percent": 6.7
       }
     },
     "zhang": {
       "n": 24,
-      "faceHeight": 131,
-      "head": 21.83,
-      "trunk": 55.96,
+      "faceHeight": 136,
+      "head": 19.74,
+      "trunk": 57.58,
       "maxHeadDelta": {
         "pose": "zhang-seat 3",
-        "pixels": 1.55,
-        "percent": 7.1
+        "pixels": 1.45,
+        "percent": 7.3
       },
       "maxTrunkDelta": {
         "pose": "zhang-seat 3",
-        "pixels": -3.69,
-        "percent": -6.6
+        "pixels": -3.94,
+        "percent": -6.8
       }
     },
     "huang": {
       "n": 24,
-      "faceHeight": 124,
-      "head": 17.71,
-      "trunk": 51.33,
+      "faceHeight": 139,
+      "head": 19.86,
+      "trunk": 55.33,
       "maxHeadDelta": {
-        "pose": "huang-seat 3",
-        "pixels": 0.99,
-        "percent": 5.6
+        "pose": "huang-sig 3",
+        "pixels": 1.42,
+        "percent": 7.2
       },
       "maxTrunkDelta": {
-        "pose": "huang-seat 3",
-        "pixels": -2.71,
-        "percent": -5.3
+        "pose": "huang-sig 3",
+        "pixels": -3.69,
+        "percent": -6.7
       }
     },
     "wei": {

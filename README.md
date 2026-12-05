@@ -2,7 +2,7 @@
 
 原创中文横版街机战役，独立实现，开发中。五将可从博望坡打到华容道，九关原型支持逐关选玩。虎牢关起的三章保留为别传，两条路线各有存档。尚未达到原作保真与正式发行门槛。与 Capcom 无关联。
 
-[五将同尺](docs/qa/lineup.jpg) · [五将招式录像](docs/qa/signatures.webm) · [原版规范](docs/original-game-specification.md) · [现代美术规范](docs/modern-art-direction.md) · [角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
+[街机点将](docs/qa/fighters.jpg) · [全员同尺](docs/roles/census.md) · [新版关卡与主将](docs/march.md) · [离弦实拍](docs/qa/flight.jpg) · [五将同尺](docs/qa/lineup.jpg) · [五将招式录像](docs/qa/signatures.webm) · [原版规范](docs/original-game-specification.md) · [现代美术规范](docs/modern-art-direction.md) · [角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
 
 [下载静态开发包](dist/3K-Warriors.zip) · [验收记录](docs/qa/README.md) · [研究证据](docs/research/README.md) · [机制和参数](docs/design.md)
 
@@ -12,7 +12,7 @@
 
 解压 ZIP，在桌面浏览器中打开根目录的 `index.html`。也可在解压目录或源码根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问本机 8000 端口。PWA 缓存需要 HTTPS 或 localhost，并需首次在线完成资源缓存。游戏没有后端和外部资源请求。
 
-选择「开始征战」→ 点将 → 领命出征。方向键或 WASD 移动，J 攻击，K 跳跃，↓↑J 或 I 名技，L 突围，Esc 暂停。命中后连按 J 可衔接三段。贴身移动并攻击可投摔，双击左右后攻击可冲刺。手机横屏使用摇杆和 A/B，「技」发动名技，A+B 突围。五将可在战马旁按攻击上马。每阵清空后向右行军。存档记录当前章节起点和入章分数，过关自动推进。直接选章从该章开始并覆盖同路线存档。
+选择「开始征战」→ 点将 → 出战。方向键或 WASD 移动，J 攻击，K 跳跃，↓↑J 或 I 名技，L 突围，Esc 暂停。命中后连按 J 可衔接三段。贴身移动并攻击可投摔，双击左右后攻击可冲刺。手机横屏使用摇杆和 A/B，「技」发动名技，A+B 突围。五将可在战马旁按攻击上马。每阵清空后向右行军。存档记录当前章节起点和入章分数，过关自动推进。直接选章从该章开始并覆盖同路线存档。
 
 ## 复现
 
@@ -24,7 +24,7 @@
 
 ## 范围
 
-五名武将各有六姿势名技及独立骑姿。九关含首关火计、长坂双将和华容终阵，另有三章别传。单人，可原地续战或重试九关。原版波次、装备替换、部分头目与分支结局、逐帧保真和真机验收仍未完成。图鉴入口可加 `?lineup=1`。详见 [交接](AGENTS.md)。
+五名武将各有六姿势名技及独立骑姿。九关各有六至九阵，含首关火计、长坂双将和华容终阵，另有三章别传。单人，可原地续战或重试九关。原版波次、装备替换、部分头目与分支结局、逐帧保真和真机验收仍未完成。入口加 `?select=1` 打开街机点将，加 `?cast=1` 展开全员比较。详见 [交接](AGENTS.md)。
 
 [实战录像](docs/qa/battle.webm) · [iOS 模拟器](docs/qa/ios.jpg) · [逐文件清单](dist/inventory.json)
 

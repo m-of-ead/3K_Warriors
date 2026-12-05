@@ -26,9 +26,12 @@ for(let k of ['size','offset','left','buzz']){let e=$('#'+k),check=e.type==='che
 const modal=$('#modal');
 function dialog(type,html){if(!modal.open)origin=document.activeElement;kind=type;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.querySelector('[autofocus]')?.focus()}
 function close(){kind='';if(modal.open)modal.close();origin?.focus()}
-function select(i){chapter=i;let s=K.stages[i];dialog('pick','<button class="icon close" aria-label="关闭">×</button><small>CHAPTER 0'+s.number+' / '+s.en+'</small><h2>'+s.name+' · 点将</h2><p>'+s.story+'</p><div class="grid">'+K.heroes.map((h,j)=>'<button class="pick"><img src="assets/'+StageArt.foot(h.id,i>=3)+'-stand.webp" alt=""><b>'+h.name+'</b><small>'+(i>=3?roles[j]:h.role)+'</small></button>').join('')+'</div><p id="bio"></p>'+((i<3?side:cp)?'<p>出征会替换这条路线的章节存档。</p>':'')+'<button id="go" class="primary" autofocus>领命出征 →</button>');
- function update(){$$('.pick').forEach((b,j)=>b.setAttribute('aria-pressed',chosen===j));$('#bio').textContent=(i>=3?fieldNotes[chosen]:K.heroes[chosen].note)+'　↓↑攻 / 技　'+K.heroes[chosen].signature}
- $$('.pick').forEach((b,j)=>b.onclick=()=>{chosen=j;update()});update();$('.close').onclick=close;$('#go').onclick=()=>begin(chosen,chapter,0,chapter);}
+function select(i){
+ chapter=i;let s=K.stages[i];
+ dialog('pick','<div class="versus"><button class="icon close" aria-label="关闭">×</button><div class="arc-top"><i>1P</i><strong>武将选择</strong><small>PLAYER SELECT</small><span>第 '+s.number+' 关　'+s.name+'</span></div><div class="fighters">'+K.heroes.map((h,j)=>'<button class="pick" style="--x:'+j*25+'%" aria-label="选择'+h.name+'"><span class="face"><i>1P</i></span><b>'+h.name+'</b><img src="assets/'+StageArt.foot(h.id,i>=3)+'-stand.webp" alt=""></button>').join('')+'</div><div class="versus-bottom"><div id="bio"></div><button id="go" class="primary" autofocus>出战 ▶</button></div><div class="arc-hint">◀ ▶ 换将　 /　 ENTER 确认'+((i<3?side:cp)?'　·　替换本路线存档':'')+'</div></div>');
+ function update(){let h=K.heroes[chosen];$$('.pick').forEach((b,j)=>b.setAttribute('aria-pressed',chosen===j));$('#bio').innerHTML='<small>'+h.en+'　/　'+h.alias+'</small><strong>'+h.signature+'</strong><em>↓ ↑ 攻</em>'}
+ $$('.pick').forEach((b,j)=>b.onclick=()=>{chosen=j;update();Music.event('loot')});update();$('.close').onclick=close;$('#go').onclick=()=>begin(chosen,chapter,0,chapter);
+}
 $('#start').onclick=()=>select(3);$('#resume').onclick=()=>cp&&begin(cp.hero,cp.stage,cp.score,validIndex(cp.from)&&cp.from<=cp.stage?cp.from:cp.stage);
 $('#legacy-save').onclick=()=>side&&begin(side.hero,side.stage,side.score,validIndex(side.from)&&side.from<=side.stage?side.from:side.stage);
 function save(v){let road=game.stage>=3;if(road)cp=v;else side=v;if(!write(road?'journey':'save',v))toast('存储不可用，本次进度仅保留在内存')}
@@ -43,15 +46,16 @@ function finish(){clear();let {stage,hero,score,entry,from}=game,won=game.state=
  if(won)save(end?null:{hero,stage:stage+1,score,from});
  dialog('result','<small>CHAPTER 0'+K.stages[stage].number+' / '+(won?'VICTORY':'DEFEAT')+'</small><h2>'+(all?(road?'九关凯旋':'三章凯旋'):end?'终阵告捷':won?'破阵告捷':'出师未捷')+'</h2><p>'+K.stages[stage].name+' · '+K.heroes[hero].name+'</p><p>得分 '+score+'　击破 '+game.kills+'　最高连击 '+game.best+'</p><button class="primary" autofocus>'+(end?'重新征战':won?'进军'+K.stages[stage+1].name:'再战本章')+'</button> <button class="secondary">返回大厅</button>');
  $('#modal .primary').onclick=()=>end?begin(hero,road?3:0):won?begin(hero,stage+1,score,from):begin(hero,stage,entry,from);$('#modal .secondary').onclick=home;
- if(road&&!won){let b=document.createElement('button');b.className='secondary';b.textContent='原地续战';b.onclick=()=>{K.resume(game);unpause()};modal.append(b);}}
+ if(!won){let b=document.createElement('button');b.className='secondary';b.textContent='原地续战';b.onclick=()=>{K.resume(game);unpause()};modal.append(b);}}
 function back(){if(loading)return;if(kind==='pause')unpause();else if(kind==='result'||kind==='error')home();else if(kind)close();else if(game)pause();else show('lobby')}
 modal.oncancel=e=>{e.preventDefault();back()};$('#pause').onclick=pause;
 const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',KeyI:'sig',KeyJ:'a',KeyZ:'a',KeyK:'b',KeyX:'b',KeyL:'s',KeyC:'s'};
 let held=new Map(),press={},stick=$('#stick'),pid=null,dx=0,dy=0,last=performance.now(),acc=0;
 function clear(){held.clear();press={};pid=null;dx=dy=0;stick.firstElementChild.style.transform='';$$('.held').forEach(b=>b.classList.remove('held'));if(game){game.pending={};game.prev={};game.p.queue=0;game.p.sigQueue=0;game.downAt=game.upAt=game.waveAt=game.backAt=null}}
 function hold(id,k){held.set(id,k);press[k+'Press']=true}
-function focusStep(d){let nodes=[...(modal.open?modal:document).querySelectorAll('button,select,input')].filter(b=>b.offsetWidth&&!b.disabled);let i=nodes.indexOf(document.activeElement);nodes[(i+d+nodes.length)%nodes.length]?.focus()}
+function focusStep(d){if(kind==="pick"){ $$(".pick")[(chosen+d+5)%5].click();$("#go").focus();return }let nodes=[...(modal.open?modal:document).querySelectorAll('button,select,input')].filter(b=>b.offsetWidth&&!b.disabled);let i=nodes.indexOf(document.activeElement);nodes[(i+d+nodes.length)%nodes.length]?.focus()}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(kind==='pick'&&['Enter','KeyJ','KeyZ'].includes(e.code)&&!e.target.matches('.close')){e.preventDefault();if(!e.repeat)$('#go').click();return;}
  if(e.key==='Escape'){e.preventDefault();if(!e.repeat)back();return}
  if(game&&!kind){if(map[e.code]){e.preventDefault();if(!e.repeat)hold(e.code,map[e.code])}return;}
  if(e.target.matches('input,select'))return;
@@ -75,3 +79,5 @@ function loop(t){poll();let elapsed=Math.max(0,Math.min(100,t-last));last=t;
  requestAnimationFrame(loop)}requestAnimationFrame(loop);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 if(navigator.maxTouchPoints>0)document.body.classList.add("touchable");
+
+if(new URLSearchParams(location.search).has('select'))select(3);

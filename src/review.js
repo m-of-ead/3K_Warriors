@@ -11,6 +11,18 @@ gallery.innerHTML='<div class="studio-top"><small>FIVE WARRIORS　/　五将同�
 $('#ink').onclick=e=>{let on=gallery.classList.toggle('ink');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'查看原画':'查看剪影'};
 $$('[data-who]').forEach(b=>b.onclick=()=>{selected=b.dataset.who+'-sig';$('#ref').value=StageArt.foot(b.dataset.who,true);open.click()});
 
+gallery.insertAdjacentHTML('beforeend','<details id="census"><summary>全员同尺　/　武将、主将与兵卒</summary><p>脚线到脸中心为面高，单位为游戏像素。长柄超出画幅时，可点开全图。</p><div class="all-people"></div></details>');
+let started=false;
+$('#census').ontoggle=async()=>{if(!$('#census').open||started)return;started=true;
+ for(let [key,n,role] of rows.filter(r=>['武将','主将','敌兵','前锋'].includes(r[2]))){
+  let id=StageArt.foot(key,true),b=document.createElement('button'),v=Poses.frames[id][0];
+  b.innerHTML='<canvas width="260" height="205"></canvas><b>'+n+'</b><small>'+role+' · '+Math.round(-v.face[1])+' px</small>';
+  b.onclick=()=>{selected=id;$('#ref').value='guan-foot';open.click()};$('.all-people').append(b);
+  let im=new Image();im.src='assets/'+id+'.webp';await im.decode();
+  StageArt.paint(b.firstChild.getContext('2d'),{[id]:im},[StageArt.part(id,0)],111,202);
+ }
+ $('#census').dataset.ready='yes';
+};
 function stop(){clearInterval(timer);timer=null;$('#cycle').textContent='连播';$('#cycle').setAttribute('aria-pressed','false')}
 function leave(){stop();gen++;gallery.hidden=true;pane.hidden=true;grid.hidden=false;gallery.hidden=false;open.hidden=false;images={}}
 open.onclick=()=>{gallery.hidden=true;pane.hidden=false;grid.hidden=true;open.hidden=true;choose(selected);$('#studio-close').focus()};
@@ -54,3 +66,4 @@ $('#lines').onchange=()=>draw(i);$('#ref').onchange=()=>choose(selected);let que
 if(new URLSearchParams(location.search).get('review')==='1'){show('roster');$('.review-open').click()}
 
 if(new URLSearchParams(location.search).has('lineup'))show('roster');
+if(new URLSearchParams(location.search).has('cast')){show('roster');$('#census').open=true;}

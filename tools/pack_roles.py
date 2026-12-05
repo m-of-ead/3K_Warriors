@@ -3,6 +3,8 @@ from image_util import *
 from inspect_pose import poses,source_id
 from landmarks import marks,targets,horses
 import math,route_marks as new
+import cast_marks as rev
+new.marks.update(rev.marks);new.targets.update(rev.targets)
 marks.update(new.marks);targets.update(new.targets)
 DENSITY=1.5
 def length(m):return math.hypot(m[0]-m[2],m[1]-m[3])
@@ -22,10 +24,21 @@ def pack(id,parts,meta,density,cols=3):
  return meta
 def build():
  frames={};ref={}
- for id in ['guan','zhao','zhang','boss','guard','elite','warden','admiral','archer','guan-detail','rider','horse']+list(new.targets)+[k for k in new.marks if k not in new.targets]:
+ def cut(k):
+  im=master(k);return im.crop(im.getchannel('A').point(lambda a:255 if a>64 else 0).getbbox())
+ blade=cut('blade-art').resize((87,7),F)
+ cut('arrow-art').resize((210,28),F).save(D/'flight-arrow.webp',quality=91)
+ pic=master('portraits-five');pic.thumbnail((1560,740),F);pic.save(D/'portraits-five.webp',quality=90)
+ master('waymarks');ws=poses('waymarks')
+ for item in ws:item.thumbnail((420,200),F)
+ frames['waymarks']=pack('waymarks',ws,[{} for item in ws],1)
+
+ for id in dict.fromkeys(['guan','zhao','zhang','boss','guard','elite','warden','admiral','archer','guan-detail','rider','horse']+list(new.targets)+[k for k in new.marks if k not in new.targets]):
   master(source_id(id));ps=poses(id);items=[];data=[]
+  if id=='huang':
+   master('huang-flinch');ps[8:10]=poses('huang-flinch')
   coords=marks.get(id,[])
-  if id.endswith('-sig'):
+  if id.endswith('-sig') and id not in rev.sources:
    key=id.split('-')[0];master(key+'-between')
    ps=[img for pair in zip(ps,poses(key+'-between')) for img in pair]
    coords=[row for pair in zip(coords,new.between[key]) for row in pair]
@@ -49,9 +62,20 @@ def build():
     if parent==id and i==10:root=(bx+hx)/2-7
     meta={'face':[(hx-root)*s,(hy-floor)*s],'belt':[(bx-root)*s,(by-floor)*s],'trunk':length(m)*s,'head':head*s,'gear':gear*s,'front':(w-root)*s}
    src=p.size
-   size=(round(w*s*DENSITY),round(p.height/p.width*w*s*DENSITY))
-   q=p.resize(size,F);items.append(q)
-   meta.update(origin=[root*s,floor*s],preview=[w,h],source=list(src))
+   size=(round(w*s*DENSITY),round((h if id in rev.marks else p.height/p.width*w)*s*DENSITY))
+   q=p.resize(size,F);adjustY=0
+   if id in rev.swords:
+    # Sprite composition with a rigid 58-game-pixel illustrated blade, including its separate fixed grip anchor.
+    x,y,deg=rev.swords[id][i];x=x*s*DENSITY-2;y=y*s*DENSITY
+    rad=math.radians(deg);rot=blade.rotate(-deg,Image.Resampling.BICUBIC,expand=True)
+    X=round(x+blade.width/2*math.cos(rad)-rot.width/2);Y=round(y+blade.width/2*math.sin(rad)-rot.height/2)
+    dy=max(0,-Y);board=Image.new('RGBA',(max(q.width,X+rot.width),max(q.height,Y+rot.height)+dy))
+    board.paste(q,(0,dy));board.alpha_composite(rot,(X,Y+dy));q=board;adjustY=dy/DENSITY
+    meta.update(gear=64,blade=58,grip=[x/DENSITY-root*s,y/DENSITY-floor*s],angle=deg,front=q.width/DENSITY-root*s)
+   if id in rev.nocks and i==(3 if id.endswith('-seat') else 5):
+    nx,ny=rev.nocks[id];meta.update(nock=[(nx-root)*s,(ny-floor)*s])
+   items.append(q)
+   meta.update(origin=[root*s,floor*s+adjustY],preview=[w,h],source=list(src))
    data.append({k:rounded(v) for k,v in meta.items()})
    if i==0 and id in ('guan','zhao','zhang','huang','wei','guan-foot','zhao-foot','zhang-foot'):
     # Same portrait artboard and sole baseline in both codex and pick screen.

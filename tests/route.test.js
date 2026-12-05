@@ -1,5 +1,5 @@
 const test=require('node:test'),A=require('node:assert/strict'),K=require('../src/engine'),S=require('../src/staging'),P=require('../src/poses').frames;
-function sandbox(h=0,s=5){let g=K.create(h,s),e=g.enemies[0];g.enemies=[e];Object.assign(e,{x:240,y:375,stun:500,hp:400});return g}
+function sandbox(h=0,s=5){let g=K.create(h,s),e=g.enemies[0];g.enemies=[e];g.items=g.items.filter(item=>item.id==="torch");Object.assign(e,{x:240,y:375,stun:500,hp:400});return g}
 for(let h=0;h<5;h++){
  let id=K.heroes[h].id;
  test(id+' down up attack, unique atlas and end of recovery',()=>{
@@ -17,6 +17,6 @@ test('signature command expiry and hitstop buffer',()=>{let g=sandbox();K.tick(g
 test('archer releases one independent projectile, travels, misses adjacent lane',()=>{
  for(let dy of [0,40]){let g=sandbox(3);g.enemies[0].x=550;g.enemies[0].y+=dy;K.tick(g,{a:true});for(let i=0;i<12;i++)K.tick(g);A.equal(g.shots.length,1);A.equal(g.enemies[0].hp,400);for(let i=0;i<70;i++)K.tick(g);A.equal(g.enemies[0].hp,dy?400:377);}
 });
-test('torch requires final encounter, triggers once',()=>{let g=sandbox();Object.assign(g.p,{x:1350,y:400});K.tick(g);A.ok(!g.fire);g.zone=g.last;g.p.x=1350;g.enemies[0].x=1540;K.tick(g);A.equal(g.enemies[0].hp,352);A.ok(!g.items.some(i=>i.id==='torch'))});
+test('torch requires final encounter, triggers once',()=>{let g=sandbox();Object.assign(g.p,{x:g.endX+130,y:400});K.tick(g);A.ok(!g.fire);g.zone=g.last;g.p.x=g.endX+130;g.enemies[0].x=g.endX+320;K.tick(g);A.equal(g.enemies[0].hp,352);A.ok(!g.items.some(i=>i.id==='torch'))});
 test('chief order including bridge pair and final pursuit',()=>A.deepEqual(K.stages.slice(3).map(s=>s.chiefs),[['li'],['dun'],['warden'],['ren'],['dao'],['jie','yan'],['liao'],['huangxu'],['boss','admiral']]));
 test('continue preserves encounter',()=>{let g=K.create(2,10);while(g.state==='fight'&&g.t<4000)K.tick(g);A.equal(g.state,'lost');let enemies=g.enemies;K.resume(g);A.equal(g.enemies,enemies);A.equal(g.p.hp,g.p.max);A.equal(g.state,'fight')});

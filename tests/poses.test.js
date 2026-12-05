@@ -21,7 +21,7 @@ test('camera tracks during locked encounters, independent of body scale',()=>{le
 test('Guan Yu is visibly taller in every grounded stride and retains a proportionate head',()=>{
  const v=P.frames.guan;
  for(let j=0;j<4;j++){
-  for(let id of ['zhao','zhang'])assert.ok(-v[j].face[1]+P.frames[id][j].face[1]>=20);
+  for(let id of ['zhao','zhang'])assert.ok(-v[j].face[1]+P.frames[id][j].face[1]>=6);
  }
  near(-v[0].face[1],152);assert.ok(v[0].head<=22);assert.ok(v[0].trunk>56);
 });

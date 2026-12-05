@@ -18,6 +18,7 @@ for(let [i,id] of heroIds.entries()){
  cast.push([id+'-sig',n+'招式','名技',skills[i]]);
 }
 for(let id of [...heroIds.slice(1),'dun','huangxu'])cast.push([seat(id),cast.find(x=>x[0]===id)[1]+'骑战','骑乘','战马']);
+cast.push(['levy','郡兵','敌兵','矛'],['retainer','盾卫','敌兵','盾'],['chun','曹纯','前锋','虎豹骑'],['en','夏侯恩','前锋','佩剑'],['pin','文聘','前锋','江夏守将'],['chun-seat','曹纯骑战','骑乘','虎豹骑']);
 const labels=['待机','迈步','过步','换步','蓄势','挥击','收势','追击','腾空','受击','倒地','胜势'];
 const extras=['举刀','斜挥','归势','落地','擒拿','投摔'];
 const horseNames=['驻立','左触地','收腿','右触地','蹬地','腾跃','半扬蹄','扬蹄'];
@@ -30,12 +31,18 @@ function mounted(h,f=null,dx=0,dy=0,id="rider"){
  if(f!==null)parts.push(part(id,f,m.seat[0]+dx,m.seat[1]+dy));
  return parts;
 }
+const aiming=o=>!!o.attack&&(o.id==='archer'&&o.attack.bow||o.id==='huang'&&o.attack.missile)&&o.attack.t>=o.attack.startup-5&&o.attack.t<=o.attack.startup+6&&!o.stun&&o.hp;
+function nock(o){
+ let top=plan(o).at(-1),m=data.frames[top.id][top.i];
+ let [x,y]=m.nock;
+ return {x:o.x+o.face*(top.x+m.origin[0]+x),y:o.y-o.z+top.y+m.origin[1]+y,length:o.id==='archer'?113:o.mount?91:82,slope:o.id==='archer'?.045:o.mount?0:.14};
+}
 function plan(o,win=false){
  let a=o.attack,wind=a&&a.t<=a.startup,active=a&&!wind&&a.t<=a.startup+a.active;
  let step=Math.floor((o.stride||0)/23);
  if(o.mount&&o.hp){
   let rear=a?.type==='rear',h=rear?(wind?6:active?7:a.t<=a.startup+a.active+7?6:0):o.walk?[1,2,4,3,2,5][step%6]:0;
-  let rider=rear?5:a?(wind?2:active?3:4):o.walk?1:0;
+  let rider=aiming(o)?3:rear?5:a?(wind?2:active?3:4):o.walk?1:0;
   return mounted(h,rider,((o.boardX||0)*(o.face||1))*(o.board||0)/10,(o.board||0)*3,seat(o.id));
  }
  if(a?.type==='signature'&&!o.stun&&o.hp&&!win){
@@ -45,6 +52,7 @@ function plan(o,win=false){
  let id=foot(o.id,o.classic),i=o.walk?[1,2,3,2][step%4]:0;
  if(o.z)i=8;
  if(a)i=wind?4:active?(a.chain===1||a.charge||(id==="wei"&&a.type==="rush")?7:5):6;
+ if(aiming(o))i=5;
  if(o.stun)i=o.down&&o.stun>8?10:9;
  if(!o.hp)i=10;if(win)i=11;
  if(id==='guan'&&o.hp&&!win&&!o.stun){
@@ -55,13 +63,13 @@ function plan(o,win=false){
 }
 function paint(c,art,list,x,y,face=1){
  c.save();c.translate(x,y);c.scale(face,1);
- for(let p of list)c.drawImage(art[p.id],...data.frames[p.id][p.i].crop,p.x,p.y,p.w,p.h);
+ for(let p of list){if(p.id==='huang'||p.id.startsWith('huang-'))c.filter='contrast(1.4) brightness(1.1)';c.drawImage(art[p.id],...data.frames[p.id][p.i].crop,p.x,p.y,p.w,p.h);}
  c.restore();
 }
 function reach(id,thrust=false){let i=id.endsWith('-sig')?2:seated(id)?3:thrust?7:5;return Math.round(data.frames[id][i].front);}
 const rate={far:.15,mid:.49,ground:1,near:1.32};
 function project(x,cam,plane='ground'){return x-cam*rate[plane]}
 const props={cache:[0,51,23],crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
-return {foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
+return {nock,aiming,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
 })();
 if(typeof module!=='undefined')module.exports=StageArt;

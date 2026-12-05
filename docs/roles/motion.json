@@ -1,6 +1,6 @@
 {
   "from": "c2972b1222ee5f08064e8aa365e3feeb59f4fbed",
-  "zip": "3cef78aa50078e5623f8a7f86032595d25505e616f3208ca7755596881c8a20c",
+  "zip": "09f021b9d55e3da56da17a9ac9a86d399c4d8f08392799363af091618ed0275c",
   "camera": 100,
   "method": "minimum per-channel mean absolute error over horizontal pixel shifts on 960 x 480 Chromium render",
   "passes": {
@@ -75,7 +75,7 @@
           11
         ],
         "shift": 49,
-        "mae": 2.3
+        "mae": 2.5
       },
       "road": {
         "roi": [
@@ -105,7 +105,7 @@
           10
         ],
         "shift": 132,
-        "mae": 0.18
+        "mae": 0.19
       }
     }
   }

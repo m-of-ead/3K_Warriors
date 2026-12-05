@@ -1,10 +1,10 @@
 {
-  "zip": "3cef78aa50078e5623f8a7f86032595d25505e616f3208ca7755596881c8a20c",
+  "zip": "09f021b9d55e3da56da17a9ac9a86d399c4d8f08392799363af091618ed0275c",
   "errors": [],
   "external": [],
   "checks": [
     "Guan Yu and Zhao Yun share baseline and comparison viewport",
-    "all 350 poses in review, play, pause, guide lines and exit",
+    "all 416 poses in review, play, pause, guide lines and exit",
     "codex, selection, guide, settings persist",
     "offline reload, move, pause freezes, exit and resume",
     "offline nine chapters, save transitions, victory, replay, defeat, retry",
@@ -17,151 +17,160 @@
     {
       "stage": 3,
       "state": "won",
-      "score": 3090,
-      "t": 1090,
-      "kills": 8,
-      "hp": 130,
+      "score": 6285,
+      "t": 2872,
+      "kills": 20,
+      "hp": 75,
+      "continues": 0,
       "save": {
         "hero": 0,
         "stage": 4,
-        "score": 3090,
+        "score": 6285,
         "from": 3
       }
     },
     {
       "stage": 4,
       "state": "won",
-      "score": 7740,
-      "t": 1816,
-      "kills": 12,
-      "hp": 102,
+      "score": 15855,
+      "t": 3870,
+      "kills": 21,
+      "hp": 16,
+      "continues": 0,
       "save": {
         "hero": 0,
         "stage": 5,
-        "score": 7740,
+        "score": 15855,
         "from": 3
       }
     },
     {
       "stage": 5,
       "state": "won",
-      "score": 12840,
-      "t": 1681,
-      "kills": 10,
-      "hp": 106,
+      "score": 23965,
+      "t": 4283,
+      "kills": 21,
+      "hp": 36,
+      "continues": 0,
       "save": {
         "hero": 0,
         "stage": 6,
-        "score": 12840,
+        "score": 23965,
         "from": 3
       }
     },
     {
       "stage": 6,
       "state": "won",
-      "score": 17010,
-      "t": 2022,
-      "kills": 10,
-      "hp": 56,
+      "score": 33535,
+      "t": 4337,
+      "kills": 22,
+      "hp": 28,
+      "continues": 0,
       "save": {
         "hero": 0,
         "stage": 7,
-        "score": 17010,
+        "score": 33535,
         "from": 3
       }
     },
     {
       "stage": 7,
       "state": "won",
-      "score": 23855,
-      "t": 2619,
-      "kills": 20,
-      "hp": 99,
+      "score": 43500,
+      "t": 4554,
+      "kills": 26,
+      "hp": 33,
+      "continues": 1,
       "save": {
         "hero": 0,
         "stage": 8,
-        "score": 23855,
+        "score": 43500,
         "from": 3
       }
     },
     {
       "stage": 8,
       "state": "won",
-      "score": 28365,
-      "t": 1882,
-      "kills": 9,
-      "hp": 52,
+      "score": 53660,
+      "t": 4467,
+      "kills": 22,
+      "hp": 14,
+      "continues": 0,
       "save": {
         "hero": 0,
         "stage": 9,
-        "score": 28365,
+        "score": 53660,
         "from": 3
       }
     },
     {
       "stage": 9,
       "state": "won",
-      "score": 32860,
-      "t": 2158,
-      "kills": 11,
-      "hp": 29,
+      "score": 65295,
+      "t": 4975,
+      "kills": 23,
+      "hp": 47,
+      "continues": 0,
       "save": {
         "hero": 0,
         "stage": 10,
-        "score": 32860,
+        "score": 65295,
         "from": 3
       }
     },
     {
       "stage": 10,
       "state": "won",
-      "score": 38055,
-      "t": 2440,
-      "kills": 13,
-      "hp": 33,
+      "score": 75940,
+      "t": 5413,
+      "kills": 25,
+      "hp": 45,
+      "continues": 1,
       "save": {
         "hero": 0,
         "stage": 11,
-        "score": 38055,
+        "score": 75940,
         "from": 3
       }
     },
     {
       "stage": 11,
       "state": "won",
-      "score": 43930,
-      "t": 2210,
-      "kills": 12,
-      "hp": 39,
+      "score": 93440,
+      "t": 6780,
+      "kills": 35,
+      "hp": 72,
+      "continues": 1,
       "save": null
     }
   ],
   "browser": "158.0.8127.108",
   "phone": {
     "draws": 181,
-    "drawCallsPerSecond": 60.335344511483704,
-    "drawCpuP95Ms": 0.5,
+    "drawCallsPerSecond": 60.33534451148371,
+    "drawCpuP95Ms": 0.6000000014901161,
     "samples": 180,
-    "meanRafHz": 60.00200006666888,
-    "p95Ms": 16.700000000000273,
+    "meanRafHz": 60.002000066668884,
+    "p95Ms": 16.799999999999955,
     "maxMs": 16.800000000000182
   },
   "landscape": {
     "draws": 181,
-    "drawCallsPerSecond": 60.33735582372159,
-    "drawCpuP95Ms": 0.5,
+    "drawCallsPerSecond": 60.333333333333336,
+    "drawCpuP95Ms": 0.6000000014901161,
     "samples": 180,
-    "meanRafHz": 60.00400026668445,
-    "p95Ms": 16.700000000000273,
+    "meanRafHz": 60,
+    "p95Ms": 16.799999999999727,
     "maxMs": 16.800000000000182
   },
   "android": {
     "draws": 181,
-    "drawCallsPerSecond": 60.33735582372158,
-    "drawCpuP95Ms": 0.5,
+    "drawCallsPerSecond": 60.333333333333336,
+    "drawCpuP95Ms": 0.6000000014901161,
     "samples": 180,
-    "meanRafHz": 60.00400026668444,
-    "p95Ms": 16.799999999999955,
+    "meanRafHz": 60,
+    "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   }
 }

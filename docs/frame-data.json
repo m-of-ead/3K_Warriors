@@ -26,7 +26,7 @@
       "skill": "白龙贯阵",
       "hp": 105,
       "speed": 4.4,
-      "reach": 209,
+      "reach": 216,
       "power": 12,
       "start": 4,
       "signature": "飞翔剑"
@@ -41,7 +41,7 @@
       "skill": "燕人怒吼",
       "hp": 155,
       "speed": 3,
-      "reach": 206,
+      "reach": 240,
       "power": 22,
       "start": 9,
       "signature": "粉碎拳"
@@ -56,7 +56,7 @@
       "skill": "弦鸣",
       "hp": 118,
       "speed": 3.45,
-      "reach": 70,
+      "reach": 68,
       "power": 23,
       "start": 10,
       "signature": "斩断弓"
@@ -85,29 +85,69 @@
       "chief": "吕布",
       "story": "暮色压关，旌旗蔽日。破前营，夺关门，迎战飞将。",
       "zones": [
-        "关外前营",
-        "西麓驿道",
+        "外营",
+        "校场",
+        "驿道",
+        "西麓",
+        "烽台",
         "虎牢关门"
       ],
       "waves": [
         [
-          "guard",
+          "levy",
           "guard"
         ],
         [
-          "guard",
-          "archer",
+          "retainer",
+          "archer"
+        ],
+        [
+          "levy",
+          "levy",
+          "archer"
+        ],
+        [
+          "elite",
           "guard"
         ],
         [
-          "boss"
+          "elite",
+          "retainer"
+        ],
+        [
+          "boss",
+          "guard"
         ]
       ],
       "biome": 0,
       "number": 1,
       "chiefs": [
         "boss"
-      ]
+      ],
+      "backup": [
+        [
+          "guard"
+        ],
+        [],
+        [
+          "retainer"
+        ],
+        [
+          "guard",
+          "guard"
+        ],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        780,
+        1350,
+        2060,
+        2740,
+        3370
+      ],
+      "extras": []
     },
     {
       "name": "长坂坡",
@@ -116,20 +156,34 @@
       "chief": "许褚",
       "story": "月下渡河，追兵将至。穿过河滩，在桥头截住虎卫。",
       "zones": [
-        "月下河滩",
-        "渡口营地",
+        "河滩",
+        "洲渚",
+        "栈道",
+        "渡营",
+        "桥引",
         "长坂桥头"
       ],
       "waves": [
         [
           "archer",
-          "guard",
           "guard"
         ],
         [
-          "elite",
+          "levy",
+          "retainer"
+        ],
+        [
           "guard",
           "archer"
+        ],
+        [
+          "retainer",
+          "guard",
+          "archer"
+        ],
+        [
+          "archer",
+          "elite"
         ],
         [
           "warden",
@@ -140,7 +194,32 @@
       "number": 2,
       "chiefs": [
         "warden"
-      ]
+      ],
+      "backup": [
+        [
+          "levy",
+          "guard"
+        ],
+        [],
+        [
+          "elite"
+        ],
+        [
+          "guard",
+          "elite"
+        ],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        570,
+        1280,
+        1960,
+        2590,
+        3370
+      ],
+      "extras": []
     },
     {
       "name": "赤壁",
@@ -149,21 +228,34 @@
       "chief": "曹操",
       "story": "东风卷火，连舟横江。沿江岸破阵，直取水军中营。",
       "zones": [
-        "乌林江岸",
-        "连舟火线",
-        "水军中营"
+        "乌林",
+        "江口",
+        "侧舷",
+        "连舟",
+        "火线",
+        "水营"
       ],
       "waves": [
         [
-          "elite",
           "guard",
           "archer"
         ],
         [
-          "archer",
-          "elite",
-          "guard",
+          "retainer",
+          "retainer"
+        ],
+        [
+          "levy",
           "guard"
+        ],
+        [
+          "elite",
+          "archer",
+          "guard"
+        ],
+        [
+          "elite",
+          "elite"
         ],
         [
           "admiral",
@@ -174,7 +266,33 @@
       "number": 3,
       "chiefs": [
         "admiral"
-      ]
+      ],
+      "backup": [
+        [
+          "elite"
+        ],
+        [],
+        [
+          "archer"
+        ],
+        [
+          "retainer",
+          "levy"
+        ],
+        [
+          "guard"
+        ],
+        []
+      ],
+      "origins": [
+        0,
+        710,
+        1390,
+        2020,
+        2800,
+        3370
+      ],
+      "extras": []
     },
     {
       "number": 1,
@@ -184,20 +302,39 @@
       "story": "坡路渐窄。末阵退至火炬，待追兵入谷。",
       "zones": [
         "松径",
+        "林缘",
+        "运草道",
+        "坡口",
         "草甸",
         "伏火坡"
       ],
       "waves": [
         [
-          "guard"
+          "levy",
+          "levy"
         ],
         [
           "guard",
-          "guard"
+          "archer"
+        ],
+        [
+          "retainer",
+          "levy"
+        ],
+        [
+          "guard",
+          "archer",
+          "levy",
+          "archer"
+        ],
+        [
+          "levy",
+          "archer",
+          "archer"
         ],
         [
           "li",
-          "guard"
+          "levy"
         ]
       ],
       "chiefs": [
@@ -209,11 +346,28 @@
         [
           "guard"
         ],
+        [],
         [
-          "archer",
+          "levy",
+          "levy"
+        ],
+        [
+          "retainer"
+        ],
+        [
           "guard"
-        ]
-      ]
+        ],
+        []
+      ],
+      "origins": [
+        0,
+        680,
+        1310,
+        2090,
+        2660,
+        3370
+      ],
+      "extras": []
     },
     {
       "number": 2,
@@ -223,8 +377,11 @@
       "story": "弓手守营，夏侯惇纵马压阵。",
       "zones": [
         "营栅",
+        "哨亭",
+        "前垒",
         "箭垒",
         "辎重道",
+        "牧栏",
         "骑阵"
       ],
       "waves": [
@@ -233,13 +390,25 @@
           "guard"
         ],
         [
-          "elite",
-          "guard",
-          "guard"
+          "levy",
+          "retainer"
         ],
         [
+          "archer",
           "guard",
+          "levy"
+        ],
+        [
+          "elite",
           "archer"
+        ],
+        [
+          "retainer",
+          "retainer"
+        ],
+        [
+          "elite",
+          "guard"
         ],
         [
           "dun",
@@ -253,14 +422,33 @@
       "chief": "夏侯惇",
       "backup": [
         [
-          "guard"
+          "levy"
         ],
         [],
         [
-          "elite",
+          "guard",
           "archer"
-        ]
-      ]
+        ],
+        [],
+        [
+          "guard",
+          "archer"
+        ],
+        [
+          "levy"
+        ],
+        []
+      ],
+      "origins": [
+        0,
+        630,
+        1410,
+        1980,
+        2690,
+        3370,
+        4000
+      ],
+      "extras": []
     },
     {
       "number": 3,
@@ -270,18 +458,38 @@
       "story": "沿空城街巷入府，借伏火截住虎卫。",
       "zones": [
         "市楼",
+        "东坊",
         "空巷",
+        "仓庭",
+        "水井",
+        "府墙",
         "府门"
       ],
       "waves": [
         [
-          "guard",
+          "levy",
           "guard"
         ],
         [
           "archer",
-          "guard",
-          "elite"
+          "archer"
+        ],
+        [
+          "retainer",
+          "guard"
+        ],
+        [
+          "elite",
+          "retainer"
+        ],
+        [
+          "retainer",
+          "levy",
+          "guard"
+        ],
+        [
+          "archer",
+          "levy"
         ],
         [
           "warden",
@@ -295,13 +503,33 @@
       "chief": "许褚",
       "backup": [
         [
-          "archer"
+          "levy",
+          "levy"
         ],
+        [],
         [
           "guard",
+          "archer"
+        ],
+        [],
+        [
           "guard"
-        ]
-      ]
+        ],
+        [
+          "elite"
+        ],
+        []
+      ],
+      "origins": [
+        0,
+        780,
+        1350,
+        2060,
+        2740,
+        3370,
+        4150
+      ],
+      "extras": []
     },
     {
       "number": 4,
@@ -311,22 +539,43 @@
       "story": "循水至渡头，曹仁持盾据守。",
       "zones": [
         "苇洲",
+        "沙嘴",
+        "江汊",
         "浅滩",
+        "船埠",
+        "堤岸",
         "渡头"
       ],
       "waves": [
         [
-          "guard",
-          "guard",
+          "levy",
           "guard"
         ],
         [
-          "guard",
+          "retainer",
+          "levy",
           "archer"
         ],
         [
-          "ren",
+          "guard",
           "guard"
+        ],
+        [
+          "archer",
+          "guard"
+        ],
+        [
+          "retainer",
+          "retainer"
+        ],
+        [
+          "elite",
+          "archer",
+          "levy"
+        ],
+        [
+          "ren",
+          "retainer"
         ]
       ],
       "chiefs": [
@@ -336,13 +585,33 @@
       "chief": "曹仁",
       "backup": [
         [
-          "archer",
+          "levy",
           "guard"
         ],
+        [],
         [
-          "elite"
-        ]
-      ]
+          "levy"
+        ],
+        [
+          "elite",
+          "archer"
+        ],
+        [
+          "archer"
+        ],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        570,
+        1280,
+        1960,
+        2590,
+        3370,
+        3940
+      ],
+      "extras": []
     },
     {
       "number": 5,
@@ -352,25 +621,41 @@
       "story": "追兵漫过坡腰，前锋淳于导封住去路。",
       "zones": [
         "田埂",
+        "麦垄",
         "车辙",
         "坡腰",
+        "虎豹前队",
+        "流民道",
         "断道"
       ],
       "waves": [
         [
-          "guard",
-          "guard",
-          "guard"
+          "levy",
+          "levy",
+          "levy"
+        ],
+        [
+          "retainer",
+          "levy",
+          "archer"
         ],
         [
           "guard",
           "guard",
           "guard",
           "guard"
+        ],
+        [
+          "guard",
+          "archer"
+        ],
+        [
+          "chun",
+          "levy",
+          "levy"
         ],
         [
           "elite",
-          "guard",
           "guard"
         ],
         [
@@ -387,17 +672,32 @@
       "backup": [
         [
           "guard",
-          "guard"
+          "levy"
         ],
+        [],
+        [
+          "elite",
+          "elite"
+        ],
+        [],
+        [],
         [
           "guard",
-          "guard"
+          "retainer"
         ],
-        [
-          "guard",
-          "guard",
-          "guard"
-        ]
+        []
+      ],
+      "origins": [
+        0,
+        710,
+        1390,
+        2020,
+        2800,
+        3370,
+        4080
+      ],
+      "extras": [
+        "chun"
       ]
     },
     {
@@ -408,7 +708,11 @@
       "story": "桥上退路狭窄，夏侯杰与晏明同时迎战。",
       "zones": [
         "河湾",
+        "追骑",
+        "遗剑道",
         "桥引",
+        "横槊台",
+        "桥西",
         "桥心"
       ],
       "waves": [
@@ -417,8 +721,26 @@
           "guard"
         ],
         [
+          "elite",
+          "retainer"
+        ],
+        [
+          "en",
           "guard",
-          "elite"
+          "levy"
+        ],
+        [
+          "levy",
+          "archer",
+          "archer"
+        ],
+        [
+          "retainer",
+          "retainer"
+        ],
+        [
+          "elite",
+          "guard"
         ],
         [
           "jie",
@@ -433,12 +755,34 @@
       "chief": "夏侯杰 / 晏明",
       "backup": [
         [
+          "levy",
+          "elite"
+        ],
+        [],
+        [],
+        [
+          "guard"
+        ],
+        [
           "elite"
         ],
         [
-          "archer",
-          "guard"
-        ]
+          "guard",
+          "levy"
+        ],
+        []
+      ],
+      "origins": [
+        0,
+        680,
+        1310,
+        2090,
+        2660,
+        3370,
+        4050
+      ],
+      "extras": [
+        "en"
       ]
     },
     {
@@ -449,17 +793,38 @@
       "story": "穿过船阵，张辽守住江营。",
       "zones": [
         "乌林",
+        "沿堤",
+        "巡江营",
         "船阵",
+        "缆道",
+        "帆影",
         "江营"
       ],
       "waves": [
         [
-          "guard",
+          "levy",
+          "archer",
+          "archer"
+        ],
+        [
+          "retainer",
+          "guard"
+        ],
+        [
+          "pin",
           "archer"
         ],
         [
           "elite",
           "elite",
+          "guard"
+        ],
+        [
+          "archer",
+          "archer"
+        ],
+        [
+          "retainer",
           "guard"
         ],
         [
@@ -474,13 +839,36 @@
       "chief": "张辽",
       "backup": [
         [
-          "elite",
           "guard"
+        ],
+        [
+          "levy",
+          "retainer"
+        ],
+        [],
+        [
+          "retainer"
+        ],
+        [
+          "levy"
         ],
         [
           "elite",
           "elite"
-        ]
+        ],
+        []
+      ],
+      "origins": [
+        0,
+        630,
+        1410,
+        1980,
+        2690,
+        3370,
+        4000
+      ],
+      "extras": [
+        "pin"
       ]
     },
     {
@@ -492,26 +880,47 @@
       "zones": [
         "石门",
         "隘口",
+        "黎明滩",
         "火营",
+        "焦栈",
+        "撤营道",
+        "船坞",
         "码头"
       ],
       "waves": [
         [
           "elite",
-          "guard",
-          "guard"
+          "retainer"
         ],
         [
           "archer",
           "guard"
         ],
         [
+          "retainer",
+          "levy"
+        ],
+        [
+          "archer",
+          "archer"
+        ],
+        [
           "elite",
-          "elite"
+          "elite",
+          "guard"
+        ],
+        [
+          "levy",
+          "levy",
+          "guard"
+        ],
+        [
+          "elite",
+          "retainer"
         ],
         [
           "huangxu",
-          "guard"
+          "retainer"
         ]
       ],
       "chiefs": [
@@ -520,16 +929,38 @@
       "boss": "huangxu",
       "chief": "徐晃",
       "backup": [
-        [],
         [
-          "guard",
-          "elite"
+          "guard"
         ],
         [
           "elite",
+          "archer"
+        ],
+        [],
+        [
           "guard"
-        ]
-      ]
+        ],
+        [
+          "retainer"
+        ],
+        [
+          "archer",
+          "archer"
+        ],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        780,
+        1350,
+        2060,
+        2740,
+        3370,
+        4150,
+        4720
+      ],
+      "extras": []
     },
     {
       "number": 9,
@@ -540,7 +971,12 @@
       "zones": [
         "泥径",
         "狭谷",
+        "古林",
+        "风口",
+        "乱石坡",
+        "殿后营",
         "拦马栅",
+        "残营",
         "归路"
       ],
       "waves": [
@@ -551,14 +987,40 @@
         ],
         [
           "elite",
+          "retainer"
+        ],
+        [
+          "levy",
+          "levy",
+          "retainer"
+        ],
+        [
+          "guard",
+          "guard",
+          "archer",
+          "archer"
+        ],
+        [
+          "levy",
+          "archer",
+          "archer"
+        ],
+        [
+          "elite",
           "elite"
         ],
         [
           "boss",
+          "levy"
+        ],
+        [
+          "retainer",
           "guard"
         ],
         [
-          "admiral"
+          "admiral",
+          "elite",
+          "retainer"
         ]
       ],
       "chiefs": [
@@ -569,14 +1031,42 @@
       "chief": "吕布 / 曹操",
       "backup": [
         [
-          "elite",
-          "guard"
+          "levy",
+          "elite"
         ],
         [
-          "elite",
+          "levy",
           "archer"
-        ]
-      ]
+        ],
+        [],
+        [
+          "elite"
+        ],
+        [
+          "retainer"
+        ],
+        [
+          "retainer",
+          "guard"
+        ],
+        [],
+        [
+          "archer"
+        ],
+        []
+      ],
+      "origins": [
+        0,
+        570,
+        1280,
+        1960,
+        2590,
+        3370,
+        3940,
+        4650,
+        5330
+      ],
+      "extras": []
     }
   ],
   "moves": [
@@ -1283,7 +1773,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 12,
-      "reach": 209,
+      "reach": 216,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1306,7 +1796,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 16,
-      "reach": 233,
+      "reach": 242,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1329,7 +1819,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 20,
-      "reach": 209,
+      "reach": 216,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1352,7 +1842,7 @@
       "active": 13,
       "recovery": 8,
       "damage": 19,
-      "reach": 209,
+      "reach": 216,
       "lane": 33,
       "all": false,
       "heavy": false,
@@ -1375,7 +1865,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 20,
-      "reach": 209,
+      "reach": 216,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1398,7 +1888,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 44,
-      "reach": 209,
+      "reach": 216,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -1444,7 +1934,7 @@
       "active": 14,
       "recovery": 20,
       "damage": 38,
-      "reach": 92,
+      "reach": 115,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -1467,7 +1957,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 17,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1490,7 +1980,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 21,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1513,7 +2003,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1536,7 +2026,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1559,7 +2049,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 172,
+      "reach": 215,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -1628,7 +2118,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 12,
-      "reach": 162,
+      "reach": 150,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1651,7 +2141,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 16,
-      "reach": 191,
+      "reach": 138,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1674,7 +2164,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 20,
-      "reach": 162,
+      "reach": 150,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1697,7 +2187,7 @@
       "active": 13,
       "recovery": 8,
       "damage": 19,
-      "reach": 162,
+      "reach": 150,
       "lane": 33,
       "all": false,
       "heavy": false,
@@ -1720,7 +2210,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 20,
-      "reach": 162,
+      "reach": 150,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1743,7 +2233,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 44,
-      "reach": 162,
+      "reach": 150,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -1789,7 +2279,7 @@
       "active": 14,
       "recovery": 20,
       "damage": 38,
-      "reach": 92,
+      "reach": 115,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -1812,7 +2302,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 17,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1835,7 +2325,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 21,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1858,7 +2348,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1881,7 +2371,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 172,
+      "reach": 215,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -1904,7 +2394,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 172,
+      "reach": 215,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -1973,7 +2463,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 22,
-      "reach": 206,
+      "reach": 240,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -1996,7 +2486,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 26,
-      "reach": 207,
+      "reach": 217,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2019,7 +2509,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 30,
-      "reach": 206,
+      "reach": 240,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2042,7 +2532,7 @@
       "active": 13,
       "recovery": 8,
       "damage": 29,
-      "reach": 206,
+      "reach": 240,
       "lane": 33,
       "all": false,
       "heavy": false,
@@ -2065,7 +2555,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 30,
-      "reach": 206,
+      "reach": 240,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2088,7 +2578,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 54,
-      "reach": 206,
+      "reach": 240,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -2134,7 +2624,7 @@
       "active": 10,
       "recovery": 16,
       "damage": 46,
-      "reach": 128,
+      "reach": 127,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -2157,7 +2647,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 27,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2180,7 +2670,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 31,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2203,7 +2693,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 35,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2226,7 +2716,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 35,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2249,7 +2739,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 59,
-      "reach": 157,
+      "reach": 175,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -2318,7 +2808,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 22,
-      "reach": 108,
+      "reach": 112,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2341,7 +2831,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 26,
-      "reach": 87,
+      "reach": 83,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2364,7 +2854,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 30,
-      "reach": 108,
+      "reach": 112,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2387,7 +2877,7 @@
       "active": 13,
       "recovery": 8,
       "damage": 29,
-      "reach": 108,
+      "reach": 112,
       "lane": 33,
       "all": false,
       "heavy": false,
@@ -2410,7 +2900,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 30,
-      "reach": 108,
+      "reach": 112,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2433,7 +2923,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 54,
-      "reach": 108,
+      "reach": 112,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -2479,7 +2969,7 @@
       "active": 10,
       "recovery": 16,
       "damage": 46,
-      "reach": 128,
+      "reach": 127,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -2502,7 +2992,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 27,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2525,7 +3015,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 31,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2548,7 +3038,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 35,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2571,7 +3061,7 @@
       "active": 6,
       "recovery": 14,
       "damage": 35,
-      "reach": 157,
+      "reach": 175,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2594,7 +3084,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 59,
-      "reach": 157,
+      "reach": 175,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -2755,7 +3245,7 @@
       "active": 6,
       "recovery": 15,
       "damage": 31,
-      "reach": 70,
+      "reach": 68,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2778,7 +3268,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 44,
-      "reach": 70,
+      "reach": 68,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -2824,7 +3314,7 @@
       "active": 16,
       "recovery": 16,
       "damage": 20,
-      "reach": 69,
+      "reach": 72,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -2916,7 +3406,7 @@
       "active": 6,
       "recovery": 15,
       "damage": 36,
-      "reach": 58,
+      "reach": 67,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2939,7 +3429,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 58,
+      "reach": 67,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -3100,7 +3590,7 @@
       "active": 6,
       "recovery": 15,
       "damage": 31,
-      "reach": 70,
+      "reach": 68,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -3123,7 +3613,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 44,
-      "reach": 70,
+      "reach": 68,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -3169,7 +3659,7 @@
       "active": 16,
       "recovery": 16,
       "damage": 20,
-      "reach": 69,
+      "reach": 72,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -3261,7 +3751,7 @@
       "active": 6,
       "recovery": 15,
       "damage": 36,
-      "reach": 58,
+      "reach": 67,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -3284,7 +3774,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 58,
+      "reach": 67,
       "lane": 65,
       "all": true,
       "heavy": true,

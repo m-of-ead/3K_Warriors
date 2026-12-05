@@ -1,0 +1,462 @@
+{
+  "ref": "07788f32399176cde3196f2688d1b2ef87bd2dab",
+  "hero": "guan",
+  "policy": "tests/pilot.js at ref, automatic continue on defeat, fixed 60 Hz including hitstop",
+  "zip": "09f021b9d55e3da56da17a9ac9a86d399c4d8f08392799363af091618ed0275c",
+  "before": [
+    {
+      "stage": "虎牢关",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 10,
+      "seconds": 22.6,
+      "bossSeconds": 5.9,
+      "incomingDamage": 92,
+      "continues": 0,
+      "bosses": {
+        "boss": {
+          "hp": 155,
+          "attempts": 5,
+          "active": 3
+        }
+      }
+    },
+    {
+      "stage": "长坂坡",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 13,
+      "seconds": 24.4,
+      "bossSeconds": 5.4,
+      "incomingDamage": 74,
+      "continues": 0,
+      "bosses": {
+        "warden": {
+          "hp": 190,
+          "attempts": 5,
+          "active": 3
+        }
+      }
+    },
+    {
+      "stage": "赤壁",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 14,
+      "seconds": 42.5,
+      "bossSeconds": 7.8,
+      "incomingDamage": 168,
+      "continues": 0,
+      "bosses": {
+        "admiral": {
+          "hp": 225,
+          "attempts": 5,
+          "active": 4
+        }
+      }
+    },
+    {
+      "stage": "博望坡 · 上",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 8,
+      "seconds": 17.5,
+      "bossSeconds": 3.1,
+      "incomingDamage": 0,
+      "continues": 0,
+      "bosses": {
+        "li": {
+          "hp": 155,
+          "attempts": 0,
+          "active": 0
+        }
+      }
+    },
+    {
+      "stage": "博望坡 · 下",
+      "arenas": 4,
+      "scroll": 1830,
+      "waves": 6,
+      "defeated": 12,
+      "seconds": 30.3,
+      "bossSeconds": 3.5,
+      "incomingDamage": 46,
+      "continues": 0,
+      "bosses": {
+        "dun": {
+          "hp": 170,
+          "attempts": 4,
+          "active": 2
+        }
+      }
+    },
+    {
+      "stage": "新野城",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 10,
+      "seconds": 28,
+      "bossSeconds": 3.4,
+      "incomingDamage": 42,
+      "continues": 0,
+      "bosses": {
+        "warden": {
+          "hp": 185,
+          "attempts": 3,
+          "active": 1
+        }
+      }
+    },
+    {
+      "stage": "白河",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 10,
+      "seconds": 33.7,
+      "bossSeconds": 4.2,
+      "incomingDamage": 71,
+      "continues": 0,
+      "bosses": {
+        "ren": {
+          "hp": 200,
+          "attempts": 4,
+          "active": 3
+        }
+      }
+    },
+    {
+      "stage": "长坂坡",
+      "arenas": 4,
+      "scroll": 1830,
+      "waves": 7,
+      "defeated": 20,
+      "seconds": 43.6,
+      "bossSeconds": 5.2,
+      "incomingDamage": 63,
+      "continues": 0,
+      "bosses": {
+        "dao": {
+          "hp": 215,
+          "attempts": 1,
+          "active": 0
+        }
+      }
+    },
+    {
+      "stage": "长坂桥",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 9,
+      "seconds": 31.4,
+      "bossSeconds": 4.5,
+      "incomingDamage": 84,
+      "continues": 0,
+      "bosses": {
+        "jie": {
+          "hp": 125,
+          "attempts": 3,
+          "active": 2
+        },
+        "yan": {
+          "hp": 125,
+          "attempts": 2,
+          "active": 2
+        }
+      }
+    },
+    {
+      "stage": "赤壁 · 上",
+      "arenas": 3,
+      "scroll": 1220,
+      "waves": 5,
+      "defeated": 11,
+      "seconds": 36,
+      "bossSeconds": 7.6,
+      "incomingDamage": 119,
+      "continues": 0,
+      "bosses": {
+        "liao": {
+          "hp": 245,
+          "attempts": 6,
+          "active": 4
+        }
+      }
+    },
+    {
+      "stage": "赤壁 · 下",
+      "arenas": 4,
+      "scroll": 1830,
+      "waves": 6,
+      "defeated": 13,
+      "seconds": 40.7,
+      "bossSeconds": 7.2,
+      "incomingDamage": 115,
+      "continues": 0,
+      "bosses": {
+        "huangxu": {
+          "hp": 260,
+          "attempts": 6,
+          "active": 5
+        }
+      }
+    },
+    {
+      "stage": "华容道",
+      "arenas": 4,
+      "scroll": 1830,
+      "waves": 6,
+      "defeated": 12,
+      "seconds": 36.8,
+      "bossSeconds": 7.8,
+      "incomingDamage": 88,
+      "continues": 0,
+      "bosses": {
+        "boss": {
+          "hp": 275,
+          "attempts": 6,
+          "active": 5
+        },
+        "admiral": {
+          "hp": 55,
+          "attempts": 1,
+          "active": 0
+        }
+      }
+    }
+  ],
+  "after": [
+    {
+      "stage": "虎牢关",
+      "arenas": 6,
+      "scroll": 3370,
+      "waves": 9,
+      "defeated": 17,
+      "seconds": 41.7,
+      "bossSeconds": 12,
+      "incomingDamage": 89,
+      "continues": 0,
+      "bosses": {
+        "boss": {
+          "hp": 495,
+          "attempts": 9,
+          "active": 6
+        }
+      }
+    },
+    {
+      "stage": "长坂坡",
+      "arenas": 6,
+      "scroll": 3370,
+      "waves": 9,
+      "defeated": 18,
+      "seconds": 60.4,
+      "bossSeconds": 10.6,
+      "incomingDamage": 180,
+      "continues": 1,
+      "bosses": {
+        "warden": {
+          "hp": 445,
+          "attempts": 6,
+          "active": 6
+        }
+      }
+    },
+    {
+      "stage": "赤壁",
+      "arenas": 6,
+      "scroll": 3370,
+      "waves": 10,
+      "defeated": 20,
+      "seconds": 68.2,
+      "bossSeconds": 11.6,
+      "incomingDamage": 252,
+      "continues": 1,
+      "bosses": {
+        "admiral": {
+          "hp": 370,
+          "attempts": 8,
+          "active": 7
+        }
+      }
+    },
+    {
+      "stage": "博望坡 · 上",
+      "arenas": 6,
+      "scroll": 3370,
+      "waves": 10,
+      "defeated": 20,
+      "seconds": 48.1,
+      "bossSeconds": 9.9,
+      "incomingDamage": 113,
+      "continues": 0,
+      "bosses": {
+        "li": {
+          "hp": 350,
+          "attempts": 7,
+          "active": 5
+        }
+      }
+    },
+    {
+      "stage": "博望坡 · 下",
+      "arenas": 7,
+      "scroll": 4000,
+      "waves": 11,
+      "defeated": 21,
+      "seconds": 64.5,
+      "bossSeconds": 10.2,
+      "incomingDamage": 140,
+      "continues": 0,
+      "bosses": {
+        "dun": {
+          "hp": 410,
+          "attempts": 6,
+          "active": 4
+        }
+      }
+    },
+    {
+      "stage": "新野城",
+      "arenas": 7,
+      "scroll": 4150,
+      "waves": 11,
+      "defeated": 21,
+      "seconds": 71.4,
+      "bossSeconds": 10.1,
+      "incomingDamage": 150,
+      "continues": 0,
+      "bosses": {
+        "warden": {
+          "hp": 445,
+          "attempts": 6,
+          "active": 5
+        }
+      }
+    },
+    {
+      "stage": "白河",
+      "arenas": 7,
+      "scroll": 3940,
+      "waves": 11,
+      "defeated": 22,
+      "seconds": 72.3,
+      "bossSeconds": 13.2,
+      "incomingDamage": 151,
+      "continues": 0,
+      "bosses": {
+        "ren": {
+          "hp": 405,
+          "attempts": 8,
+          "active": 7
+        }
+      }
+    },
+    {
+      "stage": "长坂坡",
+      "arenas": 7,
+      "scroll": 4080,
+      "waves": 10,
+      "defeated": 26,
+      "seconds": 75.9,
+      "bossSeconds": 13.7,
+      "incomingDamage": 251,
+      "continues": 1,
+      "bosses": {
+        "dao": {
+          "hp": 390,
+          "attempts": 10,
+          "active": 9
+        }
+      }
+    },
+    {
+      "stage": "长坂桥",
+      "arenas": 7,
+      "scroll": 4050,
+      "waves": 11,
+      "defeated": 22,
+      "seconds": 74.5,
+      "bossSeconds": 13.1,
+      "incomingDamage": 165,
+      "continues": 0,
+      "bosses": {
+        "jie": {
+          "hp": 295,
+          "attempts": 7,
+          "active": 4
+        },
+        "yan": {
+          "hp": 320,
+          "attempts": 6,
+          "active": 5
+        }
+      }
+    },
+    {
+      "stage": "赤壁 · 上",
+      "arenas": 7,
+      "scroll": 4000,
+      "waves": 12,
+      "defeated": 23,
+      "seconds": 82.9,
+      "bossSeconds": 11.4,
+      "incomingDamage": 166,
+      "continues": 0,
+      "bosses": {
+        "liao": {
+          "hp": 410,
+          "attempts": 8,
+          "active": 7
+        }
+      }
+    },
+    {
+      "stage": "赤壁 · 下",
+      "arenas": 8,
+      "scroll": 4720,
+      "waves": 13,
+      "defeated": 25,
+      "seconds": 90.2,
+      "bossSeconds": 14.1,
+      "incomingDamage": 235,
+      "continues": 1,
+      "bosses": {
+        "huangxu": {
+          "hp": 450,
+          "attempts": 8,
+          "active": 7
+        }
+      }
+    },
+    {
+      "stage": "华容道",
+      "arenas": 9,
+      "scroll": 5330,
+      "waves": 15,
+      "defeated": 35,
+      "seconds": 113,
+      "bossSeconds": 25.2,
+      "incomingDamage": 248,
+      "continues": 1,
+      "bosses": {
+        "boss": {
+          "hp": 495,
+          "attempts": 8,
+          "active": 8
+        },
+        "admiral": {
+          "hp": 370,
+          "attempts": 7,
+          "active": 6
+        }
+      }
+    }
+  ]
+}

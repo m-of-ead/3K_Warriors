@@ -1,10 +1,10 @@
 {
-  "evidence_id": "ev_0417bd47173631b40571933b0e245467660012eea1d5d33b09a1f5df6e56e9a2",
+  "evidence_id": "ev_ea0269b3e00edef7ed8a5851e8dbcec23aa83c48f147697a6c62411421e66c9c",
   "evidence_format": 2,
   "subject": {
     "identity": {
       "kind": "file",
-      "sha256": "97e3f0342087b56af4e6521795d00cab9c63fa51f8bbea8a9c19b6ad3e518ccc",
+      "sha256": "36ed64b5f449fac81b9fc42f0c8db52b2ee403397c8a6b163d50606502875295",
       "selection": null,
       "format": "directory",
       "architecture": null
@@ -21,7 +21,7 @@
   "predicate_type": "rea.analysis-view",
   "operation": "inspect_analysis_view",
   "parameters": {
-    "parent_evidence_id": "ev_487af427024fd43dfdc6fd735abf42ede0f42652293aac2c4d98cbcce40e52a3",
+    "parent_evidence_id": "ev_63759e500f201b4793172c5e2098f6702f1ce96faf6863da75d85b1da347c57c",
     "view": {
       "kind": "summary"
     }
@@ -32,17 +32,17 @@
     "view": {
       "kind": "summary"
     },
-    "parent_evidence_id": "ev_487af427024fd43dfdc6fd735abf42ede0f42652293aac2c4d98cbcce40e52a3",
-    "parent_digest": "487af427024fd43dfdc6fd735abf42ede0f42652293aac2c4d98cbcce40e52a3",
-    "view_digest": "d095158ee0150f2be8f619ded376baf8041a29a3624229d72a0eb8455a003e02",
+    "parent_evidence_id": "ev_63759e500f201b4793172c5e2098f6702f1ce96faf6863da75d85b1da347c57c",
+    "parent_digest": "63759e500f201b4793172c5e2098f6702f1ce96faf6863da75d85b1da347c57c",
+    "view_digest": "93f23295477ed8cb9c48df7e04df579c408e5f28559d7f076d0e8404ca50daad",
     "artifact": {
       "path": "<project>/src",
-      "sha256": "97e3f0342087b56af4e6521795d00cab9c63fa51f8bbea8a9c19b6ad3e518ccc"
+      "sha256": "36ed64b5f449fac81b9fc42f0c8db52b2ee403397c8a6b163d50606502875295"
     },
     "coverage": {
       "status": "complete-within-view",
-      "examined": 24,
-      "total": 24,
+      "examined": 36,
+      "total": 36,
       "next_offset": null,
       "exhausted": true
     },
@@ -66,7 +66,7 @@
       "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
     ],
     "unknowns": [
-      "7709 semantic graph unknowns remain in the parent Evidence.",
+      "9172 semantic graph unknowns remain in the parent Evidence.",
       "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
       "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
       "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
@@ -90,16 +90,16 @@
     "summary": {
       "input_path": "<project>/src",
       "format": "directory",
-      "root_artifact_sha256": "97e3f0342087b56af4e6521795d00cab9c63fa51f8bbea8a9c19b6ad3e518ccc",
+      "root_artifact_sha256": "36ed64b5f449fac81b9fc42f0c8db52b2ee403397c8a6b163d50606502875295",
       "statistics": {
-        "relevant_files": 9,
+        "relevant_files": 11,
         "nested_asar_containers": 0,
-        "text_bytes_read": 119371,
+        "text_bytes_read": 143711,
         "invalid_utf8_files": 0,
-        "parsed_javascript_files": 9,
+        "parsed_javascript_files": 11,
         "skipped_javascript_files": 0,
-        "visited_ast_nodes": 32438,
-        "findings": 13,
+        "visited_ast_nodes": 38926,
+        "findings": 24,
         "modules": 0,
         "parse_failures": 0
       },
@@ -130,26 +130,26 @@
       },
       "coverage": {
         "static_sources": {
-          "sources": 9,
+          "sources": 11,
           "unmeasured_sources": 0,
           "syntax": {
-            "complete": 9,
+            "complete": 11,
             "recovered": 0,
             "failed": 0,
             "not-examined": 0
           },
           "semantics": {
-            "unknown_sources": 4,
+            "unknown_sources": 5,
             "unexamined_sources": 0
           },
           "examination": {
-            "complete": 8,
+            "complete": 10,
             "limited": 1,
             "not-examined": 0
           },
           "electron_applicability": {
             "observed": 0,
-            "unknown": 9
+            "unknown": 11
           }
         },
         "application": {
@@ -187,9 +187,9 @@
             {
               "family": "call-flow",
               "status": "partial",
-              "retained_relations": 1054,
+              "retained_relations": 1212,
               "omitted_relations": 0,
-              "unknown_count": 586
+              "unknown_count": 718
             },
             {
               "family": "child-process",
@@ -201,7 +201,7 @@
             {
               "family": "closure",
               "status": "partial",
-              "retained_relations": 731,
+              "retained_relations": 823,
               "omitted_relations": 0,
               "unknown_count": 0
             },
@@ -215,9 +215,9 @@
             {
               "family": "data-flow",
               "status": "partial",
-              "retained_relations": 8865,
+              "retained_relations": 10479,
               "omitted_relations": 0,
-              "unknown_count": 5148
+              "unknown_count": 6083
             },
             {
               "family": "event",
@@ -229,16 +229,16 @@
             {
               "family": "object-flow",
               "status": "partial",
-              "retained_relations": 1525,
+              "retained_relations": 1831,
               "omitted_relations": 0,
-              "unknown_count": 1965
+              "unknown_count": 2360
             },
             {
               "family": "promise-ownership",
               "status": "partial",
-              "retained_relations": 17,
+              "retained_relations": 18,
               "omitted_relations": 0,
-              "unknown_count": 8
+              "unknown_count": 9
             },
             {
               "family": "request",
@@ -264,7 +264,7 @@
           ]
         },
         "application_unknowns": 0,
-        "semantic_unknowns": 7709
+        "semantic_unknowns": 9172
       },
       "limitation_count": 17
     },
@@ -300,6 +300,6 @@
     }
   ],
   "evidence_links": [
-    "ev_487af427024fd43dfdc6fd735abf42ede0f42652293aac2c4d98cbcce40e52a3"
+    "ev_63759e500f201b4793172c5e2098f6702f1ce96faf6863da75d85b1da347c57c"
   ]
 }
