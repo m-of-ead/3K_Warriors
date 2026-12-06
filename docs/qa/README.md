@@ -1,6 +1,6 @@
 # 开发版验收
 
-当前十一章的实际结果与缺项见[山河征途验收](../chronicle.md)。当前包的证据为[浏览器报告](browser.json)、[iOS 模拟器报告](ios.json)、[兵器同尺图](polearm-scale.jpg)及[三种装备状态](equipment-states.jpg)。
+当前十一章的实际结果与缺项见[先主传战役验收](../chronicle.md)。当前包的证据为[浏览器报告](browser.json)、[iOS 模拟器报告](ios.json)、[兵器同尺图](polearm-scale.jpg)、[三种装备状态](equipment-states.jpg)、[马超握枪细节](ma-weapon.jpg)与[双人途中复活](duo-revive.jpg)。
 
 ## 旧九关开发版验收 · 历史快照
 

@@ -14,6 +14,15 @@ for(const [id,name] of [...S.cast,...officers,['guan-detail','关羽补充动作
   if(Math.abs(pct)>10.001)throw Error([name,id,i,k,pct].join(' '));
  }
 }
+for(const [id,actor] of Object.entries(report.actors)){
+ const rest=F[id][0],engaged=F[id].slice(4,8);
+ actor.attackGrowth={};
+ for(const key of ['head','trunk']){
+  const pct=100*(Math.max(...engaged.map(f=>f[key]))/rest[key]-1);
+  actor.attackGrowth[key]=+pct.toFixed(2);
+  if(pct>2.6)throw Error(id+' grows during its strike: '+key+' '+pct.toFixed(2)+'%');
+ }
+}
 const horse=F.horse;
 report.horse={poses:horse.length,barrel:horse[0].barrel,standingWithers:-horse[0].withers[1],standingSaddle:-horse[0].seat[1]};
 report.poses=Object.values(report.actors).reduce((n,a)=>n+a.poses,horse.length);

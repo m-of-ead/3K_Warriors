@@ -92,7 +92,7 @@ def pack(path,ids,variable):
             if annotation is not None:
                 ends=segment(name,i,annotation,w,h)
                 model=name.split('-')[0]
-                length={'ma':195,'levy':180,'li':190,'dao':190,'jie':192,'chun':192,'zhang':260,'guan':244,'rider':244}[model]
+                length={'ma':204,'levy':180,'li':190,'dao':190,'jie':192,'chun':192,'zhang':260,'guan':244,'rider':244}[model]
                 hidden=i in {'ma':(5,7),'ma-sig':(2,),'ma-seat':(3,)}.get(name,())
                 if model in ('guan','rider'):
                     # Keep the entire curved blade fixed. Adjust the butt along the straight shaft.

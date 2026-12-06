@@ -26,7 +26,7 @@
       "skill": "白龙贯阵",
       "hp": 105,
       "speed": 4.4,
-      "reach": 209,
+      "reach": 214,
       "power": 12,
       "start": 4,
       "signature": "飞翔剑"
@@ -86,7 +86,7 @@
       "skill": "铁骑破尘",
       "hp": 120,
       "speed": 4.15,
-      "reach": 141,
+      "reach": 133,
       "power": 16,
       "start": 7,
       "signature": "踏沙回锋"
@@ -1086,10 +1086,10 @@
     {
       "name": "涿郡破黄巾",
       "en": "YELLOW TURBANS",
-      "date": "184",
+      "date": "中平元年",
       "place": "幽州 · 涿郡",
       "biome": 0,
-      "intro": "黄巾起事，郡县征召义从。刘备一行赶往乡道，先救被困在粮车后的乡民。",
+      "intro": "张角起兵，黄巾将程远志率军进犯涿郡。刘备与关羽、张飞初领乡勇，沿田陌迎战。",
       "zones": [
         "乡亭",
         "粮场",
@@ -1100,11 +1100,12 @@
       ],
       "events": [
         "乡民沿渠撤，守住粮场出口。",
-        "黄巾聚到桥上，后队从麦田绕来。"
+        "程远志亲率后队，黄巾旗已过土桥。"
       ],
-      "line": "这袋粟，够一家人活过冬。你也要夺？",
+      "line": "黄巾列阵！随我迎上涿郡义军。",
       "after": "围栅开了。最后一辆粮车出村，关羽把剩下的粟留给守桥的人。",
       "boss": "levy",
+      "officer": "yan",
       "skin": "levy",
       "plan": "press:压杖 call:聚众|sweep:扫阵 flank:绕栅",
       "waves": [
@@ -1139,15 +1140,24 @@
         1,
         4
       ],
+      "map": {
+        "site": "涿郡",
+        "lon": 115.98,
+        "lat": 39.48,
+        "labelX": 6,
+        "labelY": -17
+      },
+      "episode": "涿郡初战，程远志列阵",
       "number": 1,
-      "chief": "渠帅",
+      "portrait": 0,
+      "chief": "程远志",
       "chiefs": [
         "levy"
       ],
       "extras": [],
       "scene": "chronicle-1",
       "battleScene": "scene-zhuo",
-      "story": "黄巾起事，郡县征召义从。刘备一行赶往乡道，先救被困在粮车后的乡民。",
+      "story": "张角起兵，黄巾将程远志率军进犯涿郡。刘备与关羽、张飞初领乡勇，沿田陌迎战。",
       "backup": [
         [],
         [
@@ -1174,25 +1184,26 @@
     {
       "name": "邺城会子龙",
       "en": "THE NORTHERN ROAD",
-      "date": "194–200",
+      "date": "建安四至五年",
       "place": "徐州 → 河北 · 邺",
       "biome": 1,
-      "intro": "从援徐州到兵败北投，部伍几度失散。河北渡头，一名白马旧识正替刘备收拢旧部。",
+      "intro": "刘备还军徐州。刺史车胄守下邳，关羽随军逼近城外渡头。此战之后，刘备才北走河北。",
       "zones": [
         "徐郊",
         "荒驿",
         "旧垒",
-        "河北渡",
+        "泗水渡",
         "河堤",
-        "邺外"
+        "下邳"
       ],
       "events": [
-        "把散兵引到驿道，沿水北上。",
-        "白马骑士在河堤接应。赵云请众人随他过渡。"
+        "沿泗水收拢旧部，再向下邳进兵。",
+        "刺史车胄已率部出城，在渡口布下阵势。"
       ],
-      "line": "渡船只剩一艘，你们到此为止。",
-      "after": "邺外重逢，刘备与赵云同帐叙旧。赵云带来的兵士已在帐前列队。",
+      "line": "我是徐州刺史。下邳的城门，由我来守！",
+      "after": "车胄败亡。次年刘备兵败北投，至邺城与赵云重逢，同帐叙旧。赵云带来的兵士已在帐前列队。",
       "boss": "elite",
+      "officer": "dao",
       "skin": "elite",
       "plan": "lunge:截渡 flank:侧锋|dash:夺舟 press:逼岸",
       "waves": [
@@ -1228,15 +1239,24 @@
         4,
         3
       ],
+      "map": {
+        "site": "下邳",
+        "lon": 117.95,
+        "lat": 34.14,
+        "labelX": 9,
+        "labelY": -15
+      },
+      "episode": "下邳破车胄，邺城会子龙",
       "number": 2,
-      "chief": "截渡校尉",
+      "portrait": 1,
+      "chief": "车胄",
       "chiefs": [
         "elite"
       ],
       "extras": [],
       "scene": "chronicle-2",
       "battleScene": "scene-scroll-2",
-      "story": "从援徐州到兵败北投，部伍几度失散。河北渡头，一名白马旧识正替刘备收拢旧部。",
+      "story": "刘备还军徐州。刺史车胄守下邳，关羽随军逼近城外渡头。此战之后，刘备才北走河北。",
       "backup": [
         [
           "levy",
@@ -1263,7 +1283,7 @@
     {
       "name": "博望设伏",
       "en": "BOWANG AMBUSH",
-      "date": "建安年间 · 约202",
+      "date": "约建安七年",
       "place": "南阳 · 博望",
       "biome": 0,
       "intro": "刘备在博望与夏侯惇等交兵。先退入林道，引追兵越过伏兵埋下的火种。",
@@ -1317,7 +1337,17 @@
         0
       ],
       "event": "fire",
+      "map": {
+        "site": "博望",
+        "lon": 112.74,
+        "lat": 33.22,
+        "labelX": 18,
+        "labelY": -18
+      },
+      "episode": "伏火起，追兵入林",
       "number": 3,
+      "portrait": 2,
+      "officer": "li",
       "chief": "李典",
       "chiefs": [
         "li"
@@ -1354,10 +1384,10 @@
     {
       "name": "弃新野",
       "en": "EXODUS FROM XINYE",
-      "date": "208",
+      "date": "建安十三年",
       "place": "荆州 · 新野至樊",
       "biome": 0,
-      "intro": "曹军南进，刘表病亡。随军南行的百姓堵在巷口，须让车队先过城外的窄门。",
+      "intro": "曹仁引前军逼近新野。随刘备南行的百姓堵在巷口，须让车队先过城外的窄门。",
       "zones": [
         "市井",
         "空巷",
@@ -1373,6 +1403,7 @@
       "line": "查车！城门口一个也别漏。",
       "after": "车辙从南门一路伸向当阳。行伍渐长，追兵却越来越近。",
       "boss": "retainer",
+      "officer": "ren",
       "skin": "retainer",
       "plan": "brace:封街 press:推盾|flank:夹道 dash:赶车",
       "waves": [
@@ -1407,15 +1438,24 @@
         1,
         2
       ],
+      "map": {
+        "site": "新野",
+        "lon": 112.36,
+        "lat": 32.52,
+        "labelX": -17,
+        "labelY": -10
+      },
+      "episode": "护百姓，突围出南门",
       "number": 4,
-      "chief": "前锋督",
+      "portrait": 3,
+      "chief": "曹仁",
       "chiefs": [
         "retainer"
       ],
       "extras": [],
       "scene": "chronicle-4",
       "battleScene": "scene-scroll-4",
-      "story": "曹军南进，刘表病亡。随军南行的百姓堵在巷口，须让车队先过城外的窄门。",
+      "story": "曹仁引前军逼近新野。随刘备南行的百姓堵在巷口，须让车队先过城外的窄门。",
       "backup": [
         [
           "guard",
@@ -1445,7 +1485,7 @@
     {
       "name": "鏖兵长坂",
       "en": "CHANGBAN FORD",
-      "date": "208",
+      "date": "建安十三年",
       "place": "当阳 · 长坂",
       "biome": 1,
       "intro": "曹军轻骑追上刘备。赵云护送家眷，张飞率骑拒后，渡口须在追骑合围前打通。",
@@ -1498,7 +1538,17 @@
         5
       ],
       "event": "horse",
+      "map": {
+        "site": "长坂",
+        "lon": 111.79,
+        "lat": 30.83,
+        "labelX": -29,
+        "labelY": -13
+      },
+      "episode": "张飞拒桥，虎豹骑至",
       "number": 5,
+      "portrait": 4,
+      "officer": "chun",
       "chief": "曹纯",
       "chiefs": [
         "chun"
@@ -1536,10 +1586,10 @@
     {
       "name": "火烧赤壁",
       "en": "FIRE AT RED CLIFFS",
-      "date": "208 冬",
+      "date": "建安十三年冬",
       "place": "长江 · 赤壁至乌林",
       "biome": 2,
-      "intro": "孙刘合兵拒曹。黄盖的火船已出江口，岸上接应队要夺下栈桥，让后船靠岸。",
+      "intro": "孙刘合兵拒曹。黄盖的火船已出江口，岸上接应队要夺下栈桥。曹操在水营督战，文聘护持退路。",
       "zones": [
         "芦岸",
         "江埠",
@@ -1550,13 +1600,15 @@
       ],
       "events": [
         "江心亮起第一点火光，敌船正在解缆。",
-        "营栈已起火，靠近引火处截断增援。"
+        "曹操在水营收军，文聘已带兵赶往栈桥。"
       ],
       "line": "斩断缆绳！先把人带离火线！",
-      "after": "水营失守，曹军撤离江岸。联军乘势追击，泥道上不断传来车轴折断的声响。",
+      "after": "文聘部退，曹操已从乌林引军北还。联军乘势追击，泥道上不断传来车轴折断的声响。",
       "boss": "elite",
+      "officer": "pin",
+      "opener": "曹操",
       "skin": "elite",
-      "plan": "volley:掷刃 press:护缆|leap:跳帮 sweep:断后",
+      "plan": "call:传令 flank:撤营|call:传令 flank:撤营",
       "waves": [
         [
           "archer",
@@ -1590,15 +1642,24 @@
         6
       ],
       "event": "fire",
+      "map": {
+        "site": "赤壁",
+        "lon": 113.63,
+        "lat": 29.87,
+        "labelX": 33,
+        "labelY": 0
+      },
+      "episode": "火船入营，争夺栈桥",
       "number": 6,
-      "chief": "水营都伯",
+      "portrait": 11,
+      "chief": "文聘",
       "chiefs": [
         "elite"
       ],
       "extras": [],
       "scene": "chronicle-6",
       "battleScene": "scene9",
-      "story": "孙刘合兵拒曹。黄盖的火船已出江口，岸上接应队要夺下栈桥，让后船靠岸。",
+      "story": "孙刘合兵拒曹。黄盖的火船已出江口，岸上接应队要夺下栈桥。曹操在水营督战，文聘护持退路。",
       "backup": [
         [
           "levy",
@@ -1628,7 +1689,7 @@
     {
       "name": "华容道",
       "en": "HUARONG MIRE",
-      "date": "208 冬",
+      "date": "建安十三年冬",
       "place": "荆州 · 华容道",
       "biome": 1,
       "intro": "曹军自赤壁退走，雨后泥泞。追兵沿弃辎前进，须从乱石与殿后阵间找出通路。",
@@ -1642,11 +1703,12 @@
       ],
       "events": [
         "前队回报，弃车旁的坡壁正在落石。",
-        "殿后军守住岔道，溃卒已越过山口。"
+        "张辽引骑殿后，曹军主队已越过山口。"
       ],
       "line": "车马留给你们。要追主队，就先过我这里。",
       "after": "主队已远，谷中只剩泥水和断辕。诸军转向南岸，争夺荆州的郡县。",
       "boss": "retainer",
+      "officer": "liao",
       "skin": "retainer",
       "plan": "brace:护辎 lunge:守隘|quake:震道 flank:回身",
       "waves": [
@@ -1682,8 +1744,17 @@
         8
       ],
       "event": "rocks",
+      "map": {
+        "site": "华容道",
+        "lon": 112.87,
+        "lat": 30,
+        "labelX": -2,
+        "labelY": 23
+      },
+      "episode": "泥道逐敌，破殿后阵",
       "number": 7,
-      "chief": "殿后军候",
+      "portrait": 6,
+      "chief": "张辽",
       "chiefs": [
         "retainer"
       ],
@@ -1720,10 +1791,10 @@
     {
       "name": "取荆南四郡",
       "en": "THE SOUTHERN COMMANDERIES",
-      "date": "208–209",
+      "date": "建安十三至十四年",
       "place": "荆南 · 长沙",
       "biome": 0,
-      "intro": "江南四郡相继归附。长沙城外尚有散兵闭栅，黄忠派人传话，要为交接兵籍留下通路。",
+      "intro": "刘备南取四郡。关羽兵临长沙，韩玄帐下管军校尉杨龄请战，领兵出城。",
       "zones": [
         "南陌",
         "堰口",
@@ -1733,12 +1804,13 @@
         "长沙城外"
       ],
       "events": [
-        "仓吏抱着户籍出门，替他守住堰口。",
-        "一支信箭落在栅前，黄忠已备好城中兵册。"
+        "长沙前军已过堰口，迎着校尉旗向前。",
+        "城上鼓响，杨龄挺枪出阵。"
       ],
-      "line": "郡中换旗，谁保我们一营人的生路？",
+      "line": "长沙校尉杨龄，来会关将军！",
       "after": "长沙兵籍交割。黄忠收起弓，立在刘备军前，愿随军西行。",
       "boss": "levy",
+      "officer": "jie",
       "skin": "levy",
       "plan": "volley:鸣镝 flank:抄堰|lunge:破栅 volley:急矢",
       "waves": [
@@ -1773,15 +1845,24 @@
         0,
         2
       ],
+      "map": {
+        "site": "长沙",
+        "lon": 112.98,
+        "lat": 28.2,
+        "labelX": 14,
+        "labelY": 14
+      },
+      "episode": "郡栅交兵，杨龄迎战",
       "number": 8,
-      "chief": "守栅曲长",
+      "portrait": 7,
+      "chief": "杨龄",
       "chiefs": [
         "levy"
       ],
       "extras": [],
       "scene": "chronicle-8",
       "battleScene": "scene3",
-      "story": "江南四郡相继归附。长沙城外尚有散兵闭栅，黄忠派人传话，要为交接兵籍留下通路。",
+      "story": "刘备南取四郡。关羽兵临长沙，韩玄帐下管军校尉杨龄请战，领兵出城。",
       "backup": [
         [
           "archer",
@@ -1810,8 +1891,8 @@
     {
       "name": "进兵西川",
       "en": "ROADS INTO SHU",
-      "date": "211–214",
-      "place": "益州 · 葭萌至雒城",
+      "date": "建安十六至十九年",
+      "place": "益州 · 葭萌至涪",
       "biome": 0,
       "intro": "应邀入蜀后，两军终于反目。魏延领部曲行军，请一支援队上栈道接应运粮队。",
       "zones": [
@@ -1820,15 +1901,16 @@
         "栈道",
         "粮关",
         "涪道",
-        "雒外"
+        "涪水"
       ],
       "events": [
         "竹林尽头是栈道，山上的粮队正在求援。",
-        "魏延部曲在粮关会合。守住山道，才能把粮送到雒城。"
+        "魏延部曲在粮关会合。张任引军据涪水，封住进路。"
       ],
       "line": "东面的路窄，多少人上来都是一样。",
       "after": "雒城方向的山道贯通，粮车开始西运。成都的使者日夜往返于营前。",
       "boss": "retainer",
+      "officer": "dun",
       "skin": "retainer",
       "plan": "brace:闭关 quake:震栈|call:催军 lunge:夺隘",
       "waves": [
@@ -1864,8 +1946,17 @@
         2
       ],
       "event": "convoy",
+      "map": {
+        "site": "涪",
+        "lon": 104.73,
+        "lat": 31.47,
+        "labelX": -20,
+        "labelY": -17
+      },
+      "episode": "涪水迎张任，栈道接粮队",
       "number": 9,
-      "chief": "关垒督",
+      "portrait": 8,
+      "chief": "张任",
       "chiefs": [
         "retainer"
       ],
@@ -1903,25 +1994,26 @@
     {
       "name": "刘璋献成都",
       "en": "THE GATES OF CHENGDU",
-      "date": "214",
-      "place": "益州 · 成都城外",
+      "date": "建安十九年",
+      "place": "益州 · 雒城至成都",
       "biome": 0,
-      "intro": "刘备进围成都，马超来归。城外一部拒绝撤哨，先平息营栅冲突，让使者安全进城。",
+      "intro": "刘璋之子刘循据守雒城，挡住通往成都的路。先破雒城守军，再随大队南下受降。",
       "zones": [
         "城郊",
         "牧栏",
         "营道",
         "外哨",
-        "使驿",
-        "城门"
+        "城壕",
+        "雒城"
       ],
       "events": [
-        "西边马蹄声起，来骑持孟起军旗。",
-        "马超在北面列营，成都使者来到门外。"
+        "雒城守军换防，先夺城外两座营栅。",
+        "刘循亲率守军，列阵雒城门下。"
       ],
-      "line": "我只认旧营的军令。要我撤旗，拿出凭据！",
-      "after": "刘璋出降，成都开门。马超的西凉骑队在城北归营，孟起立枪听令。",
+      "line": "父亲把雒城交给我，益州军随我迎战！",
+      "after": "雒城既下，大军南围成都。刘璋出降，成都开门。马超的西凉骑队在城北归营，孟起立枪听令。",
       "boss": "elite",
+      "officer": "dao",
       "skin": "elite",
       "plan": "dash:逼营 sweep:断路|flank:侧突 leap:越栅",
       "waves": [
@@ -1957,15 +2049,24 @@
         2
       ],
       "event": "horse",
+      "map": {
+        "site": "雒城",
+        "lon": 104.24,
+        "lat": 30.99,
+        "labelX": -10,
+        "labelY": 21
+      },
+      "episode": "破雒城，入成都受降",
       "number": 10,
-      "chief": "外哨骑督",
+      "portrait": 9,
+      "chief": "刘循",
       "chiefs": [
         "elite"
       ],
       "extras": [],
       "scene": "chronicle-10",
       "battleScene": "scene-scroll-10",
-      "story": "刘备进围成都，马超来归。城外一部拒绝撤哨，先平息营栅冲突，让使者安全进城。",
+      "story": "刘璋之子刘循据守雒城，挡住通往成都的路。先破雒城守军，再随大队南下受降。",
       "backup": [
         [
           "guard",
@@ -1995,7 +2096,7 @@
     {
       "name": "定军山",
       "en": "DINGJUN MOUNTAIN",
-      "date": "219",
+      "date": "建安二十四年",
       "place": "汉中 · 定军山",
       "biome": 0,
       "intro": "刘备渡沔水据山扎营。黄忠候在高处，待夏侯渊分兵救火，全军下击。",
@@ -2055,7 +2156,17 @@
         1
       ],
       "event": "fire",
+      "map": {
+        "site": "定军山",
+        "lon": 106.68,
+        "lat": 33.12,
+        "labelX": 14,
+        "labelY": -16
+      },
+      "episode": "战鼓催阵，黄忠下山",
       "number": 11,
+      "portrait": 10,
+      "officer": "yuan",
       "chief": "夏侯渊",
       "chiefs": [
         "yuan"
@@ -2801,7 +2912,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 12,
-      "reach": 209,
+      "reach": 214,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2824,7 +2935,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 16,
-      "reach": 220,
+      "reach": 225,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -2847,7 +2958,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 20,
-      "reach": 209,
+      "reach": 214,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2870,7 +2981,7 @@
       "active": 13,
       "recovery": 8,
       "damage": 19,
-      "reach": 209,
+      "reach": 214,
       "lane": 33,
       "all": false,
       "heavy": false,
@@ -2893,7 +3004,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 20,
-      "reach": 209,
+      "reach": 214,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -2916,7 +3027,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 44,
-      "reach": 209,
+      "reach": 214,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -2985,7 +3096,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 17,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -3008,7 +3119,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 21,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -3031,7 +3142,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -3054,7 +3165,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -3077,7 +3188,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 190,
+      "reach": 196,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -3330,7 +3441,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 17,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -3353,7 +3464,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 21,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -3376,7 +3487,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -3399,7 +3510,7 @@
       "active": 6,
       "recovery": 9,
       "damage": 25,
-      "reach": 190,
+      "reach": 196,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -3422,7 +3533,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 190,
+      "reach": 196,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -4894,7 +5005,7 @@
       "active": 6,
       "recovery": 11,
       "damage": 20,
-      "reach": 154,
+      "reach": 155,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5239,7 +5350,7 @@
       "active": 6,
       "recovery": 11,
       "damage": 20,
-      "reach": 154,
+      "reach": 155,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5561,7 +5672,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 16,
-      "reach": 141,
+      "reach": 133,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5584,7 +5695,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 20,
-      "reach": 144,
+      "reach": 136,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5607,7 +5718,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 24,
-      "reach": 141,
+      "reach": 133,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -5630,7 +5741,7 @@
       "active": 13,
       "recovery": 8,
       "damage": 23,
-      "reach": 141,
+      "reach": 133,
       "lane": 33,
       "all": false,
       "heavy": false,
@@ -5653,7 +5764,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 24,
-      "reach": 141,
+      "reach": 133,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -5676,7 +5787,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 44,
-      "reach": 141,
+      "reach": 133,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -5722,7 +5833,7 @@
       "active": 16,
       "recovery": 17,
       "damage": 18,
-      "reach": 153,
+      "reach": 145,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -5745,7 +5856,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 21,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5768,7 +5879,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 25,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5791,7 +5902,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 29,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -5814,7 +5925,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 29,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -5837,7 +5948,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 159,
+      "reach": 151,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -5906,7 +6017,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 16,
-      "reach": 141,
+      "reach": 133,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5929,7 +6040,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 20,
-      "reach": 144,
+      "reach": 136,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -5952,7 +6063,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 24,
-      "reach": 141,
+      "reach": 133,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -5975,7 +6086,7 @@
       "active": 13,
       "recovery": 8,
       "damage": 23,
-      "reach": 141,
+      "reach": 133,
       "lane": 33,
       "all": false,
       "heavy": false,
@@ -5998,7 +6109,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 24,
-      "reach": 141,
+      "reach": 133,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -6021,7 +6132,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 44,
-      "reach": 141,
+      "reach": 133,
       "lane": 65,
       "all": true,
       "heavy": true,
@@ -6067,7 +6178,7 @@
       "active": 16,
       "recovery": 17,
       "damage": 18,
-      "reach": 153,
+      "reach": 145,
       "lane": 28,
       "all": false,
       "heavy": true,
@@ -6090,7 +6201,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 21,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -6113,7 +6224,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 25,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": false,
@@ -6136,7 +6247,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 29,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -6159,7 +6270,7 @@
       "active": 6,
       "recovery": 12,
       "damage": 29,
-      "reach": 159,
+      "reach": 151,
       "lane": 27,
       "all": false,
       "heavy": true,
@@ -6182,7 +6293,7 @@
       "active": 14,
       "recovery": 18,
       "damage": 49,
-      "reach": 159,
+      "reach": 151,
       "lane": 65,
       "all": true,
       "heavy": true,

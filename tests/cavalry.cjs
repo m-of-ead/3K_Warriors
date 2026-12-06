@@ -10,22 +10,34 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
   const files=await p.evaluate(async()=>{
    const F=Poses.frames,A=StageArt,out={};
    const all=A.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2])),riders=all.filter(([id])=>F[A.seat(id)]);
-   const images={};const keys=new Set(['horse',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
+   const images={};const keys=new Set(['horse','officer-faces',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
    await Promise.all([...keys].map(async key=>{const im=new Image;im.src='assets/'+key+'.webp';await im.decode();images[key]=im;}));
    function board(w,h){const el=document.createElement('canvas');el.width=w;el.height=h;const c=el.getContext('2d');c.fillStyle='#393732';c.fillRect(0,0,w,h);return c}
    function label(c,s,x,y,size=20){c.fillStyle='#f7e2bb';c.font='600 '+size+'px Georgia, "Songti SC", serif';c.fillText(s,x,y)}
    function line(c,x,y,w){c.fillStyle='#9d8064';c.fillRect(x,y,w,1)}
    function save(c,key){out[key]=c.canvas.toDataURL('image/jpeg',.89).split(',')[1];}
-   const row=board(1960,Math.ceil(K.lineup().length/5)*235+72);
+   const row=board(1960,Math.ceil(K.lineup().length/5)*316+72);
    label(row,'全员步战同尺　／　以足底对齐，头高不计发髻与盔缨',25,39,25);
-   for(const [i,[id,name,role]] of K.lineup().entries()){
-    const x=i%5*392,y=Math.floor(i/5)*235+68,foot=y+173;line(row,x,foot,390);
-    A.paint(row,images,[A.part(id,0)],x+155,foot);
+   for(const [i,[id,name,role,portrait]] of K.lineup().entries()){
+    const x=i%5*392,y=Math.floor(i/5)*316+68,foot=y+262;line(row,x,foot,390);
+    A.paint(row,images,[A.part(id,0)],x+155,foot,1,portrait);
     label(row,name+'　'+role,x+14,foot+24);const f=F[id][0];
     label(row,'脚底至面中 '+(-f.face[1]).toFixed(0)+'　头高 '+f.head.toFixed(1)+' px',x+14,foot+48,15);
    }
    save(row,'cast-at-scale');
-   const heights=[218,294,275,294,282,294,338];
+   const cast=K.lineup(),cell=215,rh=230,chart=board(8*cell,67+Math.ceil(cast.length/2)*rh);
+   label(chart,'出场人物同尺　／　每组依次为待命、蓄势、击出、收势',18,36,24);
+   for(const [j,[id,name,role,portrait]] of cast.entries()){
+    const left=j%2*4*cell,top=67+Math.floor(j/2)*rh,ground=top+198;
+    line(chart,left+5,ground,4*cell-10);
+    for(const [k,pose] of [0,4,5,6].entries()){
+     const x=left+cell*k;chart.save();chart.translate(x+89,ground);chart.scale(.69,.69);
+     A.paint(chart,images,[A.part(id,pose)],0,0,1,portrait);chart.restore();
+    }
+    label(chart,name+' · '+role,left+8,ground+23,16);
+   }
+   save(chart,'combat-scale');
+   const heights=[305,294,275,294,282,294,338];
    const pair=board(900,65+heights.reduce((sum,h)=>sum+h,0));
    label(pair,'关羽与张飞　／　同尺度、同落脚线',24,38,26);
    const ids=['guan','zhang'];

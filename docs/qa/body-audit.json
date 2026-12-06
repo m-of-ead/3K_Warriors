@@ -1,5 +1,5 @@
 {
-  "zip": "1b4960be1d6cd0b5ff635a7c07c70b3b144c75c6d8af490f8efb4846f6d89b55",
+  "zip": "41fdc35370ee2d4fb64e6be6ce7a43f893453508fff0dd01a5adef039323d38c",
   "units": "game px, hand-marked projected body landmarks",
   "actors": {
     "guan": {
@@ -14,14 +14,18 @@
       ],
       "faceHeight": 152,
       "head": 19.76,
-      "trunk": 60.97,
+      "trunk": 60.96999999999999,
       "maxHeadDelta": {
         "pose": "guan-foot / 11",
         "percent": -8.198
       },
       "maxTrunkDelta": {
-        "pose": "guan / 7",
-        "percent": -5.445
+        "pose": "guan-foot / 9",
+        "percent": -5.281
+      },
+      "attackGrowth": {
+        "head": 2.48,
+        "trunk": -1.31
       }
     },
     "zhao": {
@@ -36,7 +40,7 @@
       ],
       "faceHeight": 146,
       "head": 19.47,
-      "trunk": 52.82,
+      "trunk": 52.81999999999999,
       "maxHeadDelta": {
         "pose": "zhao-foot / 11",
         "percent": -8.731
@@ -44,6 +48,10 @@
       "maxTrunkDelta": {
         "pose": "zhao-foot / 7",
         "percent": -7.156
+      },
+      "attackGrowth": {
+        "head": 2.26,
+        "trunk": 2.27
       }
     },
     "zhang": {
@@ -57,7 +65,7 @@
       ],
       "faceHeight": 136,
       "head": 19.38158708734042,
-      "trunk": 55.0829257346382,
+      "trunk": 55.08292573463821,
       "maxHeadDelta": {
         "pose": "zhang-seat / 1",
         "percent": -9.429
@@ -65,6 +73,10 @@
       "maxTrunkDelta": {
         "pose": "zhang-seat / 4",
         "percent": -8.347
+      },
+      "attackGrowth": {
+        "head": 2.5,
+        "trunk": 1.04
       }
     },
     "huang": {
@@ -86,6 +98,10 @@
       "maxTrunkDelta": {
         "pose": "huang-sig / 3",
         "percent": -6.669
+      },
+      "attackGrowth": {
+        "head": 2.01,
+        "trunk": 0
       }
     },
     "wei": {
@@ -107,6 +123,10 @@
       "maxTrunkDelta": {
         "pose": "wei-seat / 6",
         "percent": -6.236
+      },
+      "attackGrowth": {
+        "head": 2.49,
+        "trunk": -2.29
       }
     },
     "ma": {
@@ -118,15 +138,19 @@
         "ma-seat",
         "ma-bare"
       ],
-      "faceHeight": 145,
-      "head": 20,
-      "trunk": 60.97,
+      "faceHeight": 137,
+      "head": 18.9,
+      "trunk": 57.599999999999994,
       "maxHeadDelta": {
         "percent": 0
       },
       "maxTrunkDelta": {
         "pose": "ma-bare / 4",
-        "percent": 6.216
+        "percent": 6.233
+      },
+      "attackGrowth": {
+        "head": 0,
+        "trunk": -4.86
       }
     },
     "guard": {
@@ -140,11 +164,15 @@
       "trunk": 54.18,
       "maxHeadDelta": {
         "pose": "guard / 6",
-        "percent": -3.713
+        "percent": -3.452
       },
       "maxTrunkDelta": {
         "pose": "guard / 2",
         "percent": 7.161
+      },
+      "attackGrowth": {
+        "head": -1.26,
+        "trunk": 2.49
       }
     },
     "archer": {
@@ -163,6 +191,10 @@
       "maxTrunkDelta": {
         "pose": "archer / 11",
         "percent": -6.511
+      },
+      "attackGrowth": {
+        "head": 2.47,
+        "trunk": -3.24
       }
     },
     "elite": {
@@ -179,8 +211,12 @@
         "percent": 4.399
       },
       "maxTrunkDelta": {
-        "pose": "elite / 7",
-        "percent": 4.462
+        "pose": "elite / 12",
+        "percent": -4.26
+      },
+      "attackGrowth": {
+        "head": 1.99,
+        "trunk": 2.49
       }
     },
     "boss": {
@@ -194,12 +230,16 @@
       "head": 19.87,
       "trunk": 58.67,
       "maxHeadDelta": {
-        "pose": "boss / 8",
-        "percent": 4.328
+        "pose": "boss / 2",
+        "percent": 3.221
       },
       "maxTrunkDelta": {
         "pose": "boss-seat / 2",
         "percent": -5.147
+      },
+      "attackGrowth": {
+        "head": 2.47,
+        "trunk": -1.3
       }
     },
     "warden": {
@@ -213,12 +253,16 @@
       "head": 21.14,
       "trunk": 59.89,
       "maxHeadDelta": {
-        "pose": "warden / 6",
-        "percent": -3.217
+        "pose": "warden-seat / 4",
+        "percent": -3.5
       },
       "maxTrunkDelta": {
-        "pose": "warden-seat / 4",
-        "percent": 3.356
+        "pose": "warden / 4",
+        "percent": 3.206
+      },
+      "attackGrowth": {
+        "head": 2.51,
+        "trunk": 2.5
       }
     },
     "admiral": {
@@ -238,6 +282,33 @@
       "maxTrunkDelta": {
         "pose": "admiral / 12",
         "percent": -7.397
+      },
+      "attackGrowth": {
+        "head": 2.48,
+        "trunk": 2.27
+      }
+    },
+    "ritualist": {
+      "name": "张角",
+      "poses": 18,
+      "atlases": [
+        "ritualist",
+        "ritualist-seat"
+      ],
+      "faceHeight": 138.6,
+      "head": 16.83,
+      "trunk": 46.86,
+      "maxHeadDelta": {
+        "pose": "ritualist / 11",
+        "percent": 2.377
+      },
+      "maxTrunkDelta": {
+        "pose": "ritualist / 11",
+        "percent": 8.344
+      },
+      "attackGrowth": {
+        "head": 0.77,
+        "trunk": 2.01
       }
     },
     "yuan": {
@@ -256,6 +327,10 @@
       "maxTrunkDelta": {
         "pose": "yuan / 4",
         "percent": 7.383
+      },
+      "attackGrowth": {
+        "head": 0,
+        "trunk": -0.07
       }
     },
     "li": {
@@ -274,6 +349,10 @@
       "maxTrunkDelta": {
         "pose": "li / 4",
         "percent": 5.516
+      },
+      "attackGrowth": {
+        "head": 0,
+        "trunk": 0
       }
     },
     "dun": {
@@ -293,6 +372,10 @@
       "maxTrunkDelta": {
         "pose": "dun-seat / 6",
         "percent": -3.432
+      },
+      "attackGrowth": {
+        "head": 2.14,
+        "trunk": -1.19
       }
     },
     "ren": {
@@ -306,12 +389,16 @@
       "head": 21.15,
       "trunk": 55.15,
       "maxHeadDelta": {
-        "pose": "ren-seat / 5",
-        "percent": 4.113
+        "pose": "ren / 12",
+        "percent": 3.121
       },
       "maxTrunkDelta": {
         "pose": "ren-seat / 2",
         "percent": -8.141
+      },
+      "attackGrowth": {
+        "head": 2.51,
+        "trunk": -0.27
       }
     },
     "dao": {
@@ -331,6 +418,10 @@
       "maxTrunkDelta": {
         "pose": "dao / 4",
         "percent": 7.289
+      },
+      "attackGrowth": {
+        "head": -1.15,
+        "trunk": 2.5
       }
     },
     "jie": {
@@ -349,6 +440,10 @@
       "maxTrunkDelta": {
         "pose": "jie / 4",
         "percent": 6.841
+      },
+      "attackGrowth": {
+        "head": 0,
+        "trunk": 0
       }
     },
     "yan": {
@@ -362,12 +457,16 @@
       "head": 19.55,
       "trunk": 54.99,
       "maxHeadDelta": {
-        "pose": "yan / 5",
-        "percent": 6.394
+        "pose": "yan / 12",
+        "percent": 2.711
       },
       "maxTrunkDelta": {
-        "pose": "yan-seat / 3",
-        "percent": -6.019
+        "pose": "yan / 5",
+        "percent": -5.001
+      },
+      "attackGrowth": {
+        "head": 2.51,
+        "trunk": 1.65
       }
     },
     "liao": {
@@ -382,11 +481,15 @@
       "trunk": 54.57,
       "maxHeadDelta": {
         "pose": "liao / 5",
-        "percent": 3.987
+        "percent": 2.471
       },
       "maxTrunkDelta": {
         "pose": "liao / 5",
         "percent": -3.867
+      },
+      "attackGrowth": {
+        "head": 2.47,
+        "trunk": 1.47
       }
     },
     "huangxu": {
@@ -400,12 +503,16 @@
       "head": 17.9,
       "trunk": 61.46,
       "maxHeadDelta": {
-        "pose": "huangxu / 8",
-        "percent": 9.609
+        "pose": "huangxu-seat / 3",
+        "percent": 9.106
       },
       "maxTrunkDelta": {
         "pose": "huangxu / 4",
         "percent": -9.762
+      },
+      "attackGrowth": {
+        "head": 2.51,
+        "trunk": -0.98
       }
     },
     "levy": {
@@ -424,6 +531,10 @@
       "maxTrunkDelta": {
         "pose": "levy / 9",
         "percent": 4.585
+      },
+      "attackGrowth": {
+        "head": 0.67,
+        "trunk": 2.5
       }
     },
     "retainer": {
@@ -442,6 +553,10 @@
       "maxTrunkDelta": {
         "pose": "retainer / 4",
         "percent": -5.574
+      },
+      "attackGrowth": {
+        "head": 2.5,
+        "trunk": 0
       }
     },
     "chun": {
@@ -459,8 +574,12 @@
         "percent": -9.808
       },
       "maxTrunkDelta": {
-        "pose": "chun / 5",
-        "percent": 6.962
+        "pose": "chun-seat / 5",
+        "percent": 4.805
+      },
+      "attackGrowth": {
+        "head": -2.07,
+        "trunk": 2.5
       }
     },
     "en": {
@@ -479,6 +598,10 @@
       "maxTrunkDelta": {
         "pose": "en / 4",
         "percent": 4.37
+      },
+      "attackGrowth": {
+        "head": 2.51,
+        "trunk": 2.51
       }
     },
     "pin": {
@@ -493,11 +616,15 @@
       "trunk": 55.94,
       "maxHeadDelta": {
         "pose": "pin / 5",
-        "percent": 3.218
+        "percent": 2.464
       },
       "maxTrunkDelta": {
         "pose": "pin / 3",
         "percent": -7.776
+      },
+      "attackGrowth": {
+        "head": 2.46,
+        "trunk": 0.46
       }
     }
   },
@@ -507,5 +634,5 @@
     "standingWithers": 146.11,
     "standingSaddle": 138.71
   },
-  "poses": 566
+  "poses": 584
 }

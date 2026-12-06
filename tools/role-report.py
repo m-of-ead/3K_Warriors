@@ -27,7 +27,7 @@ def paint_far(canvas,id,i,x,y):
  canvas.paste(im,(round(x+left*size),round(y+top*size)),im)
 doc=['# 逐姿势尺寸表','', '所有尺寸为游戏像素。人工标点有误差，面腰距为面部中心至腰带中心的投影距离，装备跨度为整件装备在图中的估算长度。红线为落脚基准。姿势图按同一倍率顺序排布，腾空帧在表中省去运动高度。','']
 for k,cn in names.items():
- m=F[k];n=len(m);W,H=346,(245 if (k=='rider' or k.endswith('-seat')) else 208)
+ m=F[k];n=len(m);W,H=346,(245 if (k=='rider' or k.endswith('-seat')) else 245)
  sheet=Image.new('RGB',(W*3,H*((n+2)//3)),'#64615a');draw=ImageDraw.Draw(sheet)
  doc.extend(['## '+cn,'','!['+cn+'动作图]('+k+'.jpg)',''])
  if k!='horse':doc.extend(['| 序号 | 姿势 | 面腰距 | 头高 | 装备跨度 | 图幅宽 × 高 |','|---:|---|---:|---:|---:|---:|'])
@@ -47,9 +47,9 @@ for k,cn in names.items():
  doc.append('');sheet.save(out/(k+'.jpg'),quality=84)
 (out/'frames.md').write_text('\n'.join(doc))
 
-ids=['guan','zhao','zhang','huang','wei']
+ids=['guan','zhao','zhang','huang','wei','ma']
 size=.86
-sheet=Image.new('RGB',(1050,5*226),'#b5a58e')
+sheet=Image.new('RGB',(1050,len(ids)*226),'#b5a58e')
 for j,k in enumerate(ids):
  y=j*226+204
  a=k+'-foot' if j<3 else k

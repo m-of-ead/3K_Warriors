@@ -2,6 +2,7 @@
 const Duel=(()=>{
 // windup / active / recovery / reach / depth / movement / damage
 const actions={
+ thunder:[43,12,32,430,34,0,26],
  dash:[28,17,32,90,24,11,22],ride:[32,21,39,100,26,13,26],flank:[24,16,29,100,22,9,19],
  press:[24,12,29,115,29,4,18],sweep:[33,13,35,128,39,2,24],quake:[41,9,42,106,50,1,29],
  brace:[37,15,35,88,25,7,23],lunge:[22,14,27,131,17,6,21],volley:[29,20,33,460,19,0,15],

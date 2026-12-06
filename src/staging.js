@@ -15,6 +15,7 @@ const bare=id=>['guan','zhang'].includes(id)?id+'-foot':id+'-bare';
 const seat=id=>id==='guan'?'rider':id+'-seat',seated=id=>id==='rider'||id.endsWith('-seat');
 const skills=['断铠击','飞翔剑','粉碎拳','斩断弓','斩马蹴','踏沙回锋'];
 cast.splice(3,0,['huang','黄忠','武将','弓'],['wei','魏延','武将','刀'],['ma','马超','武将','骑枪']);
+cast.push(['ritualist','张角','主将','天公法杖'],['ritualist-seat','张角骑战','骑乘','天公法杖']);
 cast.push(['yuan','夏侯渊','主将','刀']);
 cast.push(...[['li','李典'],['dun','夏侯惇'],['ren','曹仁'],['dao','淳于导'],['jie','夏侯杰'],['yan','晏明'],['liao','张辽'],['huangxu','徐晃']].map(([id,n])=>[id,n,'主将','步战']));
 for(let [i,id] of heroIds.entries()){
@@ -28,7 +29,10 @@ const labels=['待机','迈步','过步','换步','蓄势','挥击','收势','�
 const extras=['举刀','斜挥','归势','落地','擒拿','投摔'];
 const horseNames=['驻立','左触地','收腿','右触地','蹬地','腾跃','半扬蹄','扬蹄'];
 const riderNames=['驻马','行进','蓄势','骑击','收势','扬蹄'];
-function name(id,i){return (id==='horse'?horseNames:seated(id)?riderNames:id.endsWith('-sig')?['起手','发力','出击','随势','收势','归位']:id==='guan-detail'?extras:labels)[i]}
+function name(id,i){
+ if(id==='ritualist')return ['持杖','迈步','过步','换步','聚雷','引雷','收式','引雷','腾空','受击','倒地','整阵'][i];
+ if(id==='ritualist-seat')return ['驻马','行进','聚雷','引雷','收式','勒马'][i];
+ return (id==='horse'?horseNames:seated(id)?riderNames:id.endsWith('-sig')?['起手','发力','出击','随势','收势','归位']:id==='guan-detail'?extras:labels)[i]}
 function part(id,i,x=0,y=0){let m=data.frames[id][i],r=m.crop;
  return {id,i,x:x-m.origin[0],y:y-m.origin[1],w:r[2]/data.density,h:r[3]/data.density};}
 const officerSeats=new Set(['boss','warden','admiral','li','ren','dao','jie','yan','liao','pin','yuan'].map(seat));
@@ -88,6 +92,11 @@ function plan(o,win=false){
   if(a?.aim)list[1].joint=joint(data.frames[list[1].id][rider],a);
   return list;
  }
+ if(a?.type==='signature'&&o.equipment&&o.armed&&['guan','zhang','zhao'].includes(o.id)&&!o.stun&&o.hp&&!win){
+  const lift=active?a.lift*Math.sin(Math.PI*(a.t-a.startup)/(a.active+1)):0;
+  const strike=o.id==='guan'||a.t<=a.startup+a.active*.5?5:7;
+  return [part(o.id,wind?4:active?strike:6,0,-lift)];
+ }
  if(a?.type==='signature'&&(!o.equipment||o.armed)&&!o.stun&&o.hp&&!win){
   let z=active?a.lift*Math.sin(Math.PI*(a.t-a.startup)/(a.active+1)):0;
   return [part(o.id+'-sig',wind?(a.t<=a.startup*.64?0:1):active?(a.t<=a.startup+a.active*.63?2:3):(a.t<=a.startup+a.active+a.recovery*.53?4:5),0,-z)];
@@ -104,7 +113,7 @@ function plan(o,win=false){
  }
  return [part(id,i)];
 }
-function paint(c,art,list,x,y,face=1){
+function paint(c,art,list,x,y,face=1,portrait=-1){
  c.save();c.translate(x,y);c.scale(face,1);
  const rider=list[1],frame=rider&&data.frames[rider.id][rider.i],leg=frame?.farLeg;
  if(leg&&list[0].id==='horse'){
@@ -113,7 +122,18 @@ function paint(c,art,list,x,y,face=1){
  }
  for(const p of list){
   const m=data.frames[p.id][p.i],im=art[p.id]||art[sheet(p.id)];
-  const draw=()=>c.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
+  const draw=()=>{
+   c.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
+   if(p.id.startsWith('ritualist')||portrait<0||!Number.isInteger(portrait)||!m.face||!art['officer-faces'])return;
+   // The painted face sits within the original coif or helmet. Its local axes
+   // follow the pose (including a fallen body) and the rider's waist transform.
+   const h=m.head,lean=Math.atan2(m.face[0]-m.belt[0],m.belt[1]-m.face[1]);
+   const tilt=p.i===10?lean:lean*.38;
+   c.save();c.translate(p.x+m.origin[0]+m.face[0],p.y+m.origin[1]+m.face[1]);
+   c.rotate(tilt);
+   c.drawImage(art['officer-faces'],portrait%4*128,Math.floor(portrait/4)*192+128,64,64,-h*.25,-h*.46,h*.69,h*.87);
+   c.restore();
+  };
   if(p.id==='huang'||p.id.startsWith('huang-'))c.filter='contrast(1.4) brightness(1.1)';
   if(!p.joint||p.joint.pitch===0&&p.joint.turn===1){draw();continue;}
   const {pivot,turn,pitch}=p.joint,X=p.x+m.origin[0]+pivot[0],Y=p.y+m.origin[1]+pivot[1];

@@ -24,10 +24,10 @@ test('army line uses comparable head-to-body scale across five units',()=>{
  const heads=['guard','archer','elite','levy','retainer'].map(id=>F[id][0]);for(let m of heads){let n=.5-m.face[1]/m.head;A.ok(n>=7.25&&n<=7.8)}
 });
 
-test('Zhao Yun spear spans one standing body plus two heads in every foot and mounted pose',()=>{
+test('Zhao Yun spear spans one standing body plus two and a half heads in every foot and mounted pose',()=>{
  const neutral=F.zhao[0];
  const crownHeight=-neutral.face[1]+neutral.head/2;
- const expected=Math.round(crownHeight+2*neutral.head);
+ const expected=Math.round(crownHeight+2.5*neutral.head);
  for(const frame of [...F.zhao,...F['zhao-seat']]) {
    A.equal(frame.propLength,expected);
    A.equal(frame.gear,expected);

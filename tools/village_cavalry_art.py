@@ -109,6 +109,8 @@ def actors(model,source,marks,weapon,reference=None):
         patch,box=isolate(im,i,mounted,(fx,fy));left,top=box[0]/k,box[1]/k
         floor=box[3]/k;trunk=math.hypot(fx-bx,fy-by)
         scale=136/(floor-fy) if not mounted and i<4 else math.sqrt(56.8/trunk*19.6/head)
+        if not mounted and 4<=i<=7:
+            scale=min(scale,19.3816*1.025/head,55.0829*1.025/trunk)
         root,base=SADDLE[i] if mounted else (bx,floor)
         # Narrow Zhang's broad cape, shoulder silhouette and greaves together,
         # before mounting the rigid spear at the newly registered grip positions.

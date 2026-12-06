@@ -46,15 +46,17 @@ for name, points in marks.items():
             if name!='ma-seat':
                 base=top+patch.height/k
             trunk=math.hypot(fx-bx,fy-by)
-            scale=(58 if name.startswith('ma') else 54)/trunk
+            scale=(54.8 if name.startswith('ma') else 54)/trunk
             if name in ('ma','yuan') and i<4:
-                scale=(145 if name=='ma' else 144)/(base-fy)
+                scale=(137 if name=='ma' else 144)/(base-fy)
+            if name=='ma-seat':
+                base=by+22/scale  # seated belt height above the common saddle
             patch=patch.resize(tuple(max(1,round(v/k*scale*1.5)) for v in patch.size), Image.Resampling.LANCZOS)
             ox=(bx-left)*scale; oy=(base-top)*scale
             face=[round((fx-bx)*scale,2),round((fy-base)*scale,2)]
             belt=[0,round((by-base)*scale,2)]
             meta.append(dict(origin=[round(ox,2),round(oy,2)],face=face,belt=belt,
-                trunk=round(math.hypot((fx-bx)*scale,(fy-by)*scale),2),head=20,gear=round((156 if name.startswith('ma') else 79)*scale),
+                trunk=round(math.hypot((fx-bx)*scale,(fy-by)*scale),2),head=18.9 if name.startswith('ma') else 20,gear=round((156 if name.startswith('ma') else 79)*scale),
                 front=round(patch.width/1.5-ox,2),source=list(patch.size),preview=list(patch.size)))
             pieces.append(patch)
     cols=len(columns[0])-1

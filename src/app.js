@@ -10,12 +10,22 @@ function safe(v,road){return v&&Number.isInteger(v.hero)&&v.hero>=0&&v.hero<5&&v
 cp=safe(cp,true);side=safe(side,false);
 let journal=Chronicle.profile(read('chronicle.v1')),checkpoint=read('chronicle-entry.v1'),free=false;
 let chosen2=null,picking=1;
+let mapView=new URLSearchParams(location.search).has('map')||read('campaign-view')==='map',mapChapter=Math.min(journal.cleared,Chronicle.chapters.length-1);
+const numerals=['一','二','三','四','五','六','七','八','九','十','十一'];
+function chapterView(on){mapView=on;write('campaign-view',on?'map':'tales');refreshCamp();}
+$('#view-map').onclick=()=>chapterView(true);$('#view-tales').onclick=()=>chapterView(false);
 const current=()=>Math.min(journal.cleared,Chronicle.chapters.length-1);
 const camp=(i,mode=free)=>Chronicle.available(journal,i-Chronicle.first,mode);
 const storeEntry=value=>{checkpoint=value;if(!write('chronicle-entry.v1',value))toast('本次进度仅保留在内存');};
+function partnerFor(requested,first,allowed){
+ if(requested==null)return null;
+ const valid=allowed.filter(id=>id!==K.heroes[first]?.id);
+ if(valid.includes(K.heroes[requested]?.id))return requested;
+ const index=K.heroes.findIndex(h=>valid.includes(h.id));return index<0?null:index;
+}
 function validEntry(v){return !!v&&typeof v.free==='boolean'&&camp(v.stage,v.free).includes(K.heroes[v.hero]?.id)&&Number.isSafeInteger(v.score)&&v.score>=0;}
 if(!validEntry(checkpoint))checkpoint=null;
-else if(checkpoint.secondHero!=null&&!camp(checkpoint.stage,checkpoint.free).includes(K.heroes[checkpoint.secondHero]?.id))delete checkpoint.secondHero;
+else checkpoint.secondHero=partnerFor(checkpoint.secondHero,checkpoint.hero,camp(checkpoint.stage,checkpoint.free));
 chosen=Math.max(0,K.heroes.findIndex(h=>h.id===journal.hero));
 prefs={sound:prefs?.sound!==false,size:[.85,1,1.15].includes(prefs?.size)?prefs.size:1,offset:Number.isFinite(prefs?.offset)?Math.max(4,Math.min(55,prefs.offset)):12,left:prefs?.left===true,buzz:prefs?.buzz===true};
 let toastId;function toast(s){$('#toast').textContent=s;clearTimeout(toastId);toastId=setTimeout(()=>$('#toast').textContent='',2200)}
@@ -35,16 +45,22 @@ function refreshCamp(){
   const state=el.disabled?'locked':free?'free':j<journal.cleared?'cleared':'current';
   const caption={locked:'未解锁',current:'当前战役',cleared:'已通关',free:'自由出战'}[state];
   const condition=el.disabled?'通关「'+Chronicle.chapters[j-1].name+'」开放':s.place;
-  el.dataset.state=state;el.setAttribute('aria-label',[s.name,caption,condition].join('，'));
-  el.innerHTML='<small>'+String(s.number).padStart(2,'0')+'　/　'+s.date+'</small><span class="chapter-state">'+(el.disabled?icon('lock'):'')+caption+'</span><b>'+s.name+'</b><small>'+condition+'</small>'+(el.disabled?'':icon('arrow'));
+  el.dataset.state=state;el.setAttribute('aria-label',[s.name,caption,condition,s.chief].join('，'));
+  el.style.setProperty('--battle-x',j%3*50+'%');el.style.setProperty('--battle-y',Math.floor(j/3)*100/3+'%');
+  el.innerHTML='<span class="chron-art" aria-hidden="true"></span><span class="chron-spine"><small>第'+numerals[j]+'回</small><b>'+s.name+'</b></span><span class="chapter-state">'+(el.disabled?icon('lock'):'')+caption+'</span><span class="chron-foot"><small>'+s.date+'</small><strong>对阵　'+s.chief+'</strong><span>'+s.episode+'</span></span>';
+  el.title=s.place+' · '+condition;
   el.onclick=()=>select(i);return el;
  }));
+ $('#road').hidden=mapView;$('#campaign-map').hidden=!mapView;
+ $('#view-map').setAttribute('aria-pressed',mapView);$('#view-tales').setAttribute('aria-pressed',!mapView);
+ if(mapView)CampaignMap.render($('#campaign-map'),Chronicle.chapters,mapChapter,$$('#road button'),j=>{mapChapter=j;refreshCamp();$('#campaign-map [data-pin="'+j+'"]').focus({preventScroll:true})});
+ else $('#campaign-map').replaceChildren();
  $$('.record button').forEach((b,i)=>{const id=K.heroes[i].id;b.disabled=!camp(Chronicle.first+current()).includes(id);
   const station=!free&&Chronicle.stationed(id,current());b.innerHTML=b.disabled?icon(station?'flag':'lock')+' '+(station||'未解锁 · '+Chronicle.hints[id]):'选择出征 →';});
 }
 $('#roster').innerHTML=heading('武将图鉴','WARRIOR CODEX')+'<div class="grid">'+K.heroes.map(h=>'<article class="record"><small>'+(h.id==='wei'?'特殊武将':'五虎武将')+'　/　'+h.en+'</small><img src="assets/'+h.id+'-stand.webp" alt="'+h.name+'"><h2>'+h.name+' · '+h.alias+'</h2><small>'+h.role+'　·　'+K.gear[K.heroes.indexOf(h)].name+'</small><p>'+h.note+'</p><p>名技 '+h.signature+'　绝技 '+h.skill+'</p><button class="secondary">选择出征 →</button></article>').join('')+'</div>';
 $$('.record button').forEach((b,i)=>b.onclick=()=>{chosen=i;select(Chronicle.first+current())});refreshCamp();
-$('#guide').innerHTML=heading('操作指南','FIELD MANUAL')+'<div class="grid"><article class="panel"><small>01 / CONTROLS</small><h3>基础操作</h3><p>方向键或 WASD 八向移动。J / Z 攻击，K / X 跳跃。↓↑攻击、I、触屏「技」或手柄右肩键发动名技。L / C 或攻击加跳跃可突围，主线绝技耗 50 气，命中、受击及休整可回气。黄忠按住攻击再松开蓄力射击。骑行中先前进，随即按后方向加攻击，可回身打向马后。</p><p>同屏双人可在点将时选择「＋ 2P 加入」。1P 用 WASD 与 J/K/L/I，2P 用方向键与逗号/句号/斜杠/右 Shift，依次为攻击、跳跃、突围、名技。双人接一个标准手柄时由 2P 使用，接两个时分别控制 1P 和 2P。横屏触控分为左右两组。触屏用摇杆移动，A 攻击，B 跳跃。标准手柄用方向键或摇杆，西键攻击，南键跳跃，北键绝技。</p><p>Esc / Start 暂停。每章开战与过关时保存章节起点，主线通关奖励与武将加入分别记入战纪。</p></article><article class="panel"><small>02 / TACTICS</small><h3>临阵要诀</h3><p>命中后连按攻击衔接三段。双击左右冲刺，冲刺或腾空时按攻击可变招。贴身移动并攻击可投掷普通兵。</p><p>红圈亮起时移出敌人所在纵深。破箱拾包子回血，击鼓取虎符增伤。近马按攻击上马，骑乘时 B 扬蹄，↓+B 下马。</p><p>清阵后向右行军。骑乘按后、前、攻击或「技」发真空斩。步战按↓加跳跃突进。满血骑马持专兵出阵。受击降至七成血落马，降至四分之一血失械。徒手走近自己的兵器可拾回，地上保留 30 秒。马超的骑突随马势增强。</p></article><article class="panel"><small>03 / TOUCH</small><h3>触控设置</h3><label>按键尺寸　<select id="size"><option value=".85">小</option><option value="1">标准</option><option value="1.15">大</option></select></label><label>按键离底距离 <input id="offset" type="range" min="4" max="55"></label><label><input type="checkbox" id="left"> 交换左右布局</label><label><input type="checkbox" id="buzz"> 命中振动（设备支持时）</label><p>横屏可扩大视野，切换应用自动暂停。</p></article></div>';
+$('#guide').innerHTML=heading('操作指南','FIELD MANUAL')+'<div class="grid"><article class="panel"><small>01 / CONTROLS</small><h3>基础操作</h3><p>方向键或 WASD 八向移动。J / Z 攻击，K / X 跳跃。↓↑攻击、I、触屏「技」或手柄右肩键发动名技。L / C 或攻击加跳跃可突围，主线绝技耗 50 气，命中、受击及休整可回气。黄忠按住攻击再松开蓄力射击。骑行中先前进，随即按后方向加攻击，可回身打向马后。</p><p>同屏双人可在点将时选择「＋ 2P 加入」。1P 用 WASD 与 J/K/L/I，2P 用方向键与逗号/句号/斜杠/右 Shift，依次为攻击、跳跃、突围、名技。双人接一个标准手柄时由 2P 使用，接两个时分别控制 1P 和 2P。一方阵亡时，1P 按数字 1、2P 按数字 2，或按本方手柄 Start、点自己的「再上阵」，即可回到队友身边。横屏触控分为左右两组。触屏用摇杆移动，A 攻击，B 跳跃。标准手柄用方向键或摇杆，西键攻击，南键跳跃，北键绝技。</p><p>Esc / Start 暂停。每章开战与过关时保存章节起点，主线通关奖励与武将加入分别记入战纪。</p></article><article class="panel"><small>02 / TACTICS</small><h3>临阵要诀</h3><p>命中后连按攻击衔接三段。双击左右冲刺，冲刺或腾空时按攻击可变招。贴身移动并攻击可投掷普通兵。</p><p>红圈亮起时移出敌人所在纵深。破箱拾包子回血，击鼓取虎符增伤。近马按攻击上马，骑乘时 B 扬蹄，↓+B 下马。</p><p>清阵后向右行军。骑乘按后、前、攻击或「技」发真空斩。步战按↓加跳跃突进。满血骑马持专兵出阵。受击降至七成血落马，降至四分之一血失械。徒手走近自己的兵器可拾回，地上保留 30 秒。马超的骑突随马势增强。</p></article><article class="panel"><small>03 / TOUCH</small><h3>触控设置</h3><label>按键尺寸　<select id="size"><option value=".85">小</option><option value="1">标准</option><option value="1.15">大</option></select></label><label>按键离底距离 <input id="offset" type="range" min="4" max="55"></label><label><input type="checkbox" id="left"> 交换左右布局</label><label><input type="checkbox" id="buzz"> 命中振动（设备支持时）</label><p>横屏可扩大视野，切换应用自动暂停。</p></article></div>';
 for(let k of ['size','offset','left','buzz']){let e=$('#'+k),check=e.type==='checkbox';if(check)e.checked=prefs[k];else e.value=k==='size'&&prefs[k]===.85?'.85':prefs[k];e.oninput=()=>{prefs[k]=check?e.checked:Number(e.value);settings()}}
 const modal=$('#modal');
 function dialog(type,html){if(!modal.open)origin=document.activeElement;kind=type;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.querySelector('[autofocus]')?.focus()}
@@ -52,33 +68,39 @@ function close(){kind='';if(modal.open)modal.close();origin?.focus()}
 function select(i){
  const allowed=camp(i);if(!allowed.length)return;chapter=i;let s=K.stages[i];
  if(!allowed.includes(K.heroes[chosen]?.id))chosen=K.heroes.findIndex(h=>h.id===allowed[0]);
- if(chosen2!==null&&!allowed.includes(K.heroes[chosen2]?.id))chosen2=K.heroes.findIndex(h=>allowed.includes(h.id)&&h.id!==K.heroes[chosen].id);
- if(chosen2<0)chosen2=chosen;
+ chosen2=partnerFor(chosen2,chosen,allowed);
  picking=1;const order=[0,2,1,3,5,4];
  const slots=order.map(j=>{const h=K.heroes[j],can=allowed.includes(h.id),station=!free&&Chronicle.stationed(h.id,i-Chronicle.first);
   const status=can?'可出征':station?'驻守':'未解锁',reason=can?h.role:station||Chronicle.hints[h.id];
   return '<button class="pick" data-fighter="'+j+'" style="--x:'+j*20+'%" aria-label="'+[h.name,status,reason].join('，')+'" '+(can?'':'disabled')+'><span class="pick-top"><i>1P</i><span class="pick-state">'+(can?'':icon(station?'flag':'lock'))+status+'</span></span><span class="face"><span class="headshot" aria-hidden="true"></span></span><b>'+h.name+'</b><small>'+reason+'</small></button>';
  }).join('');
- dialog('pick','<div class="versus"><button class="icon close" aria-label="关闭">×</button><div class="arc-top"><i>1P</i><strong>武将选择</strong><small>PLAYER SELECT</small></div><div class="briefing" style="--plate:url(../assets/'+s.scene+'.webp)"><small>'+s.date+'　/　'+s.place+'</small><h2>'+s.name+'</h2><p>'+s.intro+'</p></div><div class="player-slots"><button id="choose-one">1P 点将</button><button id="choose-two">＋ 2P 加入</button><button id="leave-two" aria-label="退出双人模式" hidden>退出 2P</button></div><div class="fighters">'+slots+'</div>'+(s.event==='convoy'?'<label class="convoy"><input id="convoy" type="checkbox"> 应魏延之请，增援粮关（可选）</label>':'')+'<div class="versus-bottom"><div id="bio"></div><button id="go" class="primary" autofocus>出战 ▶</button></div></div>');
+ dialog('pick','<div class="versus"><button class="icon close" aria-label="关闭">×</button><div class="arc-top"><i>1P</i><strong>武将选择</strong><small>PLAYER SELECT</small></div><div class="briefing" style="--plate:url(../assets/'+s.scene+'.webp)"><small>'+s.date+'　/　'+s.place+'　·　对阵 '+s.chief+'</small><h2>'+s.name+'</h2><p>'+s.intro+'</p></div><div class="player-slots"><button id="choose-one">1P 点将</button><button id="choose-two">＋ 2P 加入</button><button id="leave-two" aria-label="退出双人模式" hidden>退出 2P</button></div><div class="fighters">'+slots+'</div>'+(s.event==='convoy'?'<label class="convoy"><input id="convoy" type="checkbox"> 应魏延之请，增援粮关（可选）</label>':'')+'<div class="versus-bottom"><div id="bio"></div><button id="go" class="primary" autofocus>出战 ▶</button></div></div>');
  function update(){
   const id=picking===2?chosen2:chosen,h=K.heroes[id];
   for(const b of $$('.pick')){
    const j=Number(b.dataset.fighter),one=j===chosen,two=j===chosen2;
-   b.setAttribute('aria-pressed',one||two);b.dataset.players=one&&two?'both':two?'2':one?'1':'';
-   b.querySelector('i').textContent=one&&two?'1P + 2P':two?'2P':'1P';
+   const occupied=picking===2?one:two,available=allowed.includes(K.heroes[j].id);
+   b.disabled=!available||occupied;b.dataset.occupied=String(occupied);
+   b.setAttribute('aria-pressed',one||two);b.dataset.players=two?'2':one?'1':'';
+   b.querySelector('i').textContent=two?'2P':'1P';
+   if(available){
+    const status=occupied?(one?'1P':'2P')+' 已选':one||two?'已选':'可出征';
+    b.querySelector('.pick-state').textContent=status;
+    b.setAttribute('aria-label',K.heroes[j].name+'，'+status);
+   }
   }
   $('#choose-one').textContent='1P　'+K.heroes[chosen].name;$('#choose-one').setAttribute('aria-pressed',picking===1);
-  $('#choose-two').textContent=chosen2===null?'＋ 2P 加入':'2P　'+K.heroes[chosen2].name;
+  $('#choose-two').disabled=allowed.length<2;$('#choose-two').textContent=chosen2===null?'＋ 2P 加入':'2P　'+K.heroes[chosen2].name;
   $('#choose-two').setAttribute('aria-pressed',picking===2);$('#leave-two').hidden=chosen2===null;
   $('#bio').innerHTML='<small>'+h.en+'　/　'+h.alias+'　·　'+K.gear[id].name+'</small><strong>'+h.signature+'</strong><em>↓ ↑ 攻</em>';
  }
  $('#choose-one').onclick=()=>{picking=1;update()};
- $('#choose-two').onclick=()=>{if(chosen2===null){const other=allowed.find(id=>id!==K.heroes[chosen].id)||allowed[0];chosen2=K.heroes.findIndex(h=>h.id===other);}picking=2;update()};
+ $('#choose-two').onclick=()=>{if(chosen2===null){chosen2=partnerFor(chosen,chosen,allowed);if(chosen2===null)return;}picking=2;update()};
  $('#leave-two').onclick=()=>{chosen2=null;picking=1;update()};
- $$('.pick:enabled').forEach(b=>b.onclick=()=>{if(picking===2)chosen2=Number(b.dataset.fighter);else chosen=Number(b.dataset.fighter);update();Music.event('loot')});update();$('.close').onclick=close;
+ $$('.pick').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(picking===2)chosen2=Number(b.dataset.fighter);else chosen=Number(b.dataset.fighter);update();Music.event('loot')});update();$('.close').onclick=close;
  $('#go').onclick=()=>begin(chosen,i,!free&&i-Chronicle.first===journal.cleared?journal.score:0,i,{free,secondHero:chosen2,convoy:!!$('#convoy')?.checked});
 }
-$('#start').onclick=()=>select(Chronicle.first+current());$('#freeplay').onclick=()=>{if(journal.cleared!==Chronicle.chapters.length)return;free=!free;refreshCamp();$('#road button:enabled').focus();};
+$('#start').onclick=()=>select(Chronicle.first+current());$('#freeplay').onclick=()=>{if(journal.cleared!==Chronicle.chapters.length)return;free=!free;refreshCamp();(mapView?$('#campaign-map .map-deploy'):$('#road button:enabled'))?.focus();};
 $('#resume').onclick=()=>{if(validEntry(checkpoint)){const v=checkpoint;free=v.free;begin(v.hero,v.stage,v.score,v.stage,v);}};
 $('#legacy-road').onclick=()=>cp&&begin(cp.hero,cp.stage,cp.score,validIndex(cp.from)&&cp.from<=cp.stage?cp.from:cp.stage,cp);
 $('#legacy-save').onclick=()=>side&&begin(side.hero,side.stage,side.score,validIndex(side.from)&&side.from<=side.stage?side.from:side.stage,side);
@@ -86,18 +108,31 @@ function save(v){let road=game.stage>=3;if(road)cp=v;else side=v;if(!write(road?
 async function begin(hero,stage,score=0,from=stage,options={}){if(loading)return;
  const timeline=stage>=Chronicle.first;if(timeline&&!camp(stage,options.free===true).includes(K.heroes[hero]?.id))return;let t=++token;loading=true;Music.wake();dialog('loading','<small>DEPLOYING</small><h2>整军待发</h2><p>正在载入'+K.stages[stage].name+'…</p>');
  const legal=timeline?camp(stage,options.free===true):K.heroes.map(h=>h.id);
- const second=Number.isInteger(options.secondHero)&&legal.includes(K.heroes[options.secondHero]?.id)?options.secondHero:null;
- chosen2=second;try{await Paint.load(hero,stage,true,second);if(token!==t)return;close();game=K.create(hero,stage,score,{...options,secondHero:second,equipment:true});game.from=from;game.free=options.free===true;if(timeline)storeEntry({hero,stage,score,free:game.free,convoy:game.convoy,secondHero:game.p2?.hero??null});else save({hero,stage,score,from,secondHero:second});document.body.classList.add('playing');displayParty();$('#battle').hidden=false;paused=false;clear();last=performance.now();acc=1000/120;Paint.draw(game);$('#pause').focus();if(document.hidden)pause();}
+ const second=partnerFor(options.secondHero,hero,legal);
+ chosen2=second;try{await Paint.load(hero,stage,true,second);if(token!==t)return;close();game=K.create(hero,stage,score,{...options,secondHero:second,equipment:true});game.from=from;game.free=options.free===true;if(timeline)storeEntry({hero,stage,score,free:game.free,convoy:game.convoy,deaths:game.deaths,secondHero:game.p2?.hero??null});else save({hero,stage,score,from,secondHero:second});document.body.classList.add('playing');displayParty();$('#battle').hidden=false;paused=false;clear();last=performance.now();acc=1000/120;Paint.draw(game);$('#pause').focus();if(document.hidden)pause();}
  catch(e){dialog('error','<h2>战场载入失败</h2><p>请检查游戏资源是否齐全。</p><button class="primary">重试</button><button class="secondary">返回大厅</button>');$('#modal .primary').onclick=()=>begin(hero,stage,score,from,options);$('#modal .secondary').onclick=home}
  finally{loading=false}}
 function home(){close();Music.sleep();game=null;clear();$('#battle').hidden=true;document.body.classList.remove('playing','duo');show('lobby');$('#start').focus()}
 function unpause(){close();clear();last=performance.now();acc=1000/120;paused=false;Music.wake()}
+function rejoinButtons(){
+ for(const slot of [1,2]){
+  const fallen=slot===1?game?.p:game?.p2,ally=slot===1?game?.p2:game?.p;
+  $('#rejoin'+slot).hidden=!(game?.state==='fight'&&game.p2&&fallen.hp===0&&ally.hp>0);
+ }
+}
+function rejoin(slot){
+ if(!game||kind||paused||!K.revive(game,slot))return false;
+ if(slot===2){press2={};held2.clear();dx2=dy2=0;}else{press={};held.clear();dx=dy=0;}
+ rejoinButtons();Music.event('return');Paint.draw(game);return true;
+}
+for(const slot of [1,2])$('#rejoin'+slot).onclick=()=>rejoin(slot);
 function displayParty(){
+ rejoinButtons();
  document.body.classList.toggle('duo',!!game?.p2);
  $('#fightHint').textContent=game?.p2?'1P　WASD / J K L I　　　2P　方向键 / , . / 右 Shift　　　Esc 暂停':'方向键 移动　 J 攻击　 K 跳跃　 I 名技　 L 突围　 /　 Esc 暂停';
 }
 async function addPartner(hero){
- if(!game||game.p2||loading)return;
+ if(!game||game.p2||loading||game.hero===hero)return;
  const g=game;loading=true;
  try{
   await Paint.load(g.hero,g.stage,g.p.equipment,hero);
@@ -113,9 +148,9 @@ function pause(){if(!game||paused||game.state!=='fight')return;paused=true;Music
  if(!game.p2){
   const ids=game.stage>=Chronicle.first?camp(game.stage,game.free):K.heroes.map(h=>h.id);
   const label=document.createElement('label'),list=document.createElement('select'),join=document.createElement('button');
-  label.className='pause-join';label.textContent='2P 援军　';for(const id of ids){const i=K.heroes.findIndex(h=>h.id===id);list.add(new Option(K.heroes[i].name,i));}
+  label.className='pause-join';label.textContent='2P 援军　';for(const id of ids){const i=K.heroes.findIndex(h=>h.id===id),taken=i===game.hero;const option=new Option(K.heroes[i].name+(taken?' · 1P 已选':''),i);option.disabled=taken;list.add(option);}
   list.value=String(K.heroes.findIndex(h=>h.id===(ids.find(id=>id!==game.p.id)||ids[0])));
-  join.className='secondary';join.id='join-midway';join.textContent='加入战斗';join.onclick=()=>addPartner(Number(list.value));
+  join.className='secondary';join.id='join-midway';join.textContent='加入战斗';join.disabled=ids.length<2;join.onclick=()=>addPartner(Number(list.value));
   label.append(list,join);modal.append(label);
  }
 }
@@ -135,10 +170,12 @@ function finishStory(won){
   journal=Chronicle.settle(journal,i,score,h.id,game.convoyWon);if(!write('chronicle.v1',journal))toast('本次进度仅保留在内存');
   const next=Chronicle.recruited(journal);
   recruit=next.filter(id=>!before.includes(id)).map(id=>K.heroes.find(v=>v.id===id).name).join('、');
-  result=i===Chronicle.chapters.length-1?'定军凯旋':'破阵告捷';after=s.after;storeEntry(null);
+  result=i===Chronicle.chapters.length-1?'定军凯旋':'破阵告捷';after=(game.secretWon?'雷声收歇，张角收幡退走。':'')+s.after;storeEntry(null);
  }
  const next=Math.min(i+1,Chronicle.chapters.length-1),last=i===Chronicle.chapters.length-1;
- dialog('result','<div class="outcome-art" aria-hidden="true" style="background-image:url(assets/'+(last&&won?'chronicle-12':s.scene)+'.webp)"></div><small>'+s.place+'　/　'+(won?'VICTORY':'DEFEAT')+'</small><h2>'+result+'</h2><p>'+after+'</p><p>'+h.name+'　得分 '+score+'　击破 '+game.kills+'　最高连击 '+game.best+'</p>'+(won&&frontier?'<p>首通奖励 +'+s.reward+'　·　征途累计 '+journal.score+'</p>':'')+(won&&recruit?'<p class="joined">加入阵营　'+recruit+'</p>':'')+(won?'<p>'+(last?'自由挑战已开放':('下一章　'+Chronicle.chapters[next].name))+'</p>':'')+'<button class="primary" autofocus>'+(won?(last?'自由点将':'重新点将，进入下一章'):'重试本章')+'</button> <button class="secondary">返回大厅</button>');
+ const panel=game.secretWon?11:i;
+ const image='<div class="outcome-art duel-ending" aria-hidden="true" style="--battle-x:'+panel%3*50+'%;--battle-y:'+Math.floor(panel/3)*100/3+'%"></div>';
+ dialog('result',image+'<small>'+s.date+'　／　'+s.place+'</small><h2>'+result+'</h2><p>'+after+'</p>'+(won?'<strong class="honor">论功行赏</strong><p>阵前击破　'+(game.secretWon?'程远志、张角':s.chief)+'</p>':'')+'<p>'+h.name+'　得分 '+score+'　击破 '+game.kills+'　最高连击 '+game.best+'</p>'+(won&&frontier?'<p>首通奖励 +'+s.reward+'　·　征途累计 '+journal.score+'</p>':'')+(won&&recruit?'<p class="joined">加入阵营　'+recruit+'</p>':'')+(won?'<p>'+(last?'自由挑战已开放':('下一章　'+Chronicle.chapters[next].name))+'</p>':'')+'<button class="primary" autofocus>'+(won?(last?'自由点将':'重新点将，进入下一章'):'重试本章')+'</button> <button class="secondary">返回大厅</button>');
  $('#modal .secondary').onclick=home;
  $('#modal .primary').onclick=()=>{if(!won){begin(hero,stage,entry,stage,{free:game.free,convoy:game.convoy,secondHero:game.p2?.hero??null});return;}
   let replay=game.free;home();free=last||replay;refreshCamp();select(Chronicle.first+(last?0:next));};
@@ -170,7 +207,10 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
  if(kind==='pick'&&['Enter','KeyJ','KeyZ'].includes(e.code)&&!e.target.matches('.close,input,.player-slots button')){e.preventDefault();if(!e.repeat)$('#go').click();return;}
  if(e.key==='Escape'){e.preventDefault();if(!e.repeat)back();return}
  if(kind==='pick'&&e.code==='Digit2'){e.preventDefault();$('#choose-two').click();return;}
- if(game&&!kind){if(e.code==='Digit2'&&!game.p2){e.preventDefault();pause();return;}
+ if(game&&!kind){if(game.p2&&['Digit1','Digit2'].includes(e.code)){
+  e.preventDefault();if(!e.repeat)rejoin(Number(e.code.slice(-1)));return;
+ }
+ if(e.code==='Digit2'&&!game.p2){e.preventDefault();pause();return;}
  if(game.p2&&secondKeys[e.code]){e.preventDefault();if(!e.repeat)hold(e.code,secondKeys[e.code],true);return;}
  if(map[e.code]){e.preventDefault();if(!e.repeat)hold(e.code,map[e.code])}return;}
  if(e.target.matches('input,select'))return;
@@ -214,7 +254,7 @@ function poll(){
   const prev=previousPads.get(gp.index)||{},two=game?.p2&&pairing.get(gp.index)===2;
   if(two)pad2=state;else if(!i||game?.p2)pad=state;
   if(state.menu&&!prev.menu){
-   if(kind==='pick'&&i===1)$('#choose-two').click();else if(game&&!loading)back();
+   if(kind==='pick'&&i===1)$('#choose-two').click();else if(game&&!loading&&!rejoin(two?2:1))back();
   }else if(kind||!game){
    const d=state.x||state.y;
    if(kind==='pick'&&devices.length===2&&((d&&d!==(prev.x||prev.y))||(state.b&&!prev.b))&&picking!==i+1)$(i?'#choose-two':'#choose-one').click();
@@ -235,8 +275,8 @@ function input(two=false){
  return u;
 }
 function loop(t){poll();let elapsed=Math.max(0,Math.min(100,t-last));last=t;
- if(game&&!kind&&!paused&&game.state==='fight'){acc+=elapsed;let n=0;while(acc>=1000/60&&game.state==='fight'){K.tick(game,input(),game.p2?input(true):{});for(let e of new Set(game.events)){Music.event(e);if(e==='hit'&&prefs.buzz)navigator.vibrate?.(12);}acc-=1000/60;n++}
- if(n){Paint.draw(game);Music.play(K.stages[game.stage].biome)}if(game.state!=='fight')finish();}
+ if(game&&!kind&&!paused&&game.state==='fight'){acc+=elapsed;let n=0;while(acc>=1000/60&&game.state==='fight'){K.tick(game,input(),game.p2?input(true):{});for(let e of new Set(game.events)){Music.event(e);if(e==='fallen'){rejoinButtons();if(game.p.story&&checkpoint)storeEntry({...checkpoint,deaths:game.deaths});}if(e==='hit'&&prefs.buzz)navigator.vibrate?.(12);}acc-=1000/60;n++}
+ if(n){Paint.draw(game);if(game.state==='fight')Music.play(K.stages[game.stage].biome)}if(game.state!=='fight')finish();}
  requestAnimationFrame(loop)}requestAnimationFrame(loop);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 if(navigator.maxTouchPoints>0)document.body.classList.add("touchable");

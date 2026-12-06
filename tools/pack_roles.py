@@ -15,6 +15,27 @@ def rounded(x):
  if isinstance(x,list):return [rounded(k) for k in x]
  if isinstance(x,float):return round(x,2)
  return x
+def fit_head(image, centre, height, factor):
+    """Resample the skull around its centre; taper into the collar and hair."""
+    if abs(factor-1)<.001:return image
+    cx,cy=centre
+    radius=height*1.28
+    box=(max(0,math.floor(cx-radius)),max(0,math.floor(cy-radius)),
+         min(image.width,math.ceil(cx+radius)),min(image.height,math.ceil(cy+radius)))
+    patch=image.crop(box);cx-=box[0];cy-=box[1]
+    def source(x,y):
+        r=math.hypot(x-cx,y-cy)/height
+        t=min(1,max(0,(1.25-r)/.6))
+        gain=1+(1/factor-1)*t*t*(3-2*t)
+        return cx+(x-cx)*gain,cy+(y-cy)*gain
+    mesh=[]
+    for y in range(0,patch.height,4):
+        for x in range(0,patch.width,4):
+            right=min(x+4,patch.width);bottom=min(y+4,patch.height)
+            mesh.append(((x,y,right,bottom),(*source(x,y),*source(x,bottom),*source(right,bottom),*source(right,y))))
+    image.paste(patch.transform(patch.size,Image.Transform.MESH,mesh,Image.Resampling.BICUBIC),box[:2])
+    return image
+
 def pack(id,parts,meta,density,cols=3):
  gap=3;w=max(p.width for p in parts)+gap;h=max(p.height for p in parts)+gap
  im=Image.new('RGBA',(w*cols,h*math.ceil(len(parts)/cols)))
@@ -50,7 +71,7 @@ def build():
  face_y=marks['zhao'][0][1]
  head=marks['zhao'][0][4]*targets['zhao']/(height-face_y)
  # Standing sole-to-crown is sole-to-face-center plus half a head.
- lance_length=round(targets['zhao']+2.5*head)
+ lance_length=round(targets['zhao']+3*head)
  props=weapon_pose.weapon_layers(lance_idle,poses('elite')[5],lance_length,DENSITY)
  cut('arrow-art').resize((210,28),F).save(D/'flight-arrow.webp',quality=91)
  pic=master('portraits-five');pic.thumbnail((1560,740),F);pic.save(D/'portraits-five.webp',quality=90)
@@ -84,6 +105,13 @@ def build():
      s=min(s*1.105,head0*1.095/head,trunk0*1.095/length(m));root+=14/s;floor+=3/s
     if parent==id and i==10:root=(bx+hx)/2-7
     meta={'face':[(hx-root)*s,(hy-floor)*s],'belt':[(bx-root)*s,(by-floor)*s],'trunk':length(m)*s,'head':head*s,'gear':gear*s,'front':(w-root)*s}
+   attack_body=id!='horse' and parent==id and 4<=i<=7
+   if attack_body:
+    # Register the torso first; loose sleeves, the spear and the stance may extend freely.
+    s=min(trunk0*1.025/length(m),max(trunk0*.95/length(m),s))
+    measured=head*s
+    fitted=max(head0*.965,min(measured,head0*1.025))
+    meta.update(face=[(hx-root)*s,(hy-floor)*s],belt=[(bx-root)*s,(by-floor)*s],trunk=length(m)*s,head=fitted,gear=gear*s)
    if id=='zhang-sig':
     # The classic fist animation uses the same shoulder width as Zhang on foot.
     root*=.90
@@ -92,6 +120,7 @@ def build():
    src=p.size
    size=(round(w*s*DENSITY*(.90 if id=='zhang-sig' else 1)),round((h if id in rev.marks else p.height/p.width*w)*s*DENSITY))
    q=p.resize(size,F);adjustY=0
+   if attack_body:q=fit_head(q,(hx*s*DENSITY,hy*s*DENSITY),measured*DENSITY,fitted/measured)
    if id in weapon_pose.SWORD:
     grip=weapon_pose.SWORD[id][i]
     q,left_pad,pad=weapon_pose.seat_blade(q,sword,grip,s*DENSITY,meta,DENSITY)

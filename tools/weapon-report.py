@@ -61,7 +61,7 @@ def lance_scale(archive,data):
         draw.line((392,round(y),475,round(y)),fill='#9e6348',width=1)
         draw.text((487,round(y)-12),['头顶','加一头','加两头'][i],font=label(18),fill='#4a3524')
     draw.text((38,18),'赵云 · 站姿与长枪同尺对照',font=label(24),fill='#38291e')
-    draw.text((36,366),'脚底至头顶约 156 像素　｜　全枪 195 像素',font=label(19),fill='#493424')
+    draw.text((36,366),f'脚底至头顶约 {standing:.0f} 像素　｜　全枪 {game_length} 像素',font=label(19),fill='#493424')
     board.save(OUTPUT/'zhao-lance-scale.jpg',quality=94)
 
 def main():
@@ -107,8 +107,8 @@ def main():
             draw.line((x0,y0-4,x0,y0+4),fill=color,width=2)
             x0=x1
         draw.line((x0,y0-4,x0,y0+4),fill='#a25637',width=2)
-        draw.text((914,245),'身高 + 两个头长',font=label(18),fill='#493424')
-        draw.text((914,270),'155.7 + 19.5 + 19.5',font=label(16),fill='#493424')
+        draw.text((914,245),'长枪全长与身高对照',font=label(18),fill='#493424')
+        draw.text((914,270),f"{meta['propLength']:.0f} px · 约高出 {(meta['propLength']-body)/head:.1f} 头",font=label(16),fill='#493424')
         board.save(OUTPUT/'weapon-details.jpg',quality=94)
         print('18 packaged sword poses passed hand-to-blade contact checks.')
 if __name__=='__main__':main()

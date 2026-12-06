@@ -12,9 +12,12 @@ test('partner can defeat an enemy and does not damage the first player',()=>{
  Object.assign(e,{x:388,y:g.p2.y,stun:100,hp:1});K.tick(g,{}, {a:true});
  for(let i=0;i<30;i++)K.tick(g);assert.equal(e.hp,0);assert.equal(g.kills,1);assert.equal(g.p.hp,g.p.max);
 });
-test('same hero recovers only the weapon belonging to that player',()=>{
- const g=duo(0,0);g.p.armed=g.p2.armed=false;g.p.mount=g.p2.mount=0;
- g.p.x=g.p2.x=300;g.p.y=g.p2.y=365;g.items=[{id:'weapon',owner:'guan',slot:2,x:303,y:365,expires:200}];
+test('two slots cannot occupy the same hero on entry or drop-in',()=>{
+ const g=duo(0,0);assert.ok(!g.p2);assert.equal(K.join(g,0),false);assert.equal(K.join(g,2),true);
+});
+test('only the owning player can recover a dropped weapon',()=>{
+ const g=duo();g.p.armed=g.p2.armed=false;g.p.mount=g.p2.mount=0;
+ g.p.x=g.p2.x=300;g.p.y=g.p2.y=365;g.items=[{id:'weapon',owner:'zhang',slot:2,x:303,y:365,expires:200}];
  K.tick(g,{x:1},{x:1});assert.equal(g.p.armed,false);assert.equal(g.p2.armed,true);
 });
 test('a surviving partner can advance and both return on a shared continue',()=>{

@@ -76,3 +76,56 @@ img[src$="huang-stand.webp"]{filter:contrast(1.4) brightness(1.1)}.ink img[src$=
 .duo.touchable :is(#keys,#keys2) button{width:clamp(32px,5vw,51px);margin:0}
 .duo.touchable :is(#stick,#stick2){width:clamp(55px,9vw,83px)}
 #keys2 button:last-child{background:#25627dcc}
+
+.lineup .stance-view{display:block;position:relative;border-bottom:1px solid #985437}
+.lineup .stance-view img,.lineup .stance-view canvas{display:block;width:100%;height:auto;border:0;margin:0}
+.lineup .stance-view canvas{position:absolute;inset:0}
+.lineup .stance-view canvas[hidden]{display:none}
+.lineup [data-pose] img{visibility:hidden}
+.ink .stance-view canvas{filter:brightness(0)}
+.versus .pick[data-occupied=true]:disabled .face{filter:saturate(.7) brightness(.76)}
+.versus .pick[data-occupied=true] .pick-state{display:block}
+
+.hero.frame{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);align-items:center;aspect-ratio:auto;min-height:0;overflow:hidden;background:#191715 url(../assets/grain.png);background-blend-mode:multiply}
+.hero.frame:before{display:none}
+.hero .ensemble{width:100%;height:auto;display:block;grid-area:1 / 2;mask-image:linear-gradient(90deg,transparent,#000 2.5%);pointer-events:none}
+.hero .heroText{grid-area:1 / 1;max-width:none;min-width:0;margin:0;padding:clamp(16px,2.5vw,40px) 0 clamp(16px,2.5vw,40px) clamp(15px,2.6vw,45px);position:relative}
+.hero .heroText h1,.hero .heroText h1 img{max-width:100%}.hero .heroText p{max-width:100%}
+.road-views{display:inline-flex;border-bottom:1px solid #76644c;margin:0 0 14px;gap:2px}
+.road-views button{background:transparent;border:0;padding:8px 17px;color:#ccbaa1}
+.road-views button[aria-pressed=true]{color:#ffdfa0;box-shadow:inset 0 -2px #d69d52}
+#road[hidden],#campaign-map[hidden]{display:none}
+#road .chapter{aspect-ratio:1.76;padding:0;min-height:170px;display:block;background:#302a24}
+#road .chapter:before,#road .chapter:after{display:none}
+.chron-art{position:absolute;inset:0;background:url(../assets/chapter-battles.webp) var(--battle-x) var(--battle-y)/300% 400%;z-index:-1}
+.chapter:disabled .chron-art{filter:saturate(.27) brightness(.68)}
+.chron-spine{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#191815ee 72%,#221e18c9);display:flex;align-items:center;flex-flow:column;justify-content:center;padding:7px 6px;gap:5px;border-right:1px solid #caa36d}
+.chron-spine small{font-size:9px;letter-spacing:0;color:#edc387;white-space:nowrap}
+.chapter .chron-spine b{writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(18px,1.7vw,26px);line-height:1;letter-spacing:.07em;margin:0;color:#fff2ce}
+.chron-foot{position:absolute;left:47px;bottom:0;right:0;display:flex;flex-flow:column;align-items:flex-start;padding:20px 8px 9px;background:linear-gradient(0deg,#171311ee,#181511a8 55%,transparent);color:#fbecd1}
+.chapter .chron-foot small{font-size:10px;color:#f3d69f;letter-spacing:.07em}
+.chron-foot strong{font-size:clamp(14px,1.3vw,20px);line-height:1.45}
+.chron-foot>span{font-size:clamp(10px,1vw,13px);line-height:1.35}
+#campaign-map{border:1px solid #9c7c50;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(215px,1fr);background:#24211d;margin-bottom:25px}
+.map-scroll{overflow:auto}.map-paper{position:relative;width:100%;min-width:530px;aspect-ratio:730/505;background:#d7be91 url(../assets/grain.png);background-blend-mode:multiply;color:#4b3524}
+.map-paper>svg{width:100%;height:100%;display:block}
+.map-water,.map-trail,.map-hills{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map-water{stroke:#698b88;opacity:.8}.map-trail{stroke:#a44a34;stroke-width:1.5;stroke-dasharray:4 4}.map-hills{stroke:#897450;opacity:.56;stroke-width:1.2}
+.map-land{fill:#796449;font:italic 14px var(--serif);letter-spacing:.1em}
+.map-title{position:absolute;top:5%;left:4%;writing-mode:vertical-rl;font:700 clamp(16px,1.7vw,24px) var(--serif);letter-spacing:.17em;color:#563522;border-left:2px solid #924831;padding-left:4px}
+.map-compass{position:absolute;right:3%;top:3%;font-size:12px;color:#503d2b}
+.map-pin{position:absolute;transform:translate(-50%,-50%);padding:2px 5px;border:1px solid #79644e;background:#ebd7b4;color:#442d1c;font:bold clamp(10px,1vw,14px) var(--serif);line-height:1.35;white-space:nowrap}
+.map-pin[data-state=locked]{background:#c9b99e;color:#4b4136;border-style:dashed}
+.map-pin[aria-pressed=true]{background:#862f20;color:#fff3d3;border:1px solid #582416;z-index:1}
+.map-info{padding:clamp(14px,2.2vw,30px);align-self:center}.map-info h3{font-size:clamp(21px,3vw,36px);margin:.5em 0}.map-info .map-place{color:#e1bd80}.map-info label{display:block;margin:16px 0 10px}.map-info select{max-width:100%;margin-left:4px}.map-note{grid-column:1/-1;color:#c8b79f;margin:0;padding:8px 12px;font-size:12px;border-top:1px solid #6b5a41}
+@media(max-width:780px){.hero.frame{grid-template-columns:35% 65%}.hero .heroText{padding:13px}.hero .english{font-size:8px;letter-spacing:.1em}.hero .heroText p{font-size:12px}.hero .heroText button{margin:3px 0;padding:6px 12px}#campaign-map{grid-template-columns:1fr}}
+@media(max-width:600px){.hero.frame{display:flex;flex-flow:column;align-items:stretch}.hero .ensemble{width:100%;mask-image:none;order:0}.hero .heroText{order:1;padding:14px 16px 17px}.hero .heroText h1{max-width:168px;margin:6px 0}.hero .heroText p{margin:8px 0}.hero .heroText button{margin-right:6px}.chapter .chron-spine b{font-size:19px}#road .chapter{min-height:165px;aspect-ratio:1.92}.map-paper{min-width:495px}}
+
+.rejoins{position:absolute;top:19%;left:2.5%;right:3%;display:flex;justify-content:space-between;pointer-events:none;z-index:3}
+.rejoins button{pointer-events:auto;min-height:44px;padding:6px 12px;border:2px solid #f4c475;background:#311c14ef;color:#ffdeb1;font-weight:bold;line-height:1.2}
+.rejoins small{display:block;font-size:.7em;margin-top:3px}
+#rejoin2{margin-left:auto;border-color:#89d5ee;color:#c2f0ff;background:#152732f2}
+.rejoins button[hidden]{display:none}
+.chron-foot{right:auto;max-width:70%;padding-right:16px;background:linear-gradient(90deg,#171311ee,#171311c9 75%,transparent)}
+.duel-ending{background-image:url(../assets/chapter-battles.webp);background-size:300% 400%;background-position:var(--battle-x) var(--battle-y);aspect-ratio:480/274;height:auto;width:min(100%,340px)}
+.honor{display:inline-block;padding:2px 10px;border:2px double #c1975d;color:#f8d294;letter-spacing:.16em}

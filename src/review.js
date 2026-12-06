@@ -8,19 +8,54 @@ let selected=rows.some(([key])=>key===requestedModel)?requestedModel:'guan',i=0,
 for(let [id,n,cat] of rows){let b=document.createElement('button');b.dataset.model=id;b.innerHTML='<span>'+n+'</span><small>'+cat+'</small>';b.onclick=()=>choose(id);$('.roster-list').append(b)}
 let grid=$('#roster .grid');
 const gallery=document.createElement('section');gallery.className='gallery';grid.before(gallery);
-gallery.innerHTML='<div class="studio-top"><small>WARRIORS　/　六将同尺</small><button class="secondary" id="ink" aria-pressed="false">查看剪影</button></div><div class="lineup">'+K.heroes.map(h=>'<button data-who="'+h.id+'"><img alt="'+h.name+'步战" src="assets/'+h.id+'-stand.webp"><b>'+h.name+'</b><small>'+h.signature+' ↗</small></button>').join('')+'</div><p>六将共用落脚线。点选武将，查看名技的六个动作姿势。</p>';
+gallery.innerHTML='<div class="studio-top"><small>WARRIORS　/　六将同尺</small><button class="secondary" id="ink" aria-pressed="false">查看剪影</button></div><div class="lineup">'+K.heroes.map(h=>'<button data-who="'+h.id+'"><span class="stance-view"><img alt="'+h.name+'待命" src="assets/'+h.id+'-stand.webp"><canvas width="510" height="405" aria-hidden="true" hidden></canvas></span><b>'+h.name+'</b><small>'+h.signature+' ↗</small></button>').join('')+'</div><p>移到武将上可看出招，点选可查名技。触屏轻点预演，再点查看。</p>';
 $('#ink').onclick=e=>{let on=gallery.classList.toggle('ink');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'查看原画':'查看剪影'};
-$$('[data-who]').forEach(b=>b.onclick=()=>{selected=b.dataset.who+'-sig';$('#ref').value=b.dataset.who;open.click()});
+const demoAtlases=new Map();
+function atlasFor(id){
+ if(!demoAtlases.has(id)){const im=new Image();im.src='assets/'+id+'.webp';demoAtlases.set(id,im.decode().then(()=>im).catch(e=>{demoAtlases.delete(id);throw e}));}
+ return demoAtlases.get(id);
+}
+let activePreview,armedTap;
+for(const b of $$('[data-who]')){
+ const id=b.dataset.who,canvas=b.querySelector('canvas'),ctx=canvas.getContext('2d');
+ let generation=0,handle=0;
+ const stop=()=>{generation++;clearTimeout(handle);canvas.hidden=true;delete b.dataset.pose;if(activePreview===stop)activePreview=null;};
+ async function demonstrate(){
+  if(activePreview===stop)return;
+  activePreview?.();activePreview=stop;const current=++generation;
+  let im;try{im=await atlasFor(id)}catch{stop();return}
+  if(current!==generation||gallery.hidden||page!=='roster')return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frames=reduced?[[5,500]]:[[4,180],[5,235],[6,205]];
+  function showFrame(i){
+   if(current!==generation)return;
+   if(i===frames.length){stop();return}
+   const [pose,duration]=frames[i];canvas.hidden=false;b.dataset.pose=String(pose);
+   ctx.setTransform(1.5,0,0,1.5,0,0);ctx.clearRect(0,0,340,270);
+   StageArt.paint(ctx,{[id]:im},[StageArt.part(id,pose)],126,263);
+   handle=setTimeout(()=>showFrame(i+1),duration);
+  }
+  showFrame(0);
+ }
+ b.onpointerenter=e=>{if(e.pointerType==='mouse')demonstrate()};
+ b.onpointerleave=stop;b.onfocus=()=>{if(b.matches(':focus-visible'))demonstrate()};b.onblur=stop;
+ b.onclick=e=>{
+  if(e.pointerType==='touch'&&armedTap!==id){armedTap=id;demonstrate();return}
+  armedTap=null;stop();selected=id+'-sig';$('#ref').value=id;open.click();
+ };
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)activePreview?.()});
 
 gallery.insertAdjacentHTML('beforeend','<details id="census"><summary>全员同尺　/　武将、主将与兵卒</summary><p>脚线到脸中心为面高，单位为游戏像素。长柄超出画幅时，可点开全图。</p><div class="all-people"></div></details>');
 let started=false;
 $('#census').ontoggle=async()=>{if(!$('#census').open||started)return;started=true;
- for(let [key,n,role] of K.lineup()){
+ const faces=await atlasFor("officer-faces");
+ for(let [key,n,role,portrait] of K.lineup()){
   let id=key,b=document.createElement('button'),v=Poses.frames[id][0];
   b.innerHTML='<canvas width="260" height="205"></canvas><b>'+n+'</b><small>'+role+' · 面高 '+Math.round(-v.face[1])+' / 头高 '+v.head.toFixed(1)+' px</small>';
   b.onclick=()=>{selected=id;$('#ref').value='guan-foot';open.click()};$('.all-people').append(b);
   let im=new Image();im.src='assets/'+id+'.webp';await im.decode();
-  StageArt.paint(b.firstChild.getContext('2d'),{[id]:im},[StageArt.part(id,0)],111,202);
+  StageArt.paint(b.firstChild.getContext('2d'),{[id]:im,'officer-faces':faces},[StageArt.part(id,0)],111,202,1,portrait);
  }
  $('#census').dataset.ready='yes';
 };
@@ -64,7 +99,7 @@ async function drawCavalry(){
 cavalry.ontoggle=()=>{if(cavalry.open)drawCavalry()};poseMenu.onchange=groupMenu.onchange=drawCavalry;
 if(new URLSearchParams(location.search).has('cavalry')){show('roster');cavalry.open=true;requestAnimationFrame(()=>cavalry.scrollIntoView());}
 function stop(){clearInterval(timer);timer=null;$('#cycle').textContent='连播';$('#cycle').setAttribute('aria-pressed','false')}
-function leave(){stop();gen++;gallery.hidden=true;pane.hidden=true;grid.hidden=false;gallery.hidden=false;open.hidden=false;images={}}
+function leave(){activePreview?.();armedTap=null;stop();gen++;gallery.hidden=true;pane.hidden=true;grid.hidden=false;gallery.hidden=false;open.hidden=false;images={}}
 open.onclick=()=>{gallery.hidden=true;pane.hidden=false;grid.hidden=true;open.hidden=true;choose(selected);$('#studio-close').focus()};
 $('#studio-close').onclick=()=>{leave();open.focus()};$$('[data-page]').forEach(b=>b.addEventListener('click',leave));document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pane.hidden&&page==='roster'&&!modal.open){e.preventDefault();e.stopPropagation();leave();open.focus()}},true);

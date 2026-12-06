@@ -32,3 +32,15 @@ pack_officers()
 
 from scroll_art import build as pack_scrolls
 pack_scrolls()
+
+from guard_art import build as pack_guards
+pack_guards()
+
+from ma_weapon import build as pack_ma_weapon
+pack_ma_weapon()
+
+from ritualist_art import build as pack_ritualist
+pack_ritualist()
+
+from campaign_art import build as pack_campaign
+pack_campaign()

@@ -57,16 +57,15 @@ def frame(id,poses,i):
     with Image.open('assets/'+id+'.webp') as atlas:
         return atlas.crop((x,y,x+w,y+h)).convert('RGBA'),m
 
-# Coordinates on 150 × 172 registration thumbnails. Saddle at (65,94), scale .85.
-# Trace the inside seam of Ma Chao's far thigh on every pose. The far greave is
-# painted behind the horse; his other thigh and boot remain in the front atlas.
-MA_SEAMS=[
- [(49,87),(65,94),(69,103),(68,111),(62,128),(60,153)],
- [(44,85),(60,91),(66,101),(64,112),(58,132),(55,154)],
- [(49,86),(64,93),(74,100),(71,113),(65,130),(64,155)],
- [(48,80),(63,86),(72,98),(66,111),(61,130),(60,152)],
- [(45,81),(62,89),(71,99),(69,110),(62,126),(63,150)],
- [(48,81),(65,85),(80,96),(78,111),(74,128),(78,156)]]
+# Inner seam points in face-to-belt units relative to the belt.
+MA_SEAMS = [
+    [(-0.32454, 0.36784), (0.0, 0.50983), (0.08114, 0.69238), (0.06085, 0.85466), (-0.06085, 1.19948), (-0.10142, 1.70658)],
+    [(-0.42596, 0.29917), (-0.10142, 0.42087), (0.02028, 0.62371), (-0.02028, 0.84684), (-0.14199, 1.25252), (-0.20284, 1.69876)],
+    [(-0.32454, 0.33462), (-0.02028, 0.47661), (0.18256, 0.6186), (0.1217, 0.88229), (0.0, 1.22712), (-0.02028, 1.73422)],
+    [(-0.34483, 0.16878), (-0.04057, 0.29049), (0.14199, 0.53389), (0.02028, 0.79759), (-0.08114, 1.18298), (-0.10142, 1.62923)],
+    [(-0.40568, 0.24424), (-0.06085, 0.40651), (0.1217, 0.60935), (0.08114, 0.83247), (-0.06085, 1.15702), (-0.04057, 1.64383)],
+    [(-0.34483, 0.34234), (0.0, 0.42348), (0.30426, 0.6466), (0.26369, 0.95086), (0.18256, 1.29569), (0.26369, 1.86364)],
+]
 
 def split_ma(poses):
     key='ma-seat';records=poses[key]
@@ -74,7 +73,7 @@ def split_ma(poses):
     near=[];far=[];meta=[]
     for i,m in enumerate(records):
         im,_=frame(key,poses,i);ox,oy=m['origin']
-        def xy(x,y):return (((x-65)/.85+ox)*D,((y-94)/.85+oy)*D)
+        def xy(x,y):return ((x*m['trunk']+ox)*D,(y*m['trunk']+m['belt'][1]+oy)*D)
         seam=MA_SEAMS[i];mask=Image.new('L',im.size)
         # Include all the far boot, leave spear, reins and mantle above its thigh.
         polygon=[xy(-100,seam[0][1]),*[xy(x,y) for x,y in seam],xy(-100,seam[-1][1])]
@@ -88,23 +87,23 @@ def split_ma(poses):
 # Mounts use the same head, helmet, armour, hands and weapon as each officer on foot.
 # The standing legs are replaced below the cuirass by an articulated seated leg.
 COMMANDERS=['boss','warden','admiral','li','ren','dao','jie','yan','liao','pin','yuan']
+# Source rectangle and saddle-relative pixel offset for the shared officer greaves.
+GREAVES = [(0, 0, 142, 140, -18, -15), (142, 0, 141, 137, -19, -16), (283, 0, 138, 136, -18, -15), (421, 0, 129, 122, -9, -15), (550, 0, 138, 127, -17, -16), (688, 0, 141, 158, -19, -16)]
+
 def officers(poses):
+    greaves=Image.open('art/commander-greaves.webp').convert('RGBA')
     images=[];metadata=[];groups={}
     for id in COMMANDERS:
         groups[id+'-seat']=[]
         for i,j in enumerate([0,1,4,5,6,9]):
-            src,m=frame(id,poses,j);low,d=frame('ma-seat',poses,i)
-            dx,dy=d['origin'];qx,qy=d['belt'];ox,oy=m['origin'];bx,by=m['belt']
+            src,m=frame(id,poses,j);ox,oy=m['origin'];bx,by=m['belt']
             # Paste in saddle coordinates before trimming. Preserve the weapon on
             # either side of the standing legs, including long shafts held upright.
             size=(916,630);cx,cy=400,355
             out=Image.new('RGBA',size)
             def place(p,x,y):out.alpha_composite(p,(round(cx+x*D),round(cy+y*D)))
-            lx,ly=(dx+qx)*D,(dy+qy)*D
-            near=Image.new('L',low.size)
-            # Take the seated near-side thigh and greave only, below the spear.
-            ImageDraw.Draw(near).polygon([(lx-12*D,ly+20*D),(lx+22*D,ly+14*D),(lx+73*D,ly+26*D),(lx+87*D,ly+139*D),(lx-7*D,ly+139*D)],fill=255)
-            low.putalpha(ImageChops.multiply(low.getchannel('A'),near));place(low,-dx-qx,-dy-qy-24)
+            x,y,w,h,leg_x,leg_y=GREAVES[i]
+            out.alpha_composite(greaves.crop((x,y,x+w,y+h)),(cx+leg_x,cy+leg_y))
             cut=(by+oy+16)*D
             mask=Image.new('L',src.size);draw=ImageDraw.Draw(mask);draw.rectangle((0,0,src.width,cut),fill=255)
             if m.get('spearEnds'):

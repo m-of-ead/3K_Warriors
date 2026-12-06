@@ -2,74 +2,74 @@
   "stages": [
     {
       "continues": 0,
-      "score": 5485,
-      "kills": 17,
+      "score": 8375,
+      "kills": 19,
       "stage": 12
     },
     {
       "continues": 0,
-      "score": 10680,
+      "score": 13570,
       "kills": 17,
       "stage": 13
     },
     {
       "continues": 0,
-      "score": 15955,
+      "score": 19025,
       "kills": 18,
       "stage": 14
     },
     {
       "continues": 0,
-      "score": 22745,
+      "score": 25480,
       "kills": 18,
       "stage": 15
     },
     {
       "continues": 0,
-      "score": 28835,
+      "score": 31570,
       "kills": 18,
       "stage": 16
     },
     {
       "continues": 0,
-      "score": 35535,
-      "kills": 18,
+      "score": 38505,
+      "kills": 19,
       "stage": 17
     },
     {
       "continues": 0,
-      "score": 42450,
+      "score": 45465,
       "kills": 18,
       "stage": 18
     },
     {
       "continues": 0,
-      "score": 48900,
+      "score": 51915,
       "kills": 17,
       "stage": 19
     },
     {
       "continues": 0,
-      "score": 60120,
+      "score": 62885,
       "kills": 20,
       "stage": 20
     },
     {
       "continues": 0,
-      "score": 70070,
+      "score": 72835,
       "kills": 18,
       "stage": 21
     },
     {
       "continues": 0,
-      "score": 80800,
+      "score": 83135,
       "kills": 25,
       "stage": 22
     }
   ],
   "phase": "done",
-  "tickHz": 60.2,
-  "drawHz": 59.2,
+  "tickHz": 60.1879624075185,
+  "drawHz": 58.5882823435313,
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
   "touchPoints": 5,
   "viewport": [
@@ -110,5 +110,5 @@
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "1b4960be1d6cd0b5ff635a7c07c70b3b144c75c6d8af490f8efb4846f6d89b55"
+  "zip": "41fdc35370ee2d4fb64e6be6ce7a43f893453508fff0dd01a5adef039323d38c"
 }
