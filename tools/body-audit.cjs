@@ -16,7 +16,6 @@ for(const [id,name] of [...S.cast,...officers,['guan-detail','关羽补充动作
 }
 const horse=F.horse;
 report.horse={poses:horse.length,barrel:horse[0].barrel,standingWithers:-horse[0].withers[1],standingSaddle:-horse[0].seat[1]};
-report.charger={poses:F.charger.length,barrel:F.charger[0].barrel,standingWithers:-F.charger[0].withers[1],standingSaddle:-F.charger[0].seat[1]};
-report.poses=Object.values(report.actors).reduce((n,a)=>n+a.poses,horse.length+F.charger.length);
+report.poses=Object.values(report.actors).reduce((n,a)=>n+a.poses,horse.length);
 fs.writeFileSync('docs/qa/body-audit.json',JSON.stringify(report,null,2)+'\n');
 console.log(Object.keys(report.actors).length,'characters;',report.poses,'poses including horse');

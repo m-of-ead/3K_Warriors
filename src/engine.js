@@ -28,7 +28,7 @@ const clamp=(v,l,h)=>Math.min(h,Math.max(l,v)), sign=Math.sign;
 const base=(id,x,y,hp)=>({id,x,y,hp,max:hp,face:1,z:0,vz:0,inv:0,stun:0,down:false,push:0,walk:0,attack:null,dead:0,cd:0});
 function fighter(hero,stage,equipment,slot){
  const historical=!!stages[stage].scene;
- let h=heroes[hero];return Object.assign(base(h.id,220,375,h.hp),{qi:65,chain:0,link:0,queue:0,dash:0,tap:0,dir:0,hero,slot,story:historical,equipment,armed:equipment,classic:stage>=3&&!equipment,mount:equipment||(hero===0&&stage===0)||stage===3?650:0,boost:0,horseType:visual.steed(h.id)});
+ let h=heroes[hero];return Object.assign(base(h.id,220,375,h.hp),{qi:65,chain:0,link:0,queue:0,dash:0,tap:0,dir:0,hero,slot,story:historical,equipment,armed:equipment,classic:stage>=3&&!equipment,mount:equipment||(hero===0&&stage===0)||stage===3?650:0,boost:0});
 }
 function create(hero=0,stage=0,score=0,options={}){
  let chapter=stages[stage],historical=!!chapter.scene,equipment=historical||options.equipment===true;
@@ -140,7 +140,7 @@ function attack(g,type,target,back=false,p=g.p){let a=move(p.hero,type,type==='n
 function fx(g,x,y,label,kind){g.fx.push({x,y,label,kind,t:0});}
 function strike(g,e,a,p=g.p){
  let damage=Math.round(a.damage*duel.resist(e,p,a));e.hp=Math.max(0,e.hp-damage);if(p.classic&&a.type==='special'&&!a.paid){p.hp=Math.max(1,p.hp-7);a.paid=true;}
- if(e.mount&&e.hp<e.max*.58){e.mount=0;g.items.push({id:'horse',x:e.x,y:e.y,face:e.face,horseType:e.horseType||'horse'});e.attack=null;}
+ if(e.mount&&e.hp<e.max*.58){e.mount=0;g.items.push({id:'horse',x:e.x,y:e.y,face:e.face});e.attack=null;}
  let armor=e.command&&e.hp&&a.type!=='fire';
  if(armor){
   // A flurry builds a stagger, especially during the punish window.
@@ -152,7 +152,7 @@ function strike(g,e,a,p=g.p){
  g.freeze=a.heavy?7:4;g.shake=a.heavy?6:3;g.events.push('hit');fx(g,e.x,impactHeight(p,e,a)??e.y-64,'−'+damage,'hit');
  if(e.hp===0){if(e.convoy)g.convoyWon=true;if(e.id==='en')g.items.push({id:'tally',x:e.x,y:e.y});e.dead=32;g.kills++;g.score+=e.big?800:100;g.items.push({id:'coin',x:e.x,y:e.y});}
 }
-function unseat(g,p=g.p){p.mount=0;g.items.push({id:'horse',x:p.x,y:p.y,face:p.face,horseType:p.horseType||visual.steed(p.id),fromPlayer:true,slot:p.slot});p.z=39;}
+function unseat(g,p=g.p){p.mount=0;g.items.push({id:'horse',x:p.x,y:p.y,face:p.face,fromPlayer:true,slot:p.slot});p.z=39;}
 function dropWeapon(g,dir,p=g.p){
  const edge=stages[g.stage].origins[g.zone];let x=clamp(p.x+dir*85,edge+44,edge+900);
  if(Math.abs(x-p.x)<48)x=clamp(p.x-dir*85,edge+44,edge+900);
@@ -223,7 +223,7 @@ function player(g,u,b,p,controls){
  if(!p.attack&&p.queue){
  let horse=(!p.equipment||p.armed&&p.hp>p.max*equipmentRules.unseat)&&g.items.find(i=>i.id==='horse'&&Math.abs(i.x-p.x)<57&&Math.abs(i.y-p.y)<36);
  let target=g.enemies.find(e=>e.hp&&!e.command&&!e.down&&Math.abs(e.x-p.x)<(p.hero===2?45:29)&&Math.abs(e.y-p.y)<18);
- if(horse&&!p.z&&!p.mount){horse.used=true;p.board=10;p.boardX=p.x-horse.x;p.x=horse.x;p.y=horse.y;p.face=horse.face||1;p.horseType=horse.horseType||"horse";p.mount=650;p.queue=0;fx(g,p.x,p.y-110,'骑战','word');}
+ if(horse&&!p.z&&!p.mount){horse.used=true;p.board=10;p.boardX=p.x-horse.x;p.x=horse.x;p.y=horse.y;p.face=horse.face||1;p.mount=650;p.queue=0;fx(g,p.x,p.y-110,'骑战','word');}
  else {
   const back=!!(p.mount&&p.returnQueued);
   attack(g,p.z?'air':p.dash&&!back?'rush':target&&u.x&&!p.mount?'throw':'normal',target,back,p);
@@ -371,7 +371,7 @@ function tick(g,input={},second={}){
  }
  let delta=target-g.cam;g.cam+=Math.abs(delta)<.1?delta:clamp(delta*.24,-7,7);
 }
-function resume(g){if(g.state!=='lost')return;for(const p of party(g)){const x=g.p2?clamp(p.x,g.cam+100,g.cam+825):p.x;Object.assign(p,base(p.id,x,p.y,p.max),{inv:100,queue:0,sigQueue:0,mount:0,link:0});if(p.equipment){Object.assign(p,{armed:true,mount:650,horseType:visual.steed(p.id),turnUntil:0,rideForwardAt:null,returnQueued:false,drawTicks:0,charged:false,drive:0,qi:65});}}g.items=g.items.filter(i=>i.id!=='weapon'&&!i.fromPlayer);g.state='fight';if(g.reserves>0)g.reserves--;else g.continues=(g.continues||0)+1;g.freeze=0;g.shots=[];}
+function resume(g){if(g.state!=='lost')return;for(const p of party(g)){const x=g.p2?clamp(p.x,g.cam+100,g.cam+825):p.x;Object.assign(p,base(p.id,x,p.y,p.max),{inv:100,queue:0,sigQueue:0,mount:0,link:0});if(p.equipment){Object.assign(p,{armed:true,mount:650,turnUntil:0,rideForwardAt:null,returnQueued:false,drawTicks:0,charged:false,drive:0,qi:65});}}g.items=g.items.filter(i=>i.id!=='weapon'&&!i.fromPlayer);g.state='fight';if(g.reserves>0)g.reserves--;else g.continues=(g.continues||0)+1;g.freeze=0;g.shots=[];}
 function lineup(){
  const people=visual.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2]));
  const captains=story.chapters.filter(s=>visual.officerLook(s.boss)!==s.boss).map(s=>[visual.officerLook(s.boss),s.chief,s.name]);

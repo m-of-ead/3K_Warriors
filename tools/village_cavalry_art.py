@@ -89,9 +89,9 @@ FAR_LEG_SEAMS=[
  [(420,368),(410,380),(414,391),(415,400),(411,410),(403,425),(399,437),(398,448)],
  [(685,366),(668,379),(671,388),(670,402),(666,410),(657,425),(653,436),(653,448)]]
 
-def split_far_leg(body,i,left,top,pixel):
+def split_far_leg(body,i,left,top,pixel,width_scale):
     seam=FAR_LEG_SEAMS[i]
-    boundary=[((x-left)*pixel,(y-top)*pixel) for x,y in seam]
+    boundary=[((x-left)*pixel*width_scale,(y-top)*pixel) for x,y in seam]
     polygon=[*boundary,(body.width,boundary[-1][1]),(body.width,boundary[0][1])]
     mask=Image.new('L',body.size)
     ImageDraw.Draw(mask).polygon(polygon,fill=255)
@@ -102,7 +102,7 @@ def split_far_leg(body,i,left,top,pixel):
     box=opaque_box(far)
     return far.crop(box),box[:2]
 
-def actors(model,source,marks,weapon):
+def actors(model,source,marks,weapon,reference=None):
     mounted=model.endswith('-seat');im=Image.open('art/'+source+'.webp').convert('RGBA')
     k=im.width/750;frames=[];items=[];bare=[];unarmed=[];far_parts=[];far_frames=[]
     for i,(fx,fy,bx,by,rx,ry,gx,gy,head) in enumerate(marks):
@@ -110,22 +110,25 @@ def actors(model,source,marks,weapon):
         floor=box[3]/k;trunk=math.hypot(fx-bx,fy-by)
         scale=136/(floor-fy) if not mounted and i<4 else math.sqrt(56.8/trunk*19.6/head)
         root,base=SADDLE[i] if mounted else (bx,floor)
+        # Narrow Zhang's broad cape, shoulder silhouette and greaves together,
+        # before mounting the rigid spear at the newly registered grip positions.
+        width_scale=.86 if mounted else .90
         if mounted:
             scale*=.93
-            base-=11  # seat under the pelvis, above the hanging skirts
+            base=fy-(reference[i]['face'][1]+8)/scale
         pixel=scale*D
-        body=patch.resize(tuple(max(1,round(v/k*pixel)) for v in patch.size),F)
-        grips=[((a-left)*pixel,(b-top)*pixel) for a,b in [(rx,ry),(gx,gy)]]
-        ox,oy=(root-left)*scale,(base-top)*scale
-        data=dict(origin=[ox,oy],face=[(fx-root)*scale,(fy-base)*scale],belt=[(bx-root)*scale,(by-base)*scale],
-                  trunk=trunk*scale,head=head*scale,gear=0,front=body.width/D-ox,source=list(patch.size),preview=list(body.size))
+        body=patch.resize((round(patch.width/k*pixel*width_scale),round(patch.height/k*pixel)),F)
+        grips=[((a-left)*pixel*width_scale,(b-top)*pixel) for a,b in [(rx,ry),(gx,gy)]]
+        ox,oy=(root-left)*scale*width_scale,(base-top)*scale
+        data=dict(origin=[ox,oy],face=[(fx-root)*scale*width_scale,(fy-base)*scale],belt=[(bx-root)*scale*width_scale,(by-base)*scale],
+                  trunk=math.hypot((fx-bx)*width_scale,fy-by)*scale,head=head*scale,gear=0,front=body.width/D-ox,source=list(patch.size),preview=list(body.size))
         bare.append(body);unarmed.append({**data})
         fraction=(SEAT_AT if mounted else HAND_AT)[i]
         if mounted:
-            leg,(ax,ay)=split_far_leg(body,i,left,top,pixel)
+            leg,(ax,ay)=split_far_leg(body,i,left,top,pixel,width_scale)
             far_parts.append(leg);far_frames.append({'offset':[ax/D-ox,ay/D-oy]})
         painted,dx,dy,(co,si)=with_spear(body,grips,weapon,fraction)
-        hand=[(rx-root)*scale,(ry-base)*scale]
+        hand=[(rx-root)*scale*width_scale,(ry-base)*scale]
         ends=[[hand[0]+t*LENGTH*co,hand[1]+t*LENGTH*si] for t in [-fraction,1-fraction]]
         data.update(origin=[ox+dx/D,oy+dy/D],grip=hand,spearEnds=ends,gear=LENGTH,propLength=LENGTH,
                     spearMetres=round(LENGTH/86.5,3),front=painted.width/D-ox-dx/D)
@@ -166,7 +169,7 @@ def build():
     pp='src/poses.js';poses=manifest(Path(pp))
     weapon=make_weapon()
     poses['frames'].update(actors('zhang','zhang-standing-body',FOOT,weapon))
-    poses['frames'].update(actors('zhang-seat','zhang-seated-body',SEAT,weapon))
+    poses['frames'].update(actors('zhang-seat','zhang-seated-body',SEAT,weapon,poses['frames']['rider']))
     poses['frames']['horse']=repack_horse()
     village=Image.open('art/zhuo-village.webp').convert('RGB')
     village.save('assets/scene-zhuo.webp',quality=84)

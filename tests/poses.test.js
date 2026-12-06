@@ -31,9 +31,9 @@ test('Zhang Fei far leg is drawn behind the horse for every seat and facing',()=
   const calls=[],transforms=[];
   const ctx={save(){},restore(){},translate(){},scale(...v){transforms.push(v)},drawImage(...v){calls.push(v)}};
   const parts=S.mounted(h,f,0,0,'zhang-seat'),frame=P.frames['zhang-seat'][f];
-  S.paint(ctx,{charger:'charger','zhang-seat':'rider'},parts,0,0,dir);
+  S.paint(ctx,{horse:'horse','zhang-seat':'rider'},parts,0,0,dir);
   assert.deepEqual(transforms,[[dir,1]]);
-  assert.deepEqual(calls.map(([id])=>id),['rider','charger','rider']);
+  assert.deepEqual(calls.map(([id])=>id),['rider','horse','rider']);
   assert.deepEqual(calls[0].slice(1,5),frame.farLeg.crop);
   assert.deepEqual(calls[2].slice(1,5),frame.crop);
  }

@@ -25,23 +25,26 @@ $('#census').ontoggle=async()=>{if(!$('#census').open||started)return;started=tr
  $('#census').dataset.ready='yes';
 };
 const cavalry=document.createElement('details');cavalry.id='cavalry';
-cavalry.innerHTML='<summary>骑将同尺　/　六将与敌军主将</summary><label>骑姿 <select></select></label><div class="mounted-grid"></div>';
+cavalry.innerHTML='<summary>骑将同尺　/　六将与敌军主将</summary><label>对照 <select id="rider-group"><option value="all">全部骑将</option><option value="pair">关羽与张飞</option></select></label> <label>骑姿 <select id="riding-pose"></select></label><div class="mounted-grid"></div>';
 gallery.append(cavalry);
 const ridingPoses=['驻马','行进','蓄势','骑击','收势','扬蹄','斜击步兵','回身击步兵','回身击骑将'];
-const poseMenu=cavalry.querySelector('select');
+const poseMenu=cavalry.querySelector('#riding-pose'),groupMenu=cavalry.querySelector('#rider-group');
+if(new URLSearchParams(location.search).get('cavalry')==='pair')groupMenu.value='pair';
 for(const [i,label] of ridingPoses.entries())poseMenu.add(new Option(label,i));
 const riders=rows.filter(([id])=>!!Poses.frames[StageArt.seat(id)]);
 const saddleImages={};
 let loaded;
 async function drawCavalry(){
  if(!loaded){
-  const ids=new Set(['horse','charger','guard',...riders.map(([id])=>StageArt.sheet(StageArt.seat(id)))]);
+  const ids=new Set(['horse','guard',...riders.map(([id])=>StageArt.sheet(StageArt.seat(id)))]);
   loaded=Promise.all([...ids].map(async id=>{const im=new Image();im.src='assets/'+id+'.webp';await im.decode();saddleImages[id]=im;}));
  }
  try{await loaded;}catch{loaded=null;cavalry.dataset.ready='error';return;}
  const grid=cavalry.querySelector('.mounted-grid'),choice=Number(poseMenu.value);
  grid.replaceChildren();
+ const pair=groupMenu.value==='pair';grid.classList.toggle('rider-pair',pair);
  for(const [id,name] of riders){
+  if(pair&&id!=='guan'&&id!=='zhang')continue;
   const cell=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
   canvas.width=510;canvas.height=272;caption.textContent=name;cell.append(canvas,caption);grid.append(cell);
   const c=canvas.getContext('2d'),pose=choice<6?choice:3,h=pose===1?1:pose===5?7:0;
@@ -58,7 +61,7 @@ async function drawCavalry(){
  }
  cavalry.dataset.ready='yes';
 }
-cavalry.ontoggle=()=>{if(cavalry.open)drawCavalry()};poseMenu.onchange=drawCavalry;
+cavalry.ontoggle=()=>{if(cavalry.open)drawCavalry()};poseMenu.onchange=groupMenu.onchange=drawCavalry;
 if(new URLSearchParams(location.search).has('cavalry')){show('roster');cavalry.open=true;requestAnimationFrame(()=>cavalry.scrollIntoView());}
 function stop(){clearInterval(timer);timer=null;$('#cycle').textContent='连播';$('#cycle').setAttribute('aria-pressed','false')}
 function leave(){stop();gen++;gallery.hidden=true;pane.hidden=true;grid.hidden=false;gallery.hidden=false;open.hidden=false;images={}}
@@ -91,7 +94,7 @@ async function choose(key){
  stop();let token=++gen;selected=key;frames=[];$('#pose-buttons').replaceChildren();
  $('#studio').setAttribute('aria-busy','true');$('#metrics').textContent='载入中…';
  let ids=[selected];if(selected==='guan')ids.push('guan-detail');
- try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(StageArt.seated(selected)?[StageArt.steed(selected)]:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
+ try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(StageArt.seated(selected)?['horse']:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
  let [,name,group,gear]=rows.find(a=>a[0]===key);$('#model-name').textContent=name+' · '+gear;$('#class-name').textContent=group+'　/　'+key.toUpperCase();$$('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===key));
  for(let id of ids)for(let j=0;j<Poses.frames[id].length;j++){let index=frames.length;frames.push([id,j]);let b=document.createElement('button');b.textContent=StageArt.name(id,j);b.onclick=()=>{stop();draw(index)};$('#pose-buttons').append(b)}
  draw(0);

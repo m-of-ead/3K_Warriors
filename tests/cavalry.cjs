@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
   const files=await p.evaluate(async()=>{
    const F=Poses.frames,A=StageArt,out={};
    const all=A.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2])),riders=all.filter(([id])=>F[A.seat(id)]);
-   const images={};const keys=new Set(['horse','charger',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
+   const images={};const keys=new Set(['horse',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
    await Promise.all([...keys].map(async key=>{const im=new Image;im.src='assets/'+key+'.webp';await im.decode();images[key]=im;}));
    function board(w,h){const el=document.createElement('canvas');el.width=w;el.height=h;const c=el.getContext('2d');c.fillStyle='#393732';c.fillRect(0,0,w,h);return c}
    function label(c,s,x,y,size=20){c.fillStyle='#f7e2bb';c.font='600 '+size+'px Georgia, "Songti SC", serif';c.fillText(s,x,y)}
@@ -25,6 +25,25 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
     label(row,'脚底至面中 '+(-f.face[1]).toFixed(0)+'　头高 '+f.head.toFixed(1)+' px',x+14,foot+48,15);
    }
    save(row,'cast-at-scale');
+   const heights=[218,294,275,294,282,294,338];
+   const pair=board(900,65+heights.reduce((sum,h)=>sum+h,0));
+   label(pair,'关羽与张飞　／　同尺度、同落脚线',24,38,26);
+   const ids=['guan','zhang'];
+   for(let r=0;r<7;r++){
+    const top=65+heights.slice(0,r).reduce((sum,h)=>sum+h,0),foot=top+heights[r]-36,pose=r-1,gait=pose===5?7:pose===1?1:0;
+    const targetY=r?foot+F.horse[gait].seat[1]+F.rider[pose].face[1]:foot+F.guan[0].face[1];
+    pair.fillStyle=r%2?'#34332f':'#403c35';pair.fillRect(0,top,900,heights[r]);
+    pair.save();pair.strokeStyle='#937752';pair.setLineDash([5,8]);pair.beginPath();
+    pair.moveTo(18,targetY);pair.lineTo(882,targetY);pair.stroke();pair.restore();
+    line(pair,18,foot,864);
+    label(pair,r?A.name('rider',pose):'步战',20,top+24,16);
+    for(const [col,id] of ids.entries()){
+     const x=col?635:200,parts=r?A.mounted(gait,pose,0,0,A.seat(id)):[A.part(id,0)];
+     A.paint(pair,images,parts,x,foot);
+     label(pair,col?'张飞':'关羽',x-18,foot+24,18);
+    }
+   }
+   save(pair,'guan-zhang-scale');
    for(const [group,entries] of [['heroes',riders.filter(r=>r[2]==='武将')],['commanders',riders.filter(r=>r[2]!=='武将')]]){
     const c=board(6*330,entries.length*211+52);
     for(let i=0;i<6;i++)label(c,A.name('rider',i),i*330+14,33);
@@ -60,5 +79,12 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
    save(scenes,'battlefield-scrolls');return out;
   });
   for(const [key,value] of Object.entries(files))fs.writeFileSync('docs/qa/'+key+'.jpg',Buffer.from(value,'base64'));
+  await p.goto('http://study.test/index.html?cavalry=pair');
+  const caps=p.locator('#cavalry figcaption');
+  await p.waitForFunction(()=>document.querySelector('#cavalry')?.dataset.ready==='yes');
+  require('node:assert/strict').deepEqual(await caps.allTextContents(),['关羽','张飞']);
+  await p.selectOption('#riding-pose','5');
+  await p.selectOption('#rider-group','all');
+  await p.waitForFunction(()=>document.querySelectorAll('#cavalry figure').length>2);
  }finally{await b.close();fs.rmSync(tmp,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exit(1)});

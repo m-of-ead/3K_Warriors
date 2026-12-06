@@ -84,8 +84,13 @@ def build():
      s=min(s*1.105,head0*1.095/head,trunk0*1.095/length(m));root+=14/s;floor+=3/s
     if parent==id and i==10:root=(bx+hx)/2-7
     meta={'face':[(hx-root)*s,(hy-floor)*s],'belt':[(bx-root)*s,(by-floor)*s],'trunk':length(m)*s,'head':head*s,'gear':gear*s,'front':(w-root)*s}
+   if id=='zhang-sig':
+    # The classic fist animation uses the same shoulder width as Zhang on foot.
+    root*=.90
+    for key in ('face','belt'):meta[key][0]*=.90
+    meta['trunk']=math.dist(meta['face'],meta['belt'])
    src=p.size
-   size=(round(w*s*DENSITY),round((h if id in rev.marks else p.height/p.width*w)*s*DENSITY))
+   size=(round(w*s*DENSITY*(.90 if id=='zhang-sig' else 1)),round((h if id in rev.marks else p.height/p.width*w)*s*DENSITY))
    q=p.resize(size,F);adjustY=0
    if id in weapon_pose.SWORD:
     grip=weapon_pose.SWORD[id][i]

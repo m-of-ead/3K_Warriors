@@ -55,6 +55,7 @@ img[src$="huang-stand.webp"]{filter:contrast(1.4) brightness(1.1)}.ink img[src$=
 #cavalry summary{font-size:18px;cursor:pointer;color:var(--bone)}
 #cavalry label{display:inline-flex;align-items:center;gap:8px;margin:14px 0}
 .mounted-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:10px}
+.mounted-grid.rider-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px}
 .mounted-grid figure{margin:0;background:#302c26}.mounted-grid canvas{width:100%;height:auto;display:block}
 .mounted-grid figcaption{padding:4px 12px;color:#f1d29f}
 

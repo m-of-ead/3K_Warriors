@@ -9,7 +9,7 @@ marks.update(cast_marks.marks)
 names+=['assets/'+n+'.webp' for n in list(set(marks)-set("zhang zhao guard archer elite warden boss".split()))+['scene'+str(i) for i in range(3,12)]+[i+'-stand' for i in ['guan-foot','zhao-foot','zhang-foot','huang','wei']]]
 names=sorted(set(names+['assets/'+n+'.webp' for n in ['flight-arrow','waymarks','select-expressions']]))
 names+=['assets/'+n+'.webp' for n in ['ma','ma-sig','ma-seat','ma-stand','yuan','armaments','zhao-bare','huang-bare','wei-bare','ma-bare']+['chronicle-'+str(i) for i in range(1,13)]]
-names += ['assets/'+n+'.webp' for n in ['scene-zhuo','ground-zhuo','village-props','charger','command-seats']]
+names += ['assets/'+n+'.webp' for n in ['scene-zhuo','ground-zhuo','village-props','command-seats']]
 files={n:Path(n).read_bytes() for n in sorted(names)}
 files['LICENSE.txt']=Path('LICENSE').read_bytes()
 version=sha(b''.join(files.values()))[:16]

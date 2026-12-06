@@ -1,5 +1,5 @@
 {
-  "zip": "59d4ac2c4b0e9b66f4bbad2d16fa8309e91ec9c0f3c5f86b871c76b5a93c7cd4",
+  "zip": "1b4960be1d6cd0b5ff635a7c07c70b3b144c75c6d8af490f8efb4846f6d89b55",
   "units": "game px, hand-marked projected body landmarks",
   "actors": {
     "guan": {
@@ -57,14 +57,14 @@
       ],
       "faceHeight": 136,
       "head": 19.38158708734042,
-      "trunk": 55.229638770685526,
+      "trunk": 55.0829257346382,
       "maxHeadDelta": {
         "pose": "zhang-seat / 1",
         "percent": -9.429
       },
       "maxTrunkDelta": {
-        "pose": "zhang-sig / 3",
-        "percent": 7.388
+        "pose": "zhang-seat / 4",
+        "percent": -8.347
       }
     },
     "huang": {
@@ -507,11 +507,5 @@
     "standingWithers": 146.11,
     "standingSaddle": 138.71
   },
-  "charger": {
-    "poses": 8,
-    "barrel": 129,
-    "standingWithers": 169.85,
-    "standingSaddle": 154.91
-  },
-  "poses": 574
+  "poses": 566
 }

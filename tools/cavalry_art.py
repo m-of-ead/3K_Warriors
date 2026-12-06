@@ -1,4 +1,4 @@
-"""Register the charger, armoured infantry and saddle variants in game pixels."""
+"""Register armoured infantry and saddle variants in game pixels."""
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageChops
@@ -8,10 +8,6 @@ from village_cavalry_art import write_manifest
 
 D = 1.5
 F = Image.Resampling.LANCZOS
-CHARGER = [(86,78,224,70,185,86,252),(463,78,601,70,561,86,252),
-           (87,350,225,340,187,362,525),(462,350,600,339,561,362,525),
-           (88,618,226,604,188,623,778),(462,618,600,603,561,624,775),
-           (86,918,208,872,182,899,1100),(464,948,554,855,524,905,1106)]
 # Pose cells, face / belt / sole and butt / tip on the full 800px-high master.
 LI = [
  (0,0,195,198,51,55,47,102,194,74,192,74,4),(211,0,427,198,286,56,286,103,194,313,192,313,4),(454,0,708,198,538,60,532,106,194,559,192,559,4),
@@ -29,25 +25,6 @@ def crop_region(im,box,k):
     p=im.crop(box)
     bounds=p.getchannel('A').point(lambda a:255 if a>90 else 0).getbbox()
     return p.crop(bounds), (box[0]+bounds[0])/k,(box[1]+bounds[1])/k
-
-def charger():
-    im=Image.open('art/zhang-charger.webp').convert('RGBA')
-    im.putalpha(im.getchannel('A').point(lambda a:min(255,max(0,(a-142)*6))))
-    k=im.width/750
-    records=[];parts=[]
-    for i,(cx,cy,wx,wy,sx,sy,floor) in enumerate(CHARGER):
-        x=[0,366,750];y=[0,270,540,785,1125]; col=i%2;row=i//2
-        p,left,top=crop_region(im,(x[col],y[row],x[col+1],y[row+1]),k)
-        s=129/math.hypot(wx-cx,wy-cy)
-        # Airborne silhouettes keep their lift relative to the neutral hoof plane.
-        if i in (2,4,5):floor=sy+155/s
-        def point(x,y):return [round((x-sx)*s,2),round((y-floor)*s,2)]
-        parts.append(p.resize(tuple(max(1,round(n/k*s*D)) for n in p.size),F))
-        records.append(dict(origin=[(sx-left)*s,(floor-top)*s],croup=point(cx,cy),withers=point(wx,wy),seat=point(sx,sy),barrel=129,source=list(p.size)))
-    pack('charger',parts,records,D,2)
-    with Image.open('assets/charger.webp') as atlas:
-        atlas.save('assets/charger.webp',quality=77,alpha_quality=85,method=6)
-    return records
 
 def armour(id,rows,length,height):
     im=Image.open('art/'+id+'-armoured.webp').convert('RGBA');k=im.height/800
@@ -154,7 +131,7 @@ def officers(poses):
 
 def build():
     path=Path('src/poses.js');data=manifest(path);p=data['frames']
-    p['li']=armour('li',LI,190,136);p['jie']=armour('jie',JIE,192,139);p['charger']=charger()
+    p['li']=armour('li',LI,190,136);p['jie']=armour('jie',JIE,192,139)
     chron=Path('src/chronicle-poses.js');extra=manifest(chron);split_ma(extra)
     write_manifest(chron,'ChroniclePoses',extra)
     p.update(officers({**p,**extra}))

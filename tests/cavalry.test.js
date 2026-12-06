@@ -34,9 +34,13 @@ test('all campaign chiefs enter mounted and retain armour after being unseated',
   e.mount=0;assert.equal(rider.id,S.seat(S.plan(e)[0].id));assert.ok(!g.enemies.filter(o=>!o.command&&!o.big).some(o=>o.mount));
  }
 });
-test('charger anatomy holds across eight poses and stays with dismounted horse',()=>{
- for(const m of F.charger)assert.ok(Math.abs(Math.hypot(m.croup[0]-m.withers[0],m.croup[1]-m.withers[1])-129)<.02);
- const g=K.create(2,12);K.tick(g,{y:1,b:true});const dropped=g.items.find(o=>o.fromPlayer);
- assert.equal(dropped.horseType,'charger');for(let i=0;i<60;i++)K.tick(g);K.tick(g,{a:true});
- assert.equal(S.plan(g.p)[0].id,'charger');
+test('Zhang and Guan share every horse gait and Zhang sits lower in each corresponding pose',()=>{
+ for(let h=0;h<8;h++)for(let f=0;f<6;f++){
+  const guan=S.mounted(h,f),zhang=S.mounted(h,f,0,0,'zhang-seat');
+  assert.deepEqual(guan[0],zhang[0]);
+  assert.ok(Math.abs(F['zhang-seat'][f].face[1]-F.rider[f].face[1]-8)<.1);
+  assert.equal(F['zhang-seat'][f].propLength,260);
+ }
+ const g=K.create(2,12);K.tick(g,{y:1,b:true});assert.ok(g.items.some(o=>o.fromPlayer&&o.id==='horse'));
+ for(let i=0;i<60;i++)K.tick(g);K.tick(g,{a:true});assert.deepEqual(S.plan(g.p)[0],S.mounted(0)[0]);
 });

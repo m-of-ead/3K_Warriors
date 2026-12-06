@@ -8,7 +8,6 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
   if(equipment)names.push(StageArt.bare(who));
   if(partner===0&&(stage<3||equipment))names.push('guan-detail');
  }
- if(hero===2||partner===2)names.push('charger');
  if(s.battleScene==='scene-zhuo')names.push('village-props');
  if(equipment)names.push('armaments',StageArt.bare(id));
  if(!hero&&(stage<3||equipment))names.push('guan-detail');
@@ -54,7 +53,7 @@ function actor(g,o){
  if(!p&&o.hp&&o.hp<o.max){rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');}
 }
 function prop(g,o){let x=StageArt.project(o.x,g.cam);if(x< -140||x>1100)return;
- if(o.id==='horse'){shadow(x,o.y,94,10);StageArt.paint(c,art,StageArt.mounted(0,null,0,0,"rider",o.horseType||"horse"),x,o.y,o.face||1);
+ if(o.id==='horse'){shadow(x,o.y,94,10);StageArt.paint(c,art,StageArt.mounted(0),x,o.y,o.face||1);
  if(Math.abs(g.p.x-o.x)<75&&!g.p.mount)text(g.p.equipment&&(!g.p.armed||g.p.hp<=g.p.max*K.equipmentRules.unseat)?'伤重难骑':'A · 上马',x,o.y-165,12,gold,'center');return;}
  if(o.id==='torch'){shadow(x,o.y,18,4);rect(x-4,o.y-45,8,45,'#542916');flame(x,o.y-38,34,g.t);if(g.zone===g.last)text('伏火',x,o.y-85,14,gold,'center');return;}
  if(o.hidden){text('✧',x,o.y-4,14,gold);return;}

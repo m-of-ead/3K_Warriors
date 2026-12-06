@@ -33,10 +33,9 @@ function part(id,i,x=0,y=0){let m=data.frames[id][i],r=m.crop;
  return {id,i,x:x-m.origin[0],y:y-m.origin[1],w:r[2]/data.density,h:r[3]/data.density};}
 const officerSeats=new Set(['boss','warden','admiral','li','ren','dao','jie','yan','liao','pin','yuan'].map(seat));
 const sheet=id=>officerSeats.has(id)?'command-seats':id;
-const steed=id=>id==='zhang'||id==='zhang-seat'?'charger':'horse';
 const officerLook=id=>({levy:'li',retainer:'ren',elite:'jie'})[id]||id;
-function mounted(h,f=null,dx=0,dy=0,id="rider",horse=steed(id)){
- let m=data.frames[horse][h],parts=[part(horse,h)];
+function mounted(h,f=null,dx=0,dy=0,id="rider"){
+ let m=data.frames.horse[h],parts=[part('horse',h)];
  if(f!==null)parts.push(part(id,f,m.seat[0]+dx,m.seat[1]+dy));
  return parts;
 }
@@ -46,7 +45,7 @@ const aiming=o=>!!o.attack&&(o.id==='archer'&&o.attack.bow||o.id==='huang'&&o.at
 function mountedAim(o,a,target,back=false){
  const id=seat(o.look||o.id),m=data.frames[id][3],pivot=[m.belt[0],m.belt[1]+9];
  const tip=m.spearEnds?.reduce((best,p)=>p[0]>best[0]?p:best)||[m.front,m.nock?.[1]??m.belt[1]-16];
- const seatY=data.frames[o.horseType||steed(o.id)][0].seat[1];
+ const seatY=data.frames.horse[0].seat[1];
  const reverse=back?-1:1,dx=Math.abs((target?.x??o.x+140)-o.x);
  const enemyY=target?.mount?seatY-42:-99;
  const desired=(target?.y??o.y)-o.y+enemyY-seatY-pivot[1];
@@ -85,7 +84,7 @@ function plan(o,win=false){
  if(o.mount&&o.hp){
   let rear=a?.type==='rear',h=rear?(wind?6:active?7:a.t<=a.startup+a.active+7?6:0):o.walk?[1,2,4,3,2,5][step%6]:0;
   let rider=aiming(o)?3:rear?5:a?(a.t<a.startup?2:a.t<a.startup+a.active?3:4):o.walk?1:0;
-  const list=mounted(h,rider,((o.boardX||0)*(o.face||1))*(o.board||0)/10,(o.board||0)*3,seat(o.look||o.id),o.horseType||steed(o.id));
+  const list=mounted(h,rider,((o.boardX||0)*(o.face||1))*(o.board||0)/10,(o.board||0)*3,seat(o.look||o.id));
   if(a?.aim)list[1].joint=joint(data.frames[list[1].id][rider],a);
   return list;
  }
@@ -108,7 +107,7 @@ function plan(o,win=false){
 function paint(c,art,list,x,y,face=1){
  c.save();c.translate(x,y);c.scale(face,1);
  const rider=list[1],frame=rider&&data.frames[rider.id][rider.i],leg=frame?.farLeg;
- if(leg&&['horse','charger'].includes(list[0].id)){
+ if(leg&&list[0].id==='horse'){
   const [dx,dy]=leg.offset,r=leg.crop;
   c.drawImage(art[rider.id],...r,rider.x+frame.origin[0]+dx,rider.y+frame.origin[1]+dy,r[2]/data.density,r[3]/data.density);
  }
@@ -136,6 +135,6 @@ function reach(id,thrust=false){let i=id.endsWith('-sig')?2:seated(id)?3:thrust?
 const rate={far:.15,mid:.49,ground:1,near:1.32};
 function project(x,cam,plane='ground'){return x-cam*rate[plane]}
 const props={cache:[0,51,23],crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
-return {body:id=>data.frames[id]?.[0],sheet,steed,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
+return {body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
 })();
 if(typeof module!=='undefined')module.exports=StageArt;
