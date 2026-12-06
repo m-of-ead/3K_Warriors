@@ -146,15 +146,19 @@ def actors(model,source,marks,weapon):
 
 def pack_expressions():
     # Two expressions per character from paired portraits, indexed in engine order.
-    cell=300
-    sheet=Image.new('RGB',(6*cell,2*cell))
+    width,height=252,336
+    sheet=Image.new('RGB',(6*width,2*height))
+    # Mugshots keep the crest and beard within an individually registered vertical crop.
+    centers=[.52,.48,.52,.53,.50,.50]
     for group,columns in enumerate([[0,2,1],[3,5,4]]):
         src=Image.open('art/select-bust-'+str(group)+'.webp')
         for row in range(2):
             for col,hero in enumerate(columns):
-                x=round(col*src.width/3);y=round(row*src.height/2)
-                box=(x+3,y+3,round((col+1)*src.width/3)-3,round((row+1)*src.height/2)-3)
-                sheet.paste(src.crop(box).resize((cell,cell),F),(hero*cell,row*cell))
+                cw,ch=src.width/3,src.height/2
+                top=round((row+.026)*ch);bottom=round((row+.969)*ch)
+                w=round((bottom-top)*width/height);cx=(col+centers[hero])*cw
+                box=(round(cx-w/2),top,round(cx-w/2)+w,bottom)
+                sheet.paste(src.crop(box).resize((width,height),F),(hero*width,row*height))
     sheet.save('assets/select-expressions.webp',quality=84,method=6)
 
 def build():

@@ -1,7 +1,7 @@
 {
-  "sha256": "d849dd35b8b55a5c02135e5733a760c867a39ecc576bfa29e3d6528c3527d36d",
-  "compressed": 20302387,
-  "expanded": 20479827,
+  "sha256": "59d4ac2c4b0e9b66f4bbad2d16fa8309e91ec9c0f3c5f86b871c76b5a93c7cd4",
+  "compressed": 20310228,
+  "expanded": 20495401,
   "files": {
     "ASSETS.txt": {
       "size": 647,
@@ -316,8 +316,8 @@
       "sha256": "cf53495699c6017391aa562ede53b871db99034aa3a25cc38042280a7176dabf"
     },
     "assets/select-expressions.webp": {
-      "size": 357030,
-      "sha256": "bc933fd877bfc4b5043abf1ff613571cf71a5dfd16690ce0b08285f7f4f4d4ea"
+      "size": 361378,
+      "sha256": "9cd16287bf3910d91672c086663df00beedeeb2f60967e3491f5182815c01908"
     },
     "assets/title.webp": {
       "size": 63476,
@@ -424,8 +424,8 @@
       "sha256": "dd5213db88bc83d8098145ae34192c9ec3a790b7a540b07bb0ed7a89aa240036"
     },
     "src/app.js": {
-      "size": 21563,
-      "sha256": "664f8f5ff0807ee1fea77e8a16f5a7704be179df0f0db93351324c4502716d90"
+      "size": 27943,
+      "sha256": "2572aad4061627bda1cf1362e289db51a02c516ba62f593d08a195c961a93f89"
     },
     "src/audio.js": {
       "size": 1665,
@@ -444,8 +444,8 @@
       "sha256": "4121e957c7a91f8bfded23d8ce31fa69388dad662e6fb9bb54634ee9677353d0"
     },
     "src/engine.js": {
-      "size": 25714,
-      "sha256": "758912884b7e36e06db5b59d5d1864f5258189e9c7409111d0b7c126b12051c0"
+      "size": 28131,
+      "sha256": "40c51781afb7f2e9f029f2ee5c1db1123bd93dfd9a856504cac50f0a5f94e587"
     },
     "src/march.js": {
       "size": 2436,
@@ -460,8 +460,8 @@
       "sha256": "91a1bcf81192604d64dff07299a134fb9b57af1ed62bda10d4b8c68983310029"
     },
     "src/render.js": {
-      "size": 12785,
-      "sha256": "219318aa7f465acea404199d1a2dfd663f6108c7216e3bd37f83ab8d90c9fe76"
+      "size": 13684,
+      "sha256": "af084e3b4ed2df4db2c91e380d1e8e28b76031061d2a4437e5916829cea135fc"
     },
     "src/review.js": {
       "size": 12915,
@@ -476,8 +476,8 @@
       "sha256": "3882f9694b932b58691e4716f1ca9bae8b0ceeb6e6b2c092fb3af1113fa55f7b"
     },
     "src/style.css": {
-      "size": 22290,
-      "sha256": "83c86feb5799135d5a5b6683f63e297c47b6b1ae94671989c146125ec6e3728d"
+      "size": 23820,
+      "sha256": "47d06e5841db6ccbcb5c481083d63ee07ab82ba90a585ce62cf62de138896e14"
     },
     "src/unarmed-poses.js": {
       "size": 8825,
@@ -489,7 +489,7 @@
     },
     "sw.js": {
       "size": 3505,
-      "sha256": "fb8953bf09a2af9d0648ae053ec2a8220057bcb6df384eb9cc5673c4fd8848c2"
+      "sha256": "331d8447340415e4de57bd4d96989ebe9f0c8080ce54eaf348e37ac8b47b3458"
     }
   }
 }

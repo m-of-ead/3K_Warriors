@@ -1,9 +1,14 @@
 const Paint=(()=>{
 const art={},cream='#fff1ce',gold='#f1c479',canvas=document.querySelector('#screen canvas'),c=canvas.getContext('2d',{alpha:false});
-async function load(hero,stage,equipment=!!K.stages[stage].scene){
+async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
  const id=K.heroes[hero].id,s=K.stages[stage];
  let names=[StageArt.foot(id,stage>=3&&!equipment),id+'-sig',StageArt.seat(id),'horse',s.battleScene||'scene'+stage,s.battleScene==='scene-zhuo'?'ground-zhuo':'ground'+s.biome,'scenery-mid','scenery-near','elite','guard','archer','levy','retainer','flight-arrow','waymarks',...s.extras,...s.chiefs,'props'];
- if(hero===2)names.push('charger');
+ if(Number.isInteger(partner)&&K.heroes[partner]){
+  const who=K.heroes[partner].id;names.push(StageArt.foot(who,stage>=3&&!equipment),who+'-sig',StageArt.seat(who));
+  if(equipment)names.push(StageArt.bare(who));
+  if(partner===0&&(stage<3||equipment))names.push('guan-detail');
+ }
+ if(hero===2||partner===2)names.push('charger');
  if(s.battleScene==='scene-zhuo')names.push('village-props');
  if(equipment)names.push('armaments',StageArt.bare(id));
  if(!hero&&(stage<3||equipment))names.push('guan-detail');
@@ -25,7 +30,7 @@ function shadow(x,y,rx,ry){
  c.fillStyle=grad;c.beginPath();c.arc(0,0,1,0,Math.PI*2);c.fill();c.restore();
 }
 function actor(g,o){
- let p=g.p===o,x=StageArt.project(o.x,g.cam),y=o.y-o.z-(o.arc||0),a=o.attack;
+ let p=g.p===o||g.p2===o,x=StageArt.project(o.x,g.cam),y=o.y-o.z-(o.arc||0),a=o.attack;
  let parts=StageArt.plan(o,p&&g.state==='won');
  let top=parts.at(-1),meta=Poses.frames[top.id][top.i];
  let faceY=top.y+meta.origin[1]+(meta.face?.[1]||0)-21;
@@ -39,13 +44,13 @@ function actor(g,o){
   c.beginPath();c.moveTo(-back,-a.lane);c.lineTo(w,a.track*a.active-a.lane);c.lineTo(w,a.track*a.active+a.lane);c.lineTo(-back,a.lane);c.closePath();c.fill();
   rect(0,-1,w*(a.t/a.startup),2,'#ffb558cc');c.restore();
  }
- if(p){c.strokeStyle='#ffe5a17d';c.lineWidth=1.5;c.beginPath();c.ellipse(x,o.y,33,6,0,0,Math.PI*2);c.stroke();}
+ if(p){c.strokeStyle=o.slot===2?'#86dcf8bd':'#ffe5a17d';c.lineWidth=1.5;c.beginPath();c.ellipse(x,o.y,33,6,0,0,Math.PI*2);c.stroke();}
  if(p&&o.inv&&Math.floor(g.t/5)%2)c.globalAlpha=.94;
  StageArt.paint(c,art,parts,x,y,o.face);
  if(StageArt.aiming(o)&&a.t<=a.startup){let v=StageArt.nock(o);drawArrow(v.x-g.cam,v.y,v.dir,v.length,v.slope);}
  if(o.command&&Duel.exposed(o))text('隙',x,y+faceY,14,gold,'center');
  c.restore();
- if(p&&g.t<120)text('1P ▾',x,y+faceY,13,gold,'center');
+ if(p&&(g.t<120||g.p2))text((o.slot||1)+'P ▾',x,y+faceY,13,o.slot===2?'#96e6ff':gold,'center');
  if(!p&&o.hp&&o.hp<o.max){rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');}
 }
 function prop(g,o){let x=StageArt.project(o.x,g.cam);if(x< -140||x>1100)return;
@@ -140,7 +145,7 @@ function draw(g){
  if(g.fire?.t)for(let j=0;j<28;j++)flame(g.fire.x-g.cam-211+j*16,385+14*Math.sin(j*4),60+29*Math.cos(j*7),g.t);
  for(let r of g.hazards){let x=r.x-g.cam;shadow(x,r.y,34,7);text('!',x,r.y,20);text('◆',x,r.y-Math.max(r.t,0)*8,39,'#625043');}
 
- for(let o of [...g.items,...g.enemies,p].sort((a,b)=>a.y-b.y))if(o.hp===undefined)prop(g,o);else if(o.hp||o===p||o.dead)actor(g,o);
+ for(let o of [...g.items,...g.enemies,...K.party(g)].sort((a,b)=>a.y-b.y))if(o.hp===undefined)prop(g,o);else if(o.hp||o===p||o.dead)actor(g,o);
  for(let q of g.shots){
   let x=q.x-g.cam,y=q.y-q.height;
   if(q.kind==='arrow'){drawArrow(x,y,q.dir,q.length,q.slope);continue;}
@@ -159,7 +164,14 @@ function draw(g){
  rect(24,44,226,11,'#b59d71');rect(25,45,224,9,'#332822');rect(26,46,222*p.hp/p.max,7,'#d54d33');
  rect(24,61,140,5,'#3c3430');rect(24,61,140*(p.classic?1:p.qi/100),5,gold);text(p.classic?h.signature:p.qi>=50?'绝技就绪':'蓄气',175,67,10,gold);
  text('CHAPTER   '+String(s.number).padStart(2,'0')+'    /    '+s.name,480,29,14,gold,'center');text(s.zones[g.zone]+'   ·   '+(g.zone+1)+' / '+s.zones.length,480,54,18,cream,'center');
- text('S C O R E',855,27,10,gold,'right');text(String(g.score).padStart(7,'0'),855,53,24,cream,'right');
+ if(g.p2){
+  const two=g.p2,who=K.heroes[two.hero],blue='#8fdcf6';
+  text('2P　'+who.name,652,32,20,blue);text(two.hp+' / '+two.max,870,32,12,cream,'right');
+  rect(652,44,218,11,'#879ca4');rect(653,45,216,9,'#213038');rect(654,46,214*two.hp/two.max,7,'#3fadd2');
+  rect(652,61,139,5,'#283339');rect(652,61,139*two.qi/100,5,blue);
+  text(two.hp?(two.armed?K.gear[two.hero].name:'徒手'):'阵亡',870,70,12,blue,'right');
+  text('合计 '+String(g.score).padStart(7,'0'),480,74,12,gold,'center');
+ }else{text('S C O R E',855,27,10,gold,'right');text(String(g.score).padStart(7,'0'),855,53,24,cream,'right');}
  if(p.story){let extra=p.id==='ma'?'　马势 '+Math.round(p.drive||0):p.id==='huang'&&p.drawTicks>=26?'　满弓':'';text((p.armed?K.gear[g.hero].name:'徒手')+'　余命 '+g.reserves+'　气 '+Math.floor(p.qi)+extra,24,83,12,gold);}
  let bosses=g.enemies.filter(e=>e.command&&e.hp);
  bosses.forEach((boss,i)=>{let y=70+23*i;rect(365,y,230,22,'#181512da');text((boss.title||Route.names[boss.id])+' · '+(boss.phase===2?'贰':'壹'),373,y+15,12);rect(436,y+8,149*boss.hp/boss.max,6,'#e35b38');});
