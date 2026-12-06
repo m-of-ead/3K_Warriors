@@ -18,5 +18,5 @@ test('archer releases one independent projectile, travels, misses adjacent lane'
  for(let dy of [0,40]){let g=sandbox(3);g.enemies[0].x=550;g.enemies[0].y+=dy;K.tick(g,{a:true});for(let i=0;i<12;i++)K.tick(g);A.equal(g.shots.length,1);A.equal(g.enemies[0].hp,400);for(let i=0;i<70;i++)K.tick(g);A.equal(g.enemies[0].hp,dy?400:377);}
 });
 test('torch requires final encounter, triggers once',()=>{let g=sandbox();Object.assign(g.p,{x:g.endX+130,y:400});K.tick(g);A.ok(!g.fire);g.zone=g.last;g.p.x=g.endX+130;g.enemies[0].x=g.endX+320;K.tick(g);A.equal(g.enemies[0].hp,352);A.ok(!g.items.some(i=>i.id==='torch'))});
-test('chief order including bridge pair and final pursuit',()=>A.deepEqual(K.stages.slice(3).map(s=>s.chiefs),[['li'],['dun'],['warden'],['ren'],['dao'],['jie','yan'],['liao'],['huangxu'],['boss','admiral']]));
+test('chief order including bridge pair and final pursuit',()=>A.deepEqual(K.stages.slice(3,12).map(s=>s.chiefs),[['li'],['dun'],['warden'],['ren'],['dao'],['jie','yan'],['liao'],['huangxu'],['boss','admiral']]));
 test('continue preserves encounter',()=>{let g=K.create(2,10);while(g.state==='fight'&&g.t<4000)K.tick(g);A.equal(g.state,'lost');let enemies=g.enemies;K.resume(g);A.equal(g.enemies,enemies);A.equal(g.p.hp,g.p.max);A.equal(g.state,'fight')});

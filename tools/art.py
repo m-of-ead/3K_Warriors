@@ -20,3 +20,7 @@ Path('src/rects.js').write_text('const rects='+json.dumps(rects)+';\n')
 
 from pack_roles import build
 build()
+import chronicle_art
+from spear_scale import build as fit_spears
+fit_spears()
+import unarmed_art

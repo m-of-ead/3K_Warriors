@@ -184,5 +184,23 @@
     "zhao-leg-body": "zhao-foot-body.webp",
     "zhao-unified-seat": "zhao-leg-body.webp",
     "zhao-unified-six": "zhao-leg-body.webp"
+  },
+  "chronicle": {
+    "method": "Built-in image generation from original project visual references; entries summarize the art direction. No commercial arcade artwork used as input.",
+    "sources": {
+      "ma-chronicle.webp": "Original Zhao Yun standing sprite as palette and anatomy reference; new Western Liang lancer, bronze helm, teal plume, fur mantle. Twelve foot poses.",
+      "ma-seat-chronicle.webp": "New Ma Chao foot sheet as model. Six seated rider poses, horse composited separately.",
+      "ma-sig-chronicle.webp": "Same original lancer. Six phases of a planted-heel thrust, cross-step and recovery.",
+      "ma-portrait-chronicle.webp": "Same original model, face and shoulder detail for selection.",
+      "yuan-chronicle.webp": "New indigo-clad Xiahou Yuan commander for Dingjun, twelve poses.",
+      "chronicle-plates-chronicle.webp": "Twelve painted campaign scenes in chronological order, from Yellow Turban hamlet to epilogue.",
+      "zhao-equipment.webp, huang-equipment.webp, ma-equipment.webp, wei-equipment.webp": "Respective project standing art as reference. Twelve separate disarmed stances per warrior, retaining the same costume and adult anatomy.",
+      "armaments-equipment.webp": "Second-pass original armaments panel with true relative scale, elongated shafts, smaller blade proportions and distinct silhouettes. Engine registers each object in the same world units as the corresponding held weapon."
+    },
+    "packing": [
+      "tools/chronicle_art.py",
+      "tools/spear_scale.py",
+      "tools/unarmed_art.py"
+    ]
   }
 }

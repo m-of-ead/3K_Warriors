@@ -23,9 +23,9 @@ const book={
  pin:[175,'brace:守津 press:拦江','flank:回防 brace:锁渡']
 };
 function next(e){
- let row=book[e.id],choices=row[e.phase].split(' '),[mode,label]=choices[e.turn%choices.length].split(':');
+ let choices=(e.script?e.script[e.phase-1]:book[e.id][e.phase]).split(' '),[mode,label]=choices[e.turn%choices.length].split(':');
  if(mode==='ride'&&!e.mount)mode='dash';
- if(mode==='call'&&e.called===e.phase){mode='lunge';label='倚天'}
+ if(mode==='call'&&e.called===e.phase){mode='lunge';label=e.script?'回锋':'倚天'}
  let [startup,active,recovery,reach,lane,step,damage]=actions[mode];
  return {mode,label,t:0,startup:startup-(e.phase===2?3:0),active,recovery,reach,lane,step,damage,all:['quake','sweep'].includes(mode),charge:['dash','ride','flank','lunge'].includes(mode)};
 }

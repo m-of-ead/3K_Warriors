@@ -1,4 +1,8 @@
-# 九关开发版验收 · 2026-12-06
+# 开发版验收
+
+当前十一章的实际结果与缺项见[山河征途验收](../chronicle.md)。当前包的证据为[浏览器报告](browser.json)、[iOS 模拟器报告](ios.json)、[兵器同尺图](polearm-scale.jpg)及[三种装备状态](equipment-states.jpg)。
+
+## 旧九关开发版验收 · 历史快照
 
 **五将九关流程可玩，正式发行门槛仍有缺项。** [下载静态包](../../dist/3K-Warriors.zip) · [逐关保真与缺口](../original-game-specification.md) · [美术标准](../modern-art-direction.md)
 

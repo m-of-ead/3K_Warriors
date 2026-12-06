@@ -2,15 +2,15 @@
 (()=>{
 const rows=StageArt.cast,open=document.createElement('button');open.className='secondary review-open';open.textContent='逐帧校阅 →';$('#roster .heading').append(open);
 const pane=document.createElement('section');pane.id='studio';pane.hidden=true;$('#roster').append(pane);
-pane.innerHTML='<div class="studio-top"><small>POSE STUDY　/　动作校阅</small><button class="secondary" id="studio-close">返回图鉴</button></div><div class="studio-layout"><div class="roster-list" aria-label="角色名单"></div><div class="bench"><small id="class-name"></small><h2 id="model-name"></h2><div class="twins"><figure><figcaption id="reference-label">基准姿势</figcaption><canvas id="neutral" width="500" height="315" aria-label="基准姿势"></canvas></figure><figure><figcaption id="action-name"></figcaption><canvas id="pose" width="500" height="315" aria-label="当前动作"></canvas></figure></div><div id="pose-buttons"></div><div class="transport"><label>身高对照 <select id="ref"><option value="">本角色</option><option value="guan">关羽</option><option value="zhao">赵云</option><option value="zhang">张飞</option><option value="guan-foot">关羽步战</option><option value="zhao-foot">赵云步战</option><option value="zhang-foot">张飞步战</option><option value="huang">黄忠</option><option value="wei">魏延</option></select></label><button class="secondary" id="cycle">连播</button><label><input type="checkbox" id="lines" checked> 标定线</label><output id="metrics"></output></div><p>朱红线为落脚基准，金色标记为面部与腰带。战马标示马背与鞍点。左右共用相同画幅与比例。</p><p>按姿势逐张查看，连播用于检查尺寸变化。实战节奏以战场为准。</p></div></div>';
+pane.innerHTML='<div class="studio-top"><small>POSE STUDY　/　动作校阅</small><button class="secondary" id="studio-close">返回图鉴</button></div><div class="studio-layout"><div class="roster-list" aria-label="角色名单"></div><div class="bench"><small id="class-name"></small><h2 id="model-name"></h2><div class="twins"><figure><figcaption id="reference-label">基准姿势</figcaption><canvas id="neutral" width="500" height="315" aria-label="基准姿势"></canvas></figure><figure><figcaption id="action-name"></figcaption><canvas id="pose" width="500" height="315" aria-label="当前动作"></canvas></figure></div><div id="pose-buttons"></div><div class="transport"><label>身高对照 <select id="ref"><option value="">本角色</option><option value="guan">关羽</option><option value="zhao">赵云</option><option value="zhang">张飞</option><option value="guan-foot">关羽步战</option><option value="zhao-foot">赵云步战</option><option value="zhang-foot">张飞步战</option><option value="huang">黄忠</option><option value="wei">魏延</option><option value="ma">马超</option></select></label><button class="secondary" id="cycle">连播</button><label><input type="checkbox" id="lines" checked> 标定线</label><output id="metrics"></output></div><p>朱红线为落脚基准，金色标记为面部与腰带。战马标示马背与鞍点。左右共用相同画幅与比例。</p><p>按姿势逐张查看，连播用于检查尺寸变化。实战节奏以战场为准。</p></div></div>';
 const requestedModel=new URLSearchParams(location.search).get('model');
 let selected=rows.some(([key])=>key===requestedModel)?requestedModel:'guan',i=0,frames=[],gen=0,images={},timer=null;
 for(let [id,n,cat] of rows){let b=document.createElement('button');b.dataset.model=id;b.innerHTML='<span>'+n+'</span><small>'+cat+'</small>';b.onclick=()=>choose(id);$('.roster-list').append(b)}
 let grid=$('#roster .grid');
 const gallery=document.createElement('section');gallery.className='gallery';grid.before(gallery);
-gallery.innerHTML='<div class="studio-top"><small>FIVE WARRIORS　/　五将同尺</small><button class="secondary" id="ink" aria-pressed="false">查看剪影</button></div><div class="lineup">'+K.heroes.map(h=>'<button data-who="'+h.id+'"><img alt="'+h.name+'九关步战" src="assets/'+StageArt.foot(h.id,true)+'-stand.webp"><b>'+h.name+'</b><small>'+h.signature+' ↗</small></button>').join('')+'</div><p>五将共用落脚线。点选武将，查看名技的六个动作姿势。</p>';
+gallery.innerHTML='<div class="studio-top"><small>WARRIORS　/　六将同尺</small><button class="secondary" id="ink" aria-pressed="false">查看剪影</button></div><div class="lineup">'+K.heroes.map(h=>'<button data-who="'+h.id+'"><img alt="'+h.name+'步战" src="assets/'+h.id+'-stand.webp"><b>'+h.name+'</b><small>'+h.signature+' ↗</small></button>').join('')+'</div><p>六将共用落脚线。点选武将，查看名技的六个动作姿势。</p>';
 $('#ink').onclick=e=>{let on=gallery.classList.toggle('ink');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'查看原画':'查看剪影'};
-$$('[data-who]').forEach(b=>b.onclick=()=>{selected=b.dataset.who+'-sig';$('#ref').value=StageArt.foot(b.dataset.who,true);open.click()});
+$$('[data-who]').forEach(b=>b.onclick=()=>{selected=b.dataset.who+'-sig';$('#ref').value=b.dataset.who;open.click()});
 
 gallery.insertAdjacentHTML('beforeend','<details id="census"><summary>全员同尺　/　武将、主将与兵卒</summary><p>脚线到脸中心为面高，单位为游戏像素。长柄超出画幅时，可点开全图。</p><div class="all-people"></div></details>');
 let started=false;
@@ -47,7 +47,7 @@ function paint(canvas,id,n){
 function draw(v){
  if(!frames.length)return;i=v;let [id,n]=frames[i],m=Poses.frames[id][n];
  $('#action-name').textContent=String(i+1).padStart(2,'0')+'　/　'+StageArt.name(id,n);
- $('#metrics').textContent=(n===0&&!StageArt.seated(id)&&!id.endsWith('-sig')&&!['horse','rider','guan-detail'].includes(id)?'面部离地 '+Math.round(-m.face[1])+' px　':'')+(m.barrel?'马背基准 '+m.barrel:'面腰距约 '+Math.round(m.trunk))+' px';
+ $('#metrics').textContent=(n===0&&!StageArt.seated(id)&&!id.endsWith('-sig')&&!['horse','rider','guan-detail'].includes(id)?'面部离地 '+Math.round(-m.face[1])+' px　':'')+(m.barrel?'马背基准 '+m.barrel:'面腰距约 '+Math.round(m.trunk))+' px'+(m.spearMetres||['zhao','zhao-seat'].includes(id)?'　枪全长 '+(m.propLength/86.5).toFixed(2)+' 米':'');
  let base=$('#ref').value||selected;$('#reference-label').textContent=rows.find(r=>r[0]===base)[1]+' / 基准姿势';paint($('#neutral'),base,0);paint($('#pose'),id,n);
  $$('#pose-buttons button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 }
@@ -68,3 +68,28 @@ if(new URLSearchParams(location.search).get('review')==='1'){show('roster');$('.
 
 if(new URLSearchParams(location.search).has('lineup'))show('roster');
 if(new URLSearchParams(location.search).has('cast')){show('roster');$('#census').open=true;}
+// Same atlas, lengths and world scale as a weapon resting on the battlefield.
+(()=>{
+ const sheet=document.createElement('details');sheet.id='arsenal';sheet.className='weapon-study';
+ sheet.innerHTML='<summary>专属兵器 · 同尺对照</summary><canvas width="940" height="504" aria-label="六件专属兵器与赵云站姿按同尺绘制"></canvas><p>从柄尾量到刃尖。赵云按游戏设定取身高 1.80 米，每格 0.5 米。</p>';
+ $('#roster .gallery').after(sheet);
+ let ready=false;
+ sheet.ontoggle=async()=>{if(!sheet.open||ready)return;const load=async key=>{const im=new Image();im.src='assets/'+key+'.webp';await im.decode();return im;};
+  const [weapons,figure]=await Promise.all([load('armaments'),load('zhao-bare')]);const c=sheet.querySelector('canvas').getContext('2d');
+  const zoom=2.06,left=345,halfMetre=86.5*zoom/2;
+  c.fillStyle='#262522';c.fillRect(0,0,940,504);
+  c.font='14px system-ui';c.textAlign='center';c.fillStyle='#dfc596';
+  for(let k=0;k<=6;k++){const x=left+k*halfMetre;c.fillText(k*.5+' m',x,30);c.fillStyle='#5e574a';c.fillRect(x,40,1,421);c.fillStyle='#dfc596';}
+  c.save();c.translate(107,414);c.scale(zoom,zoom);StageArt.paint(c,{'zhao-bare':figure},[StageArt.part('zhao-bare',0)],0,0);c.restore();
+  c.fillStyle='#ba9965';c.fillRect(13,414,185,1);c.fillRect(13,414-155.7*zoom,185,1);
+  c.textAlign='center';c.font='bold 18px serif';c.fillStyle='#eddbba';c.fillText('赵云  ·  1.80 米',106,450);
+  for(const [i,h] of K.heroes.entries()){
+   const weapon=K.gear[i],r=Poses.frames.armaments[i].crop,y=71+i*70,w=weapon.length*zoom,ht=w*r[3]/r[2];
+   c.textAlign='left';c.font='bold 18px serif';c.fillStyle='#f4e1c0';c.fillText(weapon.name,214,y-2);
+   c.font='13px system-ui';c.fillStyle='#ceb88f';c.fillText(h.name+'  /  '+(weapon.length/86.5).toFixed(2)+' m',214,y+18);
+   c.drawImage(weapons,...r,left,y-ht/2,w,ht);
+  }
+  ready=true;sheet.dataset.ready='yes';
+ };
+ if(new URLSearchParams(location.search).has('arsenal')){show('roster');sheet.open=true;sheet.scrollIntoView();}
+})();

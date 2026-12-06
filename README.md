@@ -1,31 +1,22 @@
 # 烽火三国 · 3K Warriors
 
-原创中文横版街机战役，独立实现，开发中。五将可从博望坡打到华容道，九关原型支持逐关选玩。虎牢关起的三章保留为别传，两条路线各有存档。尚未达到原作保真与正式发行门槛。与 Capcom 无关联。
+原创中文横版街机动作游戏，单人移动 Web / PWA 开发版。故事从 184 年涿郡起兵，一路打到 219 年定军山。新档可选关羽、张飞，随后招募赵云、黄忠、马超与特殊武将魏延。[下载可离线运行的静态包](dist/3K-Warriors.zip) · [十一章战役、角色与来源](docs/chronicle.md)
 
-[街机点将](docs/qa/fighters.jpg) · [原街机人物对照与缺项](docs/roles/original-cast.md) · [全员同尺](docs/roles/census.md) · [新版关卡与主将](docs/march.md) · [离弦实拍](docs/qa/flight.jpg) · [五将同尺](docs/qa/lineup.jpg) · [五将招式录像](docs/qa/signatures.webm) · [原版规范](docs/original-game-specification.md) · [现代美术规范](docs/modern-art-direction.md) · [角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
-
-[下载静态开发包](dist/3K-Warriors.zip) · [验收记录](docs/qa/README.md) · [研究证据](docs/research/README.md) · [机制和参数](docs/design.md)
-
-![战役大厅](docs/qa/lobby.jpg)
+![六将街机点将](docs/qa/chronicle-free.jpg)
 
 ## 游玩
 
-解压 ZIP，在桌面浏览器中打开根目录的 `index.html`。也可在解压目录或源码根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问本机 8000 端口。PWA 缓存需要 HTTPS 或 localhost，并需首次在线完成资源缓存。游戏没有后端和外部资源请求。
+解压 ZIP 后打开根目录的 `index.html`。也可以在解包目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`，在浏览器访问本机 8000 端口。PWA 离线缓存需要 HTTPS 或 localhost，并首次在线完成安装。游戏资源全部随包提供。
 
-选择「开始征战」→ 点将 → 出战。方向键或 WASD 移动，J 攻击，K 跳跃，↓↑J 或 I 名技，L 突围，Esc 暂停。命中后连按 J 可衔接三段。贴身移动并攻击可投摔，双击左右后攻击可冲刺。手机横屏使用摇杆和 A/B，「技」发动名技，A+B 突围。五将可在战马旁按攻击上马。每阵清空后向右行军。存档记录当前章节起点和入章分数，过关自动推进。直接选章从该章开始并覆盖同路线存档。
+- 键盘方向键或 WASD 八向移动，J 攻击，K 跳跃，I 或 ↓↑J 发名技，L 或攻击加跳跃发绝技。双击左右可冲刺，近身移动中按攻击可擒投。Esc 暂停。
+- 触屏摇杆和 A、B 支持同时按。技键发动名技，绝键消耗 50 气。黄忠可长按攻击后松手蓄射。骑乘时按 B 扬蹄，↓+B 主动下马。
+- 满血骑马带专兵出阵。伤至七成血落马，仍能持械步战。伤至四分之一血失械，徒手走近本人兵器可拾回，地上保留 30 秒。关羽、张飞、赵云和马超的长兵在持握、骑乘及掉落时沿用同一长度。[六将装备状态](docs/qa/equipment-states.jpg) · [兵器同尺](docs/qa/polearm-scale.jpg)
+- 自动保存章节起点、已过章节和招募结果。每章胜利后可换将，主线通关后自由挑战。旧九关和旧别传存档可在原设备继续，进度单独保存。入口参数 `?select=1` 打开当前章节点将，`?arsenal=1` 打开同尺兵器对照，`?cast=1` 展开全员比例校阅。
 
-## 复现
+## 验证与复现
 
-- Node 20+ 运行 `node --test tests/*.test.js`。游戏本身没有 npm 依赖。
-- Python 3.8+ 运行 `python3 tools/build.py` 生成 ZIP、逐文件校验清单和服务工作线程。保留目录结构部署，勿单独复制 HTML。
-- 浏览器测试需 Playwright、Chrome 和 Playwright 的 ffmpeg。用 `npm install --no-save playwright@1.62.1` 和 `npx playwright install ffmpeg` 准备环境，运行 `node tests/browser.cjs`。可设置 CHROME_BIN 指定 Chromium，SKIP_VIDEO=1 跳过录像。
-- 美术母版在 art/，提示词见 art/prompts.json。用 Pillow 运行 `python3 tools/art.py` 重新打包图集，然后重新构建及测试。PNG 生成原件仅在初始工作区保留，仓库保存全尺寸 WebP 母版。
-- 代码与文档采用 MIT，项目生成的美术和合成音频按 CC0 提供，详见 ASSETS.txt。原作画面及商业资源不参与构建。
+Node 20+ 执行 `node --test tests/*.test.js`。Python 3 运行 `python3 tools/build.py` 可重建 ZIP、服务工作线程与校验清单。使用 Pillow 运行 `python3 tools/art.py` 可从项目母版重建图集。浏览器回归用 Playwright 与本机 Chrome，运行 `node tests/browser.cjs`。设置 `SKIP_VIDEO=1` 可跳过实时录像。macOS 的 `bash tests/ios/run.sh` 使用一次性 iPhone 模拟器。[本轮实测与剩余验收](docs/chronicle.md) · [安装包清单](dist/inventory.json) · [项目交接](AGENTS.md)
 
-## 范围
+## 研究与原创资产
 
-五名武将各有六姿势名技及独立骑姿。九关各有六至九阵，含首关火计、长坂双将和华容终阵，另有三章别传。单人，可原地续战或重试九关。原版波次、装备替换、部分头目与分支结局、逐帧保真和真机验收仍未完成。入口加 `?select=1` 打开街机点将，加 `?cast=1` 展开全员比较。详见 [交接](AGENTS.md)。
-
-[实战录像](docs/qa/battle.webm) · [iOS 模拟器](docs/qa/ios.jpg) · [逐文件清单](dist/inventory.json)
-
-![iOS 横屏实战](docs/qa/ios.jpg)
+保留了原街机人物核对表、实玩证据、汉代参考和独立美术记录。新战役沿用自制战场与原创人物，采用独立编队、剧情和数值。正式发行仍待真机、玩家与独立知识产权审查。代码与文档采用 MIT，项目自制美术和合成音频的声明见 ASSETS.txt。[原街机人物对照](docs/roles/original-cast.md) · [实玩研究](docs/research/README.md) · [美术来源](art/prompts.json) · [资产声明](ASSETS.txt)

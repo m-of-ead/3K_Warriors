@@ -1,63 +1,75 @@
 {
+  "drawHz": 59.388122375524894,
+  "phase": "done",
   "stages": [
     {
       "continues": 0,
-      "score": 5110,
+      "score": 4715,
+      "kills": 16,
+      "stage": 12
+    },
+    {
+      "continues": 0,
+      "score": 9815,
+      "kills": 17,
+      "stage": 13
+    },
+    {
+      "continues": 0,
+      "score": 15385,
+      "kills": 18,
+      "stage": 14
+    },
+    {
+      "continues": 0,
+      "score": 21130,
+      "kills": 18,
+      "stage": 15
+    },
+    {
+      "continues": 0,
+      "score": 27220,
+      "kills": 18,
+      "stage": 16
+    },
+    {
+      "continues": 0,
+      "score": 33425,
+      "kills": 18,
+      "stage": 17
+    },
+    {
+      "continues": 0,
+      "score": 40160,
+      "kills": 18,
+      "stage": 18
+    },
+    {
+      "continues": 0,
+      "score": 47015,
+      "kills": 17,
+      "stage": 19
+    },
+    {
+      "continues": 0,
+      "score": 56335,
       "kills": 20,
-      "stage": 3
-    },
-    {
-      "continues": 1,
-      "score": 12810,
-      "kills": 21,
-      "stage": 4
+      "stage": 20
     },
     {
       "continues": 0,
-      "score": 20765,
-      "kills": 21,
-      "stage": 5
+      "score": 64865,
+      "kills": 18,
+      "stage": 21
     },
     {
       "continues": 0,
-      "score": 30760,
-      "kills": 22,
-      "stage": 6
-    },
-    {
-      "continues": 0,
-      "score": 44425,
-      "kills": 26,
-      "stage": 7
-    },
-    {
-      "continues": 0,
-      "score": 55445,
-      "kills": 22,
-      "stage": 8
-    },
-    {
-      "continues": 0,
-      "score": 65340,
-      "kills": 23,
-      "stage": 9
-    },
-    {
-      "continues": 1,
-      "score": 75735,
+      "score": 75900,
       "kills": 25,
-      "stage": 10
-    },
-    {
-      "continues": 1,
-      "score": 94100,
-      "kills": 35,
-      "stage": 11
+      "stage": 22
     }
   ],
-  "phase": "done",
-  "drawHz": 57.8,
-  "tickHz": 61.2,
+  "tickHz": 59.9880023995201,
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
   "touchPoints": 5,
   "viewport": [
@@ -79,18 +91,24 @@
     ],
     [
       "[data-key=b]",
-      676,
+      680,
       336,
       54
     ],
     [
       "[data-key=sig]",
-      612,
+      620,
+      336,
+      54
+    ],
+    [
+      "[data-key=s]",
+      560,
       314,
       54
     ]
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "555885da826c689258ee1affa62b353e94e36823aa772454b900545443b7e874"
+  "zip": "197a10dce52d204916460455a8c3035347a74641d2871ce4b4ad3573940400da"
 }

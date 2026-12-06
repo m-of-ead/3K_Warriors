@@ -4,7 +4,7 @@ function pilot(g){
  if(!es.length)return {x:1};
  let e=es[0],dx=e.x-p.x,dy=e.y-p.y,near=Math.abs(dx)<84&&Math.abs(dy)<23;
  if(g.stage>=3||g.hero>=3){
-   let dist=Math.abs(dx),inLane=Math.abs(dy)<20,far=p.mount||g.hero===3,range=far?440:g.hero===4?127:g.hero===1?82:100;
+   let dist=Math.abs(dx),inLane=Math.abs(dy)<20,far=p.mount&&(!p.equipment||g.hero===0||g.hero===3)||g.hero===3&&(!p.equipment||p.armed),range=p.equipment&&!p.armed?48:far?440:g.hero===4?127:g.hero===1?82:100;
    return {x:dist>range*(g.hero===4?.90:.62)||Math.sign(dx)!==p.face?Math.sign(dx):0,y:Math.abs(dy)>4?Math.sign(dy):0,
     sigPress:inLane&&dist<range&&g.t%5===0&&(!p.mount&&g.hero!==3&&g.hero!==4&&g.hero!==1||p.mount||dist<42),
     a:inLane&&dist<range&&g.t%(g.hero===4?4:8)===0,
