@@ -1,6 +1,6 @@
-# 年表补充人物
+# 年表补录人物
 
-既有63张人物卡通过 CHR ID 引用；下列 ACT 是为事件补录的人员，未做完整角色设计，也不意味着必须可玩。文学人物单独标记。
+CHR 63张既有卡；ACT 事件索引，并非已批准角色。
 
 | ID | 姓名 | 出处 |
 | --- | --- | --- |
@@ -58,6 +58,6 @@
 | ACT-gan-furen | 甘夫人 | [SG36](https://zh.wikisource.org/wiki/三國志/卷36) [SG32](https://zh.wikisource.org/wiki/三國志/卷32) |
 | ACT-cao-zhen | 曹真 | [SG09](https://zh.wikisource.org/wiki/三國志/卷09) |
 | ACT-hao-zhao | 郝昭 | [SG35](https://zh.wikisource.org/wiki/三國志/卷35) |
-| ACT-deng-zhi | 邓芝 | [SG36](https://zh.wikisource.org/wiki/三國志/卷36) |
-| ACT-man-chong | 满宠 | [SG17](https://zh.wikisource.org/wiki/三國志/卷17) |
-
+| ACT-deng-zhi | 邓芝 | [SG45](https://zh.wikisource.org/wiki/三國志/卷45) |
+| ACT-man-chong | 满宠 | [SG26](https://zh.wikisource.org/wiki/三國志/卷26) |
+| ACT-sun-furen | 孙夫人 | [SG36](https://zh.wikisource.org/wiki/三國志/卷36) [CT-ZHAO](https://ctext.org/text.pl?if=gb&node=603557&remap=gb) |

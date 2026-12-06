@@ -1,6 +1,6 @@
-# 历史年表与地理来源
+# 年表与地理来源（v1.2）
 
-电子古籍为原典定位入口，未逐句对读的条目保留待核状态。逐回小说仅支持文学情节。引用页不等于逐句核验。CHGIS 为历史地理核验入口；手工近似位置不标称来自 CHGIS 数据集。
+古籍章节入口不等于全文已校勘；正文、裴注、文学和现代地理参照分层。
 
 | ID | 来源 | 等级 | 核查边界 |
 | --- | --- | --- | --- |
@@ -81,4 +81,11 @@
 | G-CHIBI | [湖北档案：赤壁](https://www.hbda.gov.cn/info/535) | C | 本轮核查蒲圻赤壁与乌林地望；非唯一地望说 |
 | G-CHANGBAN | [宜昌市民政局：宜昌地名·长坂坡](https://mzj.yichang.gov.cn/content-63849-997459-1.html) | C | 本轮核查当阳城区西南 |
 | G-MAP | [CHGIS 与《中国历史地图集》研究关系](https://chgis.fas.harvard.edu/pages/history/) | C | 用于后续年代政区图考证，不复制未授权图版 |
-
+| CT-ZHAO | [中国哲学书电子化计划·赵云传及裴注](https://ctext.org/text.pl?if=gb&node=603557&remap=gb) | B | 本轮核查早年相识、邺会、博望、长坂、截江等文字 |
+| CT-GUAN | [中国哲学书电子化计划·关羽传](https://ctext.org/text.pl?if=gb&node=603534&remap=gb) | B | 本轮核查刮骨疗毒；不记具体年份、地点和医者姓名 |
+| YY061 | [《三国演义》第61回](https://zh.wikisource.org/wiki/三國演義/第061回) | D | 小说情节定位 |
+| YY066 | [《三国演义》第66回](https://zh.wikisource.org/wiki/三國演義/第066回) | D | 小说情节定位 |
+| YY070 | [《三国演义》第70回](https://zh.wikisource.org/wiki/三國演義/第070回) | D | 小说情节定位 |
+| YY075 | [《三国演义》第75回](https://zh.wikisource.org/wiki/三國演義/第075回) | D | 小说情节定位 |
+| SG26 | [《三国志》卷26·满田牵郭传](https://zh.wikisource.org/wiki/三國志/卷26) | B | 满宠传 |
+| SG45 | [《三国志》卷45·邓张宗杨传](https://zh.wikisource.org/wiki/三國志/卷45) | B | 邓芝传 |

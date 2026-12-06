@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "updated": "2026-12-07",
   "phases": [
     {
@@ -308,6 +308,40 @@
       ]
     },
     {
+      "id": "EV-190-move-capital",
+      "start": 190,
+      "end": 190,
+      "era": "初平元年",
+      "title": "董卓迁都长安",
+      "grade": "B",
+      "actors": [
+        {
+          "id": "CHR-dong-zhuo",
+          "name": "董卓"
+        },
+        {
+          "id": "ACT-liu-xie",
+          "name": "刘协（汉献帝）"
+        }
+      ],
+      "locations": [
+        "LOC-luoyang",
+        "LOC-chang-an"
+      ],
+      "sources": [
+        "SG06",
+        "HH72"
+      ],
+      "history": "董卓西迁，洛阳受破坏。",
+      "adaptation": "背景：汉室失序。",
+      "existing": null,
+      "scope": "background",
+      "date_precision": "year-only",
+      "phases": [
+        "P2"
+      ]
+    },
+    {
       "id": "EV-190-hulao",
       "start": 190,
       "end": 191,
@@ -357,40 +391,6 @@
       ]
     },
     {
-      "id": "EV-190-move-capital",
-      "start": 190,
-      "end": 190,
-      "era": "初平元年",
-      "title": "董卓迁都长安",
-      "grade": "B",
-      "actors": [
-        {
-          "id": "CHR-dong-zhuo",
-          "name": "董卓"
-        },
-        {
-          "id": "ACT-liu-xie",
-          "name": "刘协（汉献帝）"
-        }
-      ],
-      "locations": [
-        "LOC-luoyang",
-        "LOC-chang-an"
-      ],
-      "sources": [
-        "SG06",
-        "HH72"
-      ],
-      "history": "董卓西迁，洛阳受破坏。",
-      "adaptation": "背景：汉室失序。",
-      "existing": null,
-      "scope": "background",
-      "date_precision": "year-only",
-      "phases": [
-        "P2"
-      ]
-    },
-    {
       "id": "EV-191-yangren",
       "start": 191,
       "end": 191,
@@ -422,6 +422,52 @@
       "existing": null,
       "scope": "candidate",
       "date_precision": "year-only",
+      "phases": [
+        "P2"
+      ]
+    },
+    {
+      "id": "EV-191-pingyuan",
+      "start": 191,
+      "end": 192,
+      "era": "初平二–三年前后",
+      "title": "刘备依公孙瓒、平原任职与早期赵云",
+      "grade": "B",
+      "actors": [
+        {
+          "id": "CHR-liu-bei",
+          "name": "刘备"
+        },
+        {
+          "id": "ACT-gongsun-zan",
+          "name": "公孙瓒"
+        },
+        {
+          "id": "CHR-zhao-yun",
+          "name": "赵云"
+        },
+        {
+          "id": "CHR-guan-yu",
+          "name": "关羽"
+        },
+        {
+          "id": "CHR-zhang-fei",
+          "name": "张飞"
+        }
+      ],
+      "locations": [
+        "LOC-pingyuan"
+      ],
+      "sources": [
+        "SG32",
+        "SG36",
+        "CT-ZHAO"
+      ],
+      "history": "刘备依公孙瓒领平原相，赵云曾为主骑；早年相识见裴注，具体会面日期地点不详。",
+      "adaptation": "平原成长过场；赵云不提前替代200邺城正式解锁。",
+      "existing": null,
+      "scope": "candidate",
+      "date_precision": "year-range",
       "phases": [
         "P2"
       ]
@@ -854,7 +900,8 @@
       ],
       "sources": [
         "SG36",
-        "SG01"
+        "SG01",
+        "CT-GUAN"
       ],
       "history": "关羽在白马阵中刺杀颜良，未明确武器形制。",
       "adaptation": "关羽个人章节，战功与报恩；不是历史偃月刀实证。",
@@ -886,13 +933,15 @@
           "name": "曹操"
         }
       ],
-      "locations": [],
+      "locations": [
+        "LOC-yanjin"
+      ],
       "sources": [
         "YY026",
         "SG01",
         "SG36"
       ],
-      "history": "延津文丑战死有史实，关羽亲斩属小说；关羽归刘有史实。延津点暂待核。",
+      "history": "延津文丑战死有史实，关羽亲斩属小说；关羽归刘有史实。延津为古渡口区域参照，非精确战场。",
       "adaptation": "接关羽个人篇，强调辞曹选择；延津不是白马的同一战场。",
       "existing": null,
       "scope": "candidate",
@@ -1026,7 +1075,8 @@
       ],
       "sources": [
         "SG36",
-        "SG32"
+        "SG32",
+        "CT-ZHAO"
       ],
       "history": "裴注《云别传》述刘备在邺与赵云相见；月份未定。",
       "adaptation": "赵云解锁；不把重逢与下邳战写成同日。",
@@ -1286,7 +1336,8 @@
         "SG36",
         "SG09",
         "YY041",
-        "YY042"
+        "YY042",
+        "CT-ZHAO"
       ],
       "history": "曹军追刘备；赵云护后主与甘夫人、张飞拒追，曹纯追骑有史据；七进七出等为演绎。",
       "adaptation": "赵云救主、张飞守桥可分双段；历史目标是护送脱身。",
@@ -1689,41 +1740,46 @@
       ]
     },
     {
-      "id": "EV-213-bajun",
-      "start": 213,
+      "id": "EV-211-jiejiang",
+      "start": 211,
       "end": 214,
-      "era": "建安十八–十九年前后",
-      "title": "张飞义释严颜",
-      "grade": "B",
+      "era": "入蜀期间约建安十六–十九年",
+      "title": "赵云、张飞截江留后主",
+      "grade": "B-注",
       "actors": [
+        {
+          "id": "CHR-zhao-yun",
+          "name": "赵云"
+        },
         {
           "id": "CHR-zhang-fei",
           "name": "张飞"
         },
         {
-          "id": "CHR-yan-yan",
-          "name": "严颜"
+          "id": "ACT-liu-shan",
+          "name": "刘禅"
         },
         {
-          "id": "CHR-zhuge-liang",
-          "name": "诸葛亮"
+          "id": "ACT-sun-furen",
+          "name": "孙夫人"
         },
         {
-          "id": "CHR-zhao-yun",
-          "name": "赵云"
+          "id": "CHR-sun-quan",
+          "name": "孙权"
         }
       ],
       "locations": [
-        "LOC-bajun"
+        "LOC-gong-an"
       ],
       "sources": [
         "SG36",
-        "SG32"
+        "CT-ZHAO",
+        "YY061"
       ],
-      "history": "张飞入蜀途经巴郡擒严颜，欣赏其不屈并释放。",
-      "adaptation": "张飞个人成长章：不以杀死守将为唯一胜利；具体擒投E。",
-      "existing": "CH09插章",
-      "scope": "existing-or-related",
+      "history": "《云别传》载孙夫人欲携后主还吴，赵云与张飞截江；另一注引材料细节不同；确切年、江段未定。公安仅活动区域。",
+      "adaptation": "水岸救援个人篇，不把孙夫人塑成史实恶人。",
+      "existing": null,
+      "scope": "candidate",
       "date_precision": "year-range",
       "phases": [
         "P4"
@@ -1781,6 +1837,47 @@
       ]
     },
     {
+      "id": "EV-213-bajun",
+      "start": 213,
+      "end": 214,
+      "era": "建安十八–十九年前后",
+      "title": "张飞义释严颜",
+      "grade": "B",
+      "actors": [
+        {
+          "id": "CHR-zhang-fei",
+          "name": "张飞"
+        },
+        {
+          "id": "CHR-yan-yan",
+          "name": "严颜"
+        },
+        {
+          "id": "CHR-zhuge-liang",
+          "name": "诸葛亮"
+        },
+        {
+          "id": "CHR-zhao-yun",
+          "name": "赵云"
+        }
+      ],
+      "locations": [
+        "LOC-bajun"
+      ],
+      "sources": [
+        "SG36",
+        "SG32"
+      ],
+      "history": "张飞入蜀途经巴郡擒严颜，欣赏其不屈并释放。",
+      "adaptation": "张飞个人成长章：不以杀死守将为唯一胜利；具体擒投E。",
+      "existing": "CH09插章",
+      "scope": "existing-or-related",
+      "date_precision": "year-range",
+      "phases": [
+        "P4"
+      ]
+    },
+    {
       "id": "EV-214-chengdu",
       "start": 214,
       "end": 214,
@@ -1825,6 +1922,47 @@
       "adaptation": "马超解锁；成都围城以迫降结束，武将新团队形成。",
       "existing": "CH10",
       "scope": "existing-or-related",
+      "date_precision": "year-only",
+      "phases": [
+        "P4"
+      ]
+    },
+    {
+      "id": "EV-214-jiameng-duel",
+      "start": 214,
+      "end": 214,
+      "era": "小说对应建安十九年",
+      "title": "马超大战葭萌关",
+      "grade": "D",
+      "actors": [
+        {
+          "id": "CHR-ma-chao",
+          "name": "马超"
+        },
+        {
+          "id": "CHR-zhang-fei",
+          "name": "张飞"
+        },
+        {
+          "id": "CHR-wei-yan",
+          "name": "魏延"
+        },
+        {
+          "id": "CHR-liu-bei",
+          "name": "刘备"
+        }
+      ],
+      "locations": [
+        "LOC-jiameng"
+      ],
+      "sources": [
+        "YY065",
+        "SG36"
+      ],
+      "history": "小说第65回；历史锚点是马超归刘，张飞马超单挑无正史实证。",
+      "adaptation": "双雄骑战挑战，由敌转友。",
+      "existing": null,
+      "scope": "candidate",
       "date_precision": "year-only",
       "phases": [
         "P4"
@@ -1911,6 +2049,98 @@
       "existing": null,
       "scope": "background",
       "date_precision": "year-only",
+      "phases": [
+        "P4"
+      ]
+    },
+    {
+      "id": "EV-215-yiyang",
+      "start": 215,
+      "end": 215,
+      "era": "建安二十年",
+      "title": "益阳会谈与湘水划界",
+      "grade": "B+D",
+      "actors": [
+        {
+          "id": "CHR-guan-yu",
+          "name": "关羽"
+        },
+        {
+          "id": "ACT-lu-su",
+          "name": "鲁肃"
+        },
+        {
+          "id": "CHR-liu-bei",
+          "name": "刘备"
+        },
+        {
+          "id": "CHR-sun-quan",
+          "name": "孙权"
+        },
+        {
+          "id": "CHR-lu-meng",
+          "name": "吕蒙"
+        }
+      ],
+      "locations": [
+        "LOC-yiyang",
+        "LOC-gong-an"
+      ],
+      "sources": [
+        "SG32",
+        "SG54",
+        "SG47",
+        "YY066"
+      ],
+      "history": "鲁肃邀关羽会面，史传有双方将军单刀会谈；湘水划界；关羽独闯宴会为文学强化。",
+      "adaptation": "关羽个人文戏或文学挑战，不把盟友会谈写成真实单挑。",
+      "existing": null,
+      "scope": "candidate",
+      "date_precision": "year-only",
+      "phases": [
+        "P4"
+      ]
+    },
+    {
+      "id": "EV-215-dangqu",
+      "start": 215,
+      "end": 216,
+      "era": "建安二十–二十一年前后",
+      "title": "宕渠之战：张飞破张郃",
+      "grade": "B",
+      "actors": [
+        {
+          "id": "CHR-zhang-fei",
+          "name": "张飞"
+        },
+        {
+          "id": "CHR-zhang-he",
+          "name": "张郃"
+        },
+        {
+          "id": "CHR-xiahou-yuan",
+          "name": "夏侯渊"
+        },
+        {
+          "id": "CHR-liu-bei",
+          "name": "刘备"
+        }
+      ],
+      "locations": [
+        "LOC-dangqu",
+        "LOC-hanzhong"
+      ],
+      "sources": [
+        "SG36",
+        "SG17",
+        "SG09",
+        "YY070"
+      ],
+      "history": "张飞与张郃相拒，张飞取胜，巴土获安；精确系年、蒙头荡石地望待核。",
+      "adaptation": "张飞独立高光：山地守护与解围，瓦口隘文学场景不得当作已证战场。",
+      "existing": null,
+      "scope": "candidate",
+      "date_precision": "year-range",
       "phases": [
         "P4"
       ]
@@ -2140,6 +2370,34 @@
       ]
     },
     {
+      "id": "EV-219-guanyu-heal",
+      "start": 219,
+      "end": 219,
+      "era": "小说置于219；史实年份不详",
+      "title": "刮骨疗毒",
+      "grade": "B+D",
+      "actors": [
+        {
+          "id": "CHR-guan-yu",
+          "name": "关羽"
+        }
+      ],
+      "locations": [],
+      "sources": [
+        "SG36",
+        "CT-GUAN",
+        "YY075"
+      ],
+      "history": "关羽传记载受伤及刮骨治疗，未记年份、地点、医者；小说置于樊城并关联华佗。",
+      "adaptation": "表现负伤与意志的过场，不作为确切日期的战斗。",
+      "existing": null,
+      "scope": "candidate",
+      "date_precision": "literary-year-historical-date-unknown",
+      "phases": [
+        "P4"
+      ]
+    },
+    {
       "id": "EV-219-jingzhou",
       "start": 219,
       "end": 220,
@@ -2282,11 +2540,13 @@
           "name": "刘备"
         }
       ],
-      "locations": [],
+      "locations": [
+        "LOC-langzhong"
+      ],
       "sources": [
         "SG36"
       ],
-      "history": "张飞在出征前于阆中遇部下杀害；未登记阆中地点，暂不绘点。",
+      "history": "张飞出征前在阆中遇部下杀害，具体营址不详。",
       "adaptation": "历史过场，不设计可改变死亡的普通主线任务。",
       "existing": null,
       "scope": "candidate",
@@ -3821,6 +4081,78 @@
       "source": "CHGIS",
       "note": "与许都同参照点",
       "coordinate_method": "手工近似现代地理参照，CHGIS为后续核查入口而非已提取坐标"
+    },
+    {
+      "id": "LOC-pingyuan",
+      "no": 66,
+      "ancient": "平原",
+      "modern": "山东德州平原县附近",
+      "lat": 37.16,
+      "lon": 116.43,
+      "precision": "近似",
+      "source": "CHGIS",
+      "note": "刘备任平原相；不是赵云早年会面确证地点",
+      "coordinate_method": "手工现代近似参照；CHGIS为核验入口"
+    },
+    {
+      "id": "LOC-yanjin",
+      "no": 67,
+      "ancient": "延津",
+      "modern": "河南新乡延津及古黄河渡口区域",
+      "lat": 35.14,
+      "lon": 114.19,
+      "precision": "区域",
+      "source": "CHGIS",
+      "note": "非古渡口精确坐标",
+      "coordinate_method": "手工现代近似参照；CHGIS为核验入口"
+    },
+    {
+      "id": "LOC-gong-an",
+      "no": 68,
+      "ancient": "公安",
+      "modern": "湖北荆州公安县附近",
+      "lat": 30.05,
+      "lon": 112.23,
+      "precision": "区域",
+      "source": "CHGIS",
+      "note": "刘备荆州时期活动区域；截江地点未证",
+      "coordinate_method": "手工现代近似参照；CHGIS为核验入口"
+    },
+    {
+      "id": "LOC-yiyang",
+      "no": 69,
+      "ancient": "益阳",
+      "modern": "湖南益阳附近",
+      "lat": 28.59,
+      "lon": 112.35,
+      "precision": "区域",
+      "source": "CHGIS",
+      "note": "关鲁对峙与会谈区域，不是确证会场",
+      "coordinate_method": "手工现代近似参照；CHGIS为核验入口"
+    },
+    {
+      "id": "LOC-dangqu",
+      "no": 70,
+      "ancient": "宕渠",
+      "modern": "四川达州渠县附近",
+      "lat": 30.84,
+      "lon": 106.97,
+      "precision": "区域",
+      "source": "CHGIS",
+      "note": "蒙头、荡石地望待核",
+      "coordinate_method": "手工现代近似参照；CHGIS为核验入口"
+    },
+    {
+      "id": "LOC-langzhong",
+      "no": 71,
+      "ancient": "阆中",
+      "modern": "四川南充阆中古城附近",
+      "lat": 31.58,
+      "lon": 105.98,
+      "precision": "近似",
+      "source": "CHGIS",
+      "note": "张飞镇守及遇害相关城市，营址待考",
+      "coordinate_method": "手工现代近似参照；CHGIS为核验入口"
     }
   ],
   "additional_actors": [
@@ -4263,7 +4595,7 @@
       "id": "ACT-deng-zhi",
       "name": "邓芝",
       "source_ids": [
-        "SG36"
+        "SG45"
       ],
       "status": "事件人物索引，未建立独立美术卡"
     },
@@ -4271,9 +4603,18 @@
       "id": "ACT-man-chong",
       "name": "满宠",
       "source_ids": [
-        "SG17"
+        "SG26"
       ],
       "status": "事件人物索引，未建立独立美术卡"
+    },
+    {
+      "id": "ACT-sun-furen",
+      "name": "孙夫人",
+      "source_ids": [
+        "SG36",
+        "CT-ZHAO"
+      ],
+      "status": "事件人物补录；未建角色卡"
     }
   ],
   "proposed_chapters": [
@@ -4299,6 +4640,17 @@
       "gameplay": "温酒挑战、三人协战吕布",
       "relation": "文学插章",
       "status": "提案；不改当前实现"
+    },
+    {
+      "id": "M02A",
+      "title": "平原聚义",
+      "events": [
+        "EV-191-pingyuan"
+      ],
+      "focus": "刘备、关张、赵云（早年关系）",
+      "gameplay": "平原成长过场；赵云不提前替代200邺城正式解锁。",
+      "relation": "补充候选节点",
+      "status": "研究提案；不改当前实现"
     },
     {
       "id": "M03",
@@ -4481,6 +4833,17 @@
       "status": "提案；不改当前实现"
     },
     {
+      "id": "M18A",
+      "title": "截江留主",
+      "events": [
+        "EV-211-jiejiang"
+      ],
+      "focus": "赵云、张飞",
+      "gameplay": "水岸救援个人篇，不把孙夫人塑成史实恶人。",
+      "relation": "补充候选节点",
+      "status": "研究提案；不改当前实现"
+    },
+    {
       "id": "M19",
       "title": "巴郡义释",
       "events": [
@@ -4503,6 +4866,17 @@
       "status": "提案；不改当前实现"
     },
     {
+      "id": "M20A",
+      "title": "葭萌斗马超",
+      "events": [
+        "EV-214-jiameng-duel"
+      ],
+      "focus": "张飞、马超",
+      "gameplay": "双雄骑战挑战，由敌转友。",
+      "relation": "补充候选节点",
+      "status": "研究提案；不改当前实现"
+    },
+    {
       "id": "M21",
       "title": "成都受降",
       "events": [
@@ -4512,6 +4886,28 @@
       "gameplay": "围城迫降与马超加入",
       "relation": "现CH10",
       "status": "提案；不改当前实现"
+    },
+    {
+      "id": "M21A",
+      "title": "单刀会",
+      "events": [
+        "EV-215-yiyang"
+      ],
+      "focus": "关羽、鲁肃",
+      "gameplay": "关羽个人文戏或文学挑战，不把盟友会谈写成真实单挑。",
+      "relation": "补充候选节点",
+      "status": "研究提案；不改当前实现"
+    },
+    {
+      "id": "M21B",
+      "title": "宕渠破张郃",
+      "events": [
+        "EV-215-dangqu"
+      ],
+      "focus": "张飞",
+      "gameplay": "张飞独立高光：山地守护与解围，瓦口隘文学场景不得当作已证战场。",
+      "relation": "补充候选节点",
+      "status": "研究提案；不改当前实现"
     },
     {
       "id": "M22",
@@ -4557,6 +4953,17 @@
       "gameplay": "攻樊、水患、徐晃解围",
       "relation": "后续篇",
       "status": "提案；不改当前实现"
+    },
+    {
+      "id": "M25A",
+      "title": "刮骨疗毒",
+      "events": [
+        "EV-219-guanyu-heal"
+      ],
+      "focus": "关羽",
+      "gameplay": "表现负伤与意志的过场，不作为确切日期的战斗。",
+      "relation": "补充候选节点",
+      "status": "研究提案；不改当前实现"
     },
     {
       "id": "M26",
@@ -5067,6 +5474,54 @@
       "url": "https://chgis.fas.harvard.edu/pages/history/",
       "grade": "C",
       "note": "用于后续年代政区图考证，不复制未授权图版"
+    },
+    "CT-ZHAO": {
+      "title": "中国哲学书电子化计划·赵云传及裴注",
+      "url": "https://ctext.org/text.pl?if=gb&node=603557&remap=gb",
+      "grade": "B",
+      "note": "本轮核查早年相识、邺会、博望、长坂、截江等文字"
+    },
+    "CT-GUAN": {
+      "title": "中国哲学书电子化计划·关羽传",
+      "url": "https://ctext.org/text.pl?if=gb&node=603534&remap=gb",
+      "grade": "B",
+      "note": "本轮核查刮骨疗毒；不记具体年份、地点和医者姓名"
+    },
+    "YY061": {
+      "title": "《三国演义》第61回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第061回",
+      "grade": "D",
+      "note": "小说情节定位"
+    },
+    "YY066": {
+      "title": "《三国演义》第66回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第066回",
+      "grade": "D",
+      "note": "小说情节定位"
+    },
+    "YY070": {
+      "title": "《三国演义》第70回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第070回",
+      "grade": "D",
+      "note": "小说情节定位"
+    },
+    "YY075": {
+      "title": "《三国演义》第75回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第075回",
+      "grade": "D",
+      "note": "小说情节定位"
+    },
+    "SG26": {
+      "title": "《三国志》卷26·满田牵郭传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷26",
+      "grade": "B",
+      "note": "满宠传"
+    },
+    "SG45": {
+      "title": "《三国志》卷45·邓张宗杨传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷45",
+      "grade": "B",
+      "note": "邓芝传"
     }
   }
 }
