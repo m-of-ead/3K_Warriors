@@ -37,7 +37,31 @@
       "legend": "长枪、青釭剑；长坂救阿斗（小说扩写），《演义》41回。龙胆枪名非史证。",
       "design_requirements": "敏捷精准、长腿与收束窄袖；高大而非纤弱，白巾/浅灰衣、铁甲，区别马超。",
       "move_design": "快速连刺→转身收枪；飞翔剑为现行游戏动作；护主突围名技，骑枪突阵；枪剑切换有清晰拔收动作。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-191-pingyuan",
+        "EV-200-ye",
+        "EV-201-xinye",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-211-jiejiang",
+        "EV-213-bajun",
+        "EV-214-chengdu",
+        "EV-217-hanzhong",
+        "EV-219-hanshui",
+        "EV-228-jieting"
+      ],
+      "campaign_candidate_ids": [
+        "M02A",
+        "M09",
+        "M12",
+        "M13",
+        "M18A",
+        "M19",
+        "M21",
+        "M22",
+        "M23"
+      ]
     },
     {
       "id": "CHR-guan-yu",
@@ -73,7 +97,47 @@
       "legend": "青龙偃月刀；温酒斩华雄、过五关斩六将、华容放曹属于演义，不作史实。",
       "design_requirements": "长髯垂胸、高挑而稳，深绿局部、铁甲与有限金饰；偃月刀为明确文学例外，另备汉式武器方案。",
       "move_design": "大范围横扫→断铠连击；骑乘回旋；擒投与无械拳掌；所有动作保持髯、握点与柄长。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-zhuo",
+        "EV-184-oath",
+        "EV-190-hulao",
+        "EV-191-pingyuan",
+        "EV-193-xuzhou",
+        "EV-198-lubu",
+        "EV-199-chezhou",
+        "EV-200-baima",
+        "EV-200-wenchou",
+        "EV-200-fivepasses",
+        "EV-200-gucheng",
+        "EV-201-xinye",
+        "EV-208-retreat",
+        "EV-208-huarong",
+        "EV-209-jingnan",
+        "EV-209-changsha",
+        "EV-215-yiyang",
+        "EV-219-fancheng",
+        "EV-219-guanyu-heal",
+        "EV-219-jingzhou"
+      ],
+      "campaign_candidate_ids": [
+        "M01",
+        "M02",
+        "M02A",
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M12",
+        "M15",
+        "M16",
+        "M21A",
+        "M25",
+        "M25A",
+        "M26"
+      ]
     },
     {
       "id": "CHR-zhang-fei",
@@ -108,7 +172,45 @@
       "legend": "丈八点钢矛、蛇矛；当阳喝退追骑为史事的小说夸张，桃园结义属文学。",
       "design_requirements": "宽肩厚实而不畸形、虬髯与深甲为 E/D，红巾识别；重矛与赵云轻枪区分。",
       "move_design": "重矛扫击、破势重拳、擒拿投摔、骑矛重击；当阳拒骑化为短时区域压制，不冒称古武术。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-zhuo",
+        "EV-184-oath",
+        "EV-190-hulao",
+        "EV-191-pingyuan",
+        "EV-193-xuzhou",
+        "EV-196-xiapi",
+        "EV-199-chezhou",
+        "EV-200-gucheng",
+        "EV-201-xinye",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-211-jiejiang",
+        "EV-213-bajun",
+        "EV-214-chengdu",
+        "EV-214-jiameng-duel",
+        "EV-215-dangqu",
+        "EV-217-hanzhong",
+        "EV-221-zhangfei"
+      ],
+      "campaign_candidate_ids": [
+        "M01",
+        "M02",
+        "M02A",
+        "M03",
+        "M04",
+        "M06",
+        "M09",
+        "M12",
+        "M13",
+        "M18A",
+        "M19",
+        "M20A",
+        "M21",
+        "M21B",
+        "M22",
+        "M27"
+      ]
     },
     {
       "id": "CHR-ma-chao",
@@ -143,7 +245,19 @@
       "legend": "枪、锦马超；狮盔兽带银甲白袍与战许褚/张飞为小说。",
       "design_requirements": "西凉窄袖、赭红或织锦局部、深铁；不同于赵云素色，边疆文化不得刻板化。",
       "move_design": "马势蓄积、骑枪爆发与转身卸势；步战横向拨击和突进；与赵云用速度和节奏而非换色区分。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-211-tongguan",
+        "EV-214-chengdu",
+        "EV-214-jiameng-duel",
+        "EV-217-hanzhong"
+      ],
+      "campaign_candidate_ids": [
+        "M17",
+        "M20A",
+        "M21",
+        "M22"
+      ]
     },
     {
       "id": "CHR-huang-zhong",
@@ -178,7 +292,23 @@
       "legend": "刀、弓；长沙与关羽交锋及射箭为《演义》53回。",
       "design_requirements": "白须老将为 D/E，赭衣、稳固腰背、弓弧剪影；保留强健发力姿态。",
       "move_design": "平射、蓄射释放、骑射、近身斩断弓（现行名技）；原创刀辅战建议须先审玩法；失械不得空手射箭。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-jingnan",
+        "EV-209-changsha",
+        "EV-211-yizhou",
+        "EV-212-luo",
+        "EV-217-hanzhong",
+        "EV-219-dingjun",
+        "EV-219-hanshui"
+      ],
+      "campaign_candidate_ids": [
+        "M16",
+        "M18",
+        "M20",
+        "M22",
+        "M23"
+      ]
     },
     {
       "id": "CHR-wei-yan",
@@ -213,7 +343,22 @@
       "legend": "小说常持刀，救黄忠、反骨等文学处理；不能以其为历史叛徒定论。",
       "design_requirements": "深甲、蓝巾与锈红腰带沿用现行美术；偏肩与低重心、紧凑刀系。轻盾仅备选。",
       "move_design": "滑步翻踢、连续强攻、骑战横刀；失械徒手保持低轮廓；原作相关名技须做原创动作审查。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-changsha",
+        "EV-211-yizhou",
+        "EV-214-jiameng-duel",
+        "EV-219-king",
+        "EV-227-chushi",
+        "EV-228-chencang",
+        "EV-234-wuzhang"
+      ],
+      "campaign_candidate_ids": [
+        "M16",
+        "M18",
+        "M20A",
+        "M24"
+      ]
     },
     {
       "id": "CHR-lu-bu",
@@ -247,7 +392,19 @@
       "legend": "方天画戟、赤兔、三英战吕布；三英之战小说8回附近，按版本校读。",
       "design_requirements": "高耸剪影、双翎为 D/E 而非实物，玄铁甲；不要重叠关羽刀形。",
       "move_design": "蓄力突阵、斜向戟扫、远射预警；竞技回合清晰可反制。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-190-hulao",
+        "EV-192-dongzhuo",
+        "EV-194-yanzhou",
+        "EV-196-xiapi",
+        "EV-198-lubu"
+      ],
+      "campaign_candidate_ids": [
+        "M02",
+        "M04",
+        "M05"
+      ]
     },
     {
       "id": "CHR-cao-cao",
@@ -281,7 +438,44 @@
       "legend": "倚天剑、青釭剑与华容故事（小说41/50回）。",
       "design_requirements": "黑冠、短须、审视神态，深色精细铁甲；高陵工艺参考，白披为 E。",
       "move_design": "号令召援、短突刺、阶段撤阵；保留统帅而非蛮力型。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-pacification",
+        "EV-190-coalition",
+        "EV-190-hulao",
+        "EV-193-xuzhou",
+        "EV-194-yanzhou",
+        "EV-196-xu",
+        "EV-197-wan",
+        "EV-198-lubu",
+        "EV-199-chezhou",
+        "EV-200-baima",
+        "EV-200-wenchou",
+        "EV-200-guandu",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-208-redcliffs",
+        "EV-208-huarong",
+        "EV-211-tongguan",
+        "EV-215-hanzhong",
+        "EV-219-hanshui",
+        "EV-220-wei"
+      ],
+      "campaign_candidate_ids": [
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M17",
+        "M23",
+        "M27"
+      ]
     },
     {
       "id": "CHR-zhang-liao",
@@ -314,7 +508,18 @@
       "legend": "合肥威名与断后为文学强化，华容道殿后取小说50回。",
       "design_requirements": "紧凑北方武将、短披与紫带为 E；戟作为史实备选。",
       "move_design": "双刃断后为现行 E；持戟突阵为史事启发的 E 备选，二段攻击间有反击窗口。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-198-lubu",
+        "EV-200-baima",
+        "EV-208-huarong",
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": [
+        "M05",
+        "M07",
+        "M15"
+      ]
     },
     {
       "id": "CHR-dian-wei",
@@ -346,7 +551,11 @@
       "legend": "宛城护主小说16回扩写。",
       "design_requirements": "粗壮前臂、紧凑贴身护卫甲；不画成魔兽。",
       "move_design": "双戟短距离交替、护卫反击、破阵重击，回收有重量感。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-197-wan"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-xu-chu",
@@ -378,7 +587,13 @@
       "legend": "裸衣斗马超、虎痴，小说59回。",
       "design_requirements": "宽腰厚颈、保留长腿，重锤是现行 E 例外；勿误称古锤。",
       "move_design": "重锤砸击/跃扑为现行 E；近身抱摔与防护；蓄势明显。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-211-tongguan"
+      ],
+      "campaign_candidate_ids": [
+        "M17"
+      ]
     },
     {
       "id": "CHR-xiahou-dun",
@@ -410,7 +625,13 @@
       "legend": "拔矢啖睛为小说18回。",
       "design_requirements": "左眼伤为身份线索；需左右独立脸谱，镜像不得换眼。",
       "move_design": "骑战压近→步战压迫、短突刺；眼伤不作为夸张能力。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-202-bowang"
+      ],
+      "campaign_candidate_ids": [
+        "M10"
+      ]
     },
     {
       "id": "CHR-xiahou-yuan",
@@ -443,7 +664,17 @@
       "legend": "小说定军山段落及武将枪刀传统；具体回目71回。",
       "design_requirements": "铁青盔、霜鬓为 E，紧实骑将。",
       "move_design": "现行下坡斩；短时急行、斜线压迫；马刀与握缰连续。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-hanzhong",
+        "EV-215-dangqu",
+        "EV-217-hanzhong",
+        "EV-219-dingjun"
+      ],
+      "campaign_candidate_ids": [
+        "M21B",
+        "M22"
+      ]
     },
     {
       "id": "CHR-xu-huang",
@@ -474,7 +705,13 @@
       "legend": "大斧是演义/传统形象，具体回目待核。",
       "design_requirements": "浅巾、宽灰甲；斧形须区分礼仪钺。",
       "move_design": "重斧缓起、强终段、长收招；骑步切换。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M25"
+      ]
     },
     {
       "id": "CHR-zhang-he",
@@ -506,7 +743,14 @@
       "legend": "枪为小说/传统常见形象，回目待核。",
       "design_requirements": "善变阵的中等体型、收窄轮廓，不用后世妖异面谱。",
       "move_design": "侧闪变阵、长矛换向、诱敌后反击。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-dangqu",
+        "EV-228-jieting"
+      ],
+      "campaign_candidate_ids": [
+        "M21B"
+      ]
     },
     {
       "id": "CHR-pang-de",
@@ -539,7 +783,13 @@
       "legend": "抬榇战关羽、刀系形象为小说74回等。",
       "design_requirements": "西北骑装，白马联系有史据但外貌未证；铁灰战甲。",
       "move_design": "骑射反击、长刀压阵、守势反扑。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M25"
+      ]
     },
     {
       "id": "CHR-cao-ren",
@@ -571,7 +821,15 @@
       "legend": "新野前军见演义40回。",
       "design_requirements": "厚颈方腮，盾形剪影；色、脸 E。",
       "move_design": "现行封街、据盾推进；破防后可反击。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-jingnan",
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M16",
+        "M25"
+      ]
     },
     {
       "id": "CHR-yue-jin",
@@ -603,7 +861,11 @@
       "legend": "刀为常见文学形象，回目待核。",
       "design_requirements": "身材紧凑而非儿童；轻甲、短兵。",
       "move_design": "迅速进身、盾挡反击、连续短斩。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-yu-jin",
@@ -635,7 +897,13 @@
       "legend": "刀为通俗造型，樊城见小说74回。",
       "design_requirements": "直立军阵姿态、规整甲片，不以失败丑化。",
       "move_design": "列阵守击、长兵牵制与队列召援。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M25"
+      ]
     },
     {
       "id": "CHR-dong-zhuo",
@@ -669,7 +937,15 @@
       "legend": "掷戟、凤仪亭等文学叙事，回目待核。",
       "design_requirements": "重厚权势感，西北军装，避免单纯肥丑反派。",
       "move_design": "近距戟击、护卫号令、重压蓄力。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-189-court",
+        "EV-190-coalition",
+        "EV-190-move-capital",
+        "EV-191-yangren",
+        "EV-192-dongzhuo"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-hua-xiong",
@@ -700,7 +976,14 @@
       "legend": "温酒斩华雄为演义5回关羽故事。",
       "design_requirements": "粗重边军剪影，面孔 E。",
       "move_design": "重刀劈扫，宽蓄势与收招。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-190-hulao",
+        "EV-191-yangren"
+      ],
+      "campaign_candidate_ids": [
+        "M02"
+      ]
     },
     {
       "id": "CHR-yan-liang",
@@ -731,7 +1014,13 @@
       "legend": "演义白马刀系形象，第25回。",
       "design_requirements": "河北重装、高宽肩为 E。",
       "move_design": "强攻连斩与转身空隙。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-200-baima"
+      ],
+      "campaign_candidate_ids": [
+        "M07"
+      ]
     },
     {
       "id": "CHR-wen-chou",
@@ -763,7 +1052,13 @@
       "legend": "枪、骑战为小说26回等。",
       "design_requirements": "长线骑兵剪影，不按名字丑化。",
       "move_design": "直线冲阵、转向前摇和后撤。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-200-wenchou"
+      ],
+      "campaign_candidate_ids": [
+        "M08"
+      ]
     },
     {
       "id": "CHR-liu-bei",
@@ -798,7 +1093,71 @@
       "legend": "双股剑、桃园结义；的卢跃檀溪注中有异说且被孙盛质疑。",
       "design_requirements": "长臂、大耳的适度化处理，统帅袍服；不做夸张漫画。",
       "move_design": "双剑交替、护友支援，若作为战斗角色需新审批。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-zhuo",
+        "EV-184-oath",
+        "EV-190-hulao",
+        "EV-191-pingyuan",
+        "EV-193-xuzhou",
+        "EV-196-xiapi",
+        "EV-198-lubu",
+        "EV-199-chezhou",
+        "EV-200-gucheng",
+        "EV-200-ye",
+        "EV-200-guandu",
+        "EV-201-xinye",
+        "EV-202-bowang",
+        "EV-207-longzhong",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-209-jingnan",
+        "EV-210-zhouyu",
+        "EV-211-yizhou",
+        "EV-212-luo",
+        "EV-214-chengdu",
+        "EV-214-jiameng-duel",
+        "EV-215-yiyang",
+        "EV-215-dangqu",
+        "EV-217-hanzhong",
+        "EV-219-dingjun",
+        "EV-219-hanshui",
+        "EV-219-king",
+        "EV-221-han",
+        "EV-221-zhangfei",
+        "EV-221-yiling",
+        "EV-223-baidi"
+      ],
+      "campaign_candidate_ids": [
+        "M01",
+        "M02",
+        "M02A",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M16",
+        "M18",
+        "M20",
+        "M20A",
+        "M21",
+        "M21A",
+        "M21B",
+        "M22",
+        "M23",
+        "M24",
+        "M27",
+        "M28",
+        "M29"
+      ]
     },
     {
       "id": "CHR-zhuge-liang",
@@ -830,7 +1189,31 @@
       "legend": "羽扇纶巾、借东风、空城计为文化/小说形象。",
       "design_requirements": "高挑文臣，羽扇作 D/E 道具，勿套后世戏服。",
       "move_design": "支援、谋略、旗令；避免把法术当史实。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-207-longzhong",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-213-bajun",
+        "EV-214-chengdu",
+        "EV-219-king",
+        "EV-221-han",
+        "EV-223-baidi",
+        "EV-225-nanzhong",
+        "EV-227-chushi",
+        "EV-228-jieting",
+        "EV-228-chencang",
+        "EV-234-wuzhang"
+      ],
+      "campaign_candidate_ids": [
+        "M11",
+        "M14",
+        "M19",
+        "M21",
+        "M24",
+        "M27",
+        "M29"
+      ]
     },
     {
       "id": "CHR-jiang-wei",
@@ -862,7 +1245,15 @@
       "legend": "枪为后世形象；回目待核。",
       "design_requirements": "后期西北出身，清练轮廓。",
       "move_design": "反击突刺、变阵，限扩展年代。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-228-jieting",
+        "EV-234-wuzhang",
+        "EV-255-didao",
+        "EV-263-shu",
+        "EV-264-chengdu"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-guan-ping",
@@ -893,7 +1284,13 @@
       "legend": "演义收为义子、持刀；与正文父子记载区分。",
       "design_requirements": "年轻化 E，刀身小于关羽文学长刀，非必然绿袍。",
       "move_design": "中速刀连、援护，预留独立动作。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-jingzhou"
+      ],
+      "campaign_candidate_ids": [
+        "M26"
+      ]
     },
     {
       "id": "CHR-zhang-bao",
@@ -923,7 +1320,9 @@
       "legend": "小说后期征战、矛系形象。",
       "design_requirements": "扩展文学角色，体型不复制张飞。",
       "move_design": "轻重矛切换，原创 E；史实模式谨慎。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-guan-xing",
@@ -954,7 +1353,9 @@
       "legend": "演义后期战将，常持刀。",
       "design_requirements": "青年文武气质，不复刻关羽髯。",
       "move_design": "刀剑连段，文学扩展标注。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-ma-dai",
@@ -986,7 +1387,9 @@
       "legend": "小说西凉枪将、斩魏延。",
       "design_requirements": "西北轻甲与马超呼应但较朴素。",
       "move_design": "斜向追击、短连枪。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-yan-yan",
@@ -1018,7 +1421,13 @@
       "legend": "释严颜及老将形象小说63回。",
       "design_requirements": "蜀地守将、沉稳面孔，年长造型 E/D。",
       "move_design": "守势、盾挡反斩。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-213-bajun"
+      ],
+      "campaign_candidate_ids": [
+        "M19"
+      ]
     },
     {
       "id": "CHR-meng-huo",
@@ -1050,7 +1459,11 @@
       "legend": "七擒孟获为小说强化，87–90回附近。",
       "design_requirements": "南中应独立做滇、蜀考古与地区研究；无兽皮野人套式。",
       "move_design": "重型守阵、战术撤退为 E；仅后期扩展。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-225-nanzhong"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-zhu-rong",
@@ -1081,7 +1494,9 @@
       "legend": "飞刀等小说设定，具体武器回目校核。",
       "design_requirements": "原创女将，南中考古为背景，不套后世族群服饰或性化装甲。",
       "move_design": "远程投掷与机动躲闪，E；不宣称史实。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-sun-jian",
@@ -1114,7 +1529,12 @@
       "legend": "古锭刀等后世文学形象待核。",
       "design_requirements": "江东创业军人、铁甲朴素。",
       "move_design": "短刀强攻、冲阵与护军。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-190-coalition",
+        "EV-191-yangren"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-sun-ce",
@@ -1147,7 +1567,11 @@
       "legend": "小霸王、枪系形象为演义，回目待核。",
       "design_requirements": "年轻英气、开阔表情，非凭现代偶像脸。",
       "move_design": "短冲刺、连续枪击、快速收招。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-sun-quan",
@@ -1182,7 +1606,26 @@
       "legend": "剑及帝王配饰属传统形象。",
       "design_requirements": "青年/中年/帝王分期；正史身份优先。",
       "move_design": "短剑守势与号令支援。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-210-zhouyu",
+        "EV-211-jiejiang",
+        "EV-215-hefei",
+        "EV-215-yiyang",
+        "EV-219-jingzhou",
+        "EV-221-yiling",
+        "EV-229-wu"
+      ],
+      "campaign_candidate_ids": [
+        "M14",
+        "M18A",
+        "M21A",
+        "M26",
+        "M28"
+      ]
     },
     {
       "id": "CHR-zhou-yu",
@@ -1216,7 +1659,18 @@
       "legend": "曲有误周郎顾的史籍线索；三气周瑜是文学。",
       "design_requirements": "高大优雅，统帅窄袖/袍甲两套，不以羽扇模仿诸葛。",
       "move_design": "指挥、控场、佩剑反击；火船演出属 E。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-209-jingnan",
+        "EV-210-zhouyu"
+      ],
+      "campaign_candidate_ids": [
+        "M14",
+        "M16"
+      ]
     },
     {
       "id": "CHR-taishi-ci",
@@ -1250,7 +1704,11 @@
       "legend": "与孙策交战、手戟传奇，小说15回。",
       "design_requirements": "长臂、清晰须髯，弓与手戟双套轮廓。",
       "move_design": "远射→短戟反击、救援突围；不得与黄忠仅换色。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-gan-ning",
@@ -1284,7 +1742,9 @@
       "legend": "百骑劫营有史籍叙事，锦帆贼通俗形象需分层。",
       "design_requirements": "铜铃与织锦局部，水陆轻装；铃声可作为原创音频标识。",
       "move_design": "快速突入、弓射后撤；双戟仅 E 备选，不标史实。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-zhou-tai",
@@ -1316,7 +1776,9 @@
       "legend": "救孙权与伤痕故事史籍有据，演义扩写。",
       "design_requirements": "护卫型，旧伤克制表达，非裸露全部盔甲。",
       "move_design": "格挡、护友反击、刀盾推进。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-lu-meng",
@@ -1348,7 +1810,15 @@
       "legend": "士别三日、白衣渡江的文学表现须对读史籍。",
       "design_requirements": "早晚两期造型，朴素军装到成熟统帅。",
       "move_design": "守势变阵、短刀反击，战术支援。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-yiyang",
+        "EV-219-jingzhou"
+      ],
+      "campaign_candidate_ids": [
+        "M21A",
+        "M26"
+      ]
     },
     {
       "id": "CHR-ling-tong",
@@ -1379,7 +1849,11 @@
       "legend": "甘宁凌统恩怨为文学强化。",
       "design_requirements": "青年将领、灵活刀姿。",
       "move_design": "转刀连斩、回护突围。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-huang-gai",
@@ -1411,7 +1885,13 @@
       "legend": "苦肉计与铁鞭为演义/传统造型；火攻本身有正史依据。",
       "design_requirements": "老练水军将，赭黑材质；铁鞭若用须文学标签。",
       "move_design": "短兵反击、火攻召援表现，避免不实史称。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-redcliffs"
+      ],
+      "campaign_candidate_ids": [
+        "M14"
+      ]
     },
     {
       "id": "CHR-cheng-pu",
@@ -1443,7 +1923,13 @@
       "legend": "铁脊蛇矛为文学/传统形象，回目待核。",
       "design_requirements": "北方出身的江东老将，深甲与短须。",
       "move_design": "长矛守线、稳步推进。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-redcliffs"
+      ],
+      "campaign_candidate_ids": [
+        "M14"
+      ]
     },
     {
       "id": "CHR-lu-xun",
@@ -1476,7 +1962,15 @@
       "legend": "儒将佩剑、火烧连营形象；主要战绩在主线后。",
       "design_requirements": "儒将、柔和袍甲轮廓，随年代变化。",
       "move_design": "指挥与控场，非虚构法术史实。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-jingzhou",
+        "EV-221-yiling"
+      ],
+      "campaign_candidate_ids": [
+        "M26",
+        "M28"
+      ]
     },
     {
       "id": "CHR-ding-feng",
@@ -1507,7 +2001,11 @@
       "legend": "小说雪中奋短兵等，回目待核。",
       "design_requirements": "后期吴将；丁奉家族墓单镫只用于271附近比较，不能认为本人所有战马有镫。",
       "move_design": "轻装快斩、雪地突进；后期扩展。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-252-dongxing"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-li-dian",
@@ -1539,7 +2037,14 @@
       "legend": "博望坡文学火计与史传伏兵区分。",
       "design_requirements": "窄脸、沉着观察，深帽与苔灰袍，E。",
       "move_design": "现行察伏回锋，受正面攻击触发反击。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-202-bowang",
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": [
+        "M10"
+      ]
     },
     {
       "id": "CHR-cao-chun",
@@ -1571,7 +2076,13 @@
       "legend": "长坂追骑史实，具体单挑为 E。",
       "design_requirements": "锐颧、束发、骑甲；虎纹为 E，避免明清虎头肩甲。",
       "move_design": "虎豹驰袭；落马步战掠阵。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-changban"
+      ],
+      "campaign_candidate_ids": [
+        "M13"
+      ]
     },
     {
       "id": "CHR-wen-pin",
@@ -1604,7 +2115,13 @@
       "legend": "赤壁救文聘见演义50回；乌林栈桥断后是项目原创。",
       "design_requirements": "江青披巾与圆盾现行 E，盾面保持朝向。",
       "move_design": "扼桥、据盾侧进，收招反击。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-huarong"
+      ],
+      "campaign_candidate_ids": [
+        "M15"
+      ]
     },
     {
       "id": "CHR-zhang-ren",
@@ -1635,7 +2152,13 @@
       "legend": "落凤坡射庞统等文学，不能视为正史确切杀手。",
       "design_requirements": "山道守将、赤缨短髯为 E。",
       "move_design": "现行栈上跃击、地形截断。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-212-luo"
+      ],
+      "campaign_candidate_ids": [
+        "M20"
+      ]
     },
     {
       "id": "CHR-liu-xun",
@@ -1666,7 +2189,13 @@
       "legend": "雒城对阵细节为 E。",
       "design_requirements": "宽圆脸、金扣束发 E，成年守将。",
       "move_design": "横枪闭关、蓄势据守。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-212-luo"
+      ],
+      "campaign_candidate_ids": [
+        "M20"
+      ]
     },
     {
       "id": "CHR-che-zhou",
@@ -1698,7 +2227,13 @@
       "legend": "截渡单挑为 E。",
       "design_requirements": "赤褐盔、削颊 E。",
       "move_design": "截渡线性突刺，落马守线。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-199-chezhou"
+      ],
+      "campaign_candidate_ids": [
+        "M06"
+      ]
     },
     {
       "id": "CHR-zhang-jiao",
@@ -1729,7 +2264,12 @@
       "legend": "天公将军称号史载；三国演义1回含神异叙事。",
       "design_requirements": "巾、长髯、符袍为 E；显圣版与史实模式区分。",
       "move_design": "现行雷印、掌心雷、天外三雷、万雷归地，明确 E 幻想。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-uprising",
+        "EV-184-pacification"
+      ],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-cheng-yuanzhi",
@@ -1759,7 +2299,13 @@
       "legend": "演义1回，首章单挑为 E。",
       "design_requirements": "黄巾、宽鼻短须为 E，民兵级轻甲。",
       "move_design": "现行当头劈、明显长收招。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-oath"
+      ],
+      "campaign_candidate_ids": [
+        "M01"
+      ]
     },
     {
       "id": "CHR-yang-ling",
@@ -1790,7 +2336,13 @@
       "legend": "小说挺枪。",
       "design_requirements": "绿巾、长脸薄髭为 E。",
       "move_design": "现行回身挑，前后手连贯。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-changsha"
+      ],
+      "campaign_candidate_ids": [
+        "M16"
+      ]
     },
     {
       "id": "CHR-chunyu-dao",
@@ -1821,7 +2373,9 @@
       "legend": "长坂追敌文学。",
       "design_requirements": "纤长、红缨浅衣 E。",
       "move_design": "快速追击、短突刺。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-xiahou-jie",
@@ -1851,7 +2405,9 @@
       "legend": "桥头喝退惊惧文学。",
       "design_requirements": "细长浅青衣 E，和晏明区别。",
       "move_design": "桥头疾进、避让空档。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-yan-ming",
@@ -1882,7 +2438,9 @@
       "legend": "长坂交锋文学。",
       "design_requirements": "宽腹沙黄衣厚甲 E。",
       "move_design": "宽范围压迫、缓收势。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-xiahou-en",
@@ -1912,7 +2470,9 @@
       "legend": "青釭剑为小说。",
       "design_requirements": "褐衣、明显佩剑 E。",
       "move_design": "逃跑、剑击与掉落叙事；现行虎符掉落不擅改。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     },
     {
       "id": "CHR-liu-zhang",
@@ -1943,7 +2503,17 @@
       "legend": "成都受降有史据；具体演出 E。",
       "design_requirements": "官袍、沉重表情，不强制武将肌肉。",
       "move_design": "非主战角色；剧情动作及防卫为 E。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-211-yizhou",
+        "EV-212-luo",
+        "EV-214-chengdu"
+      ],
+      "campaign_candidate_ids": [
+        "M18",
+        "M20",
+        "M21"
+      ]
     },
     {
       "id": "CHR-deng-mao",
@@ -1974,7 +2544,13 @@
       "legend": "小说与张飞交锋。",
       "design_requirements": "轻装副将、黄巾 E。",
       "move_design": "短矛冲进、迅速撤势。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-oath"
+      ],
+      "campaign_candidate_ids": [
+        "M01"
+      ]
     },
     {
       "id": "CHR-han-xuan",
@@ -2006,7 +2582,14 @@
       "legend": "魏延斩韩玄、长沙故事属演义53回。",
       "design_requirements": "郡守服、短甲可选，非必然反派。",
       "move_design": "剧情号令、守城指挥 E。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-jingnan",
+        "EV-209-changsha"
+      ],
+      "campaign_candidate_ids": [
+        "M16"
+      ]
     },
     {
       "id": "CHR-huang-xu",
@@ -2037,7 +2620,9 @@
       "legend": "作为可战斗人物属于项目再创作；具体文本待查。",
       "design_requirements": "若用成年战将须另标虚构；不复制黄忠。",
       "move_design": "预留，不默认可玩；原创新招须评审。",
-      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked"
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
     }
   ]
 }
