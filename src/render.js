@@ -2,7 +2,8 @@ const Paint=(()=>{
 const art={},cream='#fff1ce',gold='#f1c479',canvas=document.querySelector('#screen canvas'),c=canvas.getContext('2d',{alpha:false});
 async function load(hero,stage,equipment=!!K.stages[stage].scene){
  const id=K.heroes[hero].id,s=K.stages[stage];
- let names=[StageArt.foot(id,stage>=3&&!equipment),id+'-sig',StageArt.seat(id),'horse',s.battleScene||'scene'+stage,'ground'+s.biome,'scenery-mid','scenery-near','elite','guard','archer','levy','retainer','flight-arrow','waymarks',...s.extras,...s.chiefs,'props'];
+ let names=[StageArt.foot(id,stage>=3&&!equipment),id+'-sig',StageArt.seat(id),'horse',s.battleScene||'scene'+stage,s.battleScene==='scene-zhuo'?'ground-zhuo':'ground'+s.biome,'scenery-mid','scenery-near','elite','guard','archer','levy','retainer','flight-arrow','waymarks',...s.extras,...s.chiefs,'props'];
+ if(s.battleScene==='scene-zhuo')names.push('village-props');
  if(equipment)names.push('armaments',StageArt.bare(id));
  if(!hero&&(stage<3||equipment))names.push('guan-detail');
  for(let id of [...s.chiefs,...s.extras])if(['dun','huangxu','chun'].includes(id))names.push(StageArt.seat(id));
@@ -80,7 +81,25 @@ function tile(g,id,plane,y,w,h){
   let left=Math.round(off+i*w);c.save();c.translate(left+(i%2?w:0),y);c.scale(i%2?-1:1,1);c.drawImage(art[id],0,0,w+1,h);c.restore();
  }
 }
+// The middle layer follows the village route. The close bank passes below the fighters.
+function village(g,plane){
+ const middle=[[0,100,284,150],[1,690,286,120],[2,1150,285,195],[1,1670,284,123],[0,2110,281,142]];
+ const edge=[[3,135,499,132],[4,824,505,178],[5,1360,511,215],[3,2020,502,150]];
+ const layout=plane==='near'?edge:middle, stride=2500;
+ const cycle=Math.floor(g.cam*StageArt.rate[plane]/stride);
+ for(let j=cycle-1;j<=cycle+1;j++)for(const [i,world,y,w] of layout){
+  const x=StageArt.project(world+j*stride,g.cam,plane);
+  if(x+w<0||x>960)continue;
+  const r=Poses.frames['village-props'][i].crop,h=w*r[3]/r[2];
+  c.drawImage(art['village-props'],...r,x,y-h,w,h);
+ }
+}
 function field(g){
+ if(K.stages[g.stage].battleScene==='scene-zhuo'){
+  tile(g,'scene-zhuo','far',-6,1080,486);
+  tile(g,'ground-zhuo','ground',252,1160,236);
+  village(g,'mid');return;
+ }
  tile(g,K.stages[g.stage].battleScene||'scene'+g.stage,'far',-6,1165,492);
  rect(-8,-6,980,492,['rgba(194,161,123,.18)','rgba(145,164,180,.19)','rgba(157,111,88,.15)'][K.stages[g.stage].biome]);
  scenery(g,'mid',[3,7,11].includes(g.stage)?[[1,970,295,230]]:middle);
@@ -114,7 +133,8 @@ function draw(g){
  for(let f of g.fx){let x=f.x-g.cam,y=f.y;c.globalAlpha=1-f.t/30;
  if(f.kind==='hit'&&f.t<10){for(let i=0;i<10;i++){c.save();c.translate(x,y);c.rotate(i*2.5);rect(f.t*2,0,9+i%4*4,2,i%2?'#ffbd41':'#fff7cc');c.restore();}}
  text(f.label,x,y-21-f.t,18,f.kind==='hurt'?'#ff9374':cream,'center');c.globalAlpha=1;}
- let offset=Math.floor(g.cam*1.32/3200);for(let j=offset;j<=offset+1;j++)scenery(g,'near',near.map(([i,x,y,w])=>[i,x+j*3200,y,w]));
+ if(s.battleScene==='scene-zhuo')village(g,'near');
+ else {let offset=Math.floor(g.cam*1.32/3200);for(let j=offset;j<=offset+1;j++)scenery(g,'near',near.map(([i,x,y,w])=>[i,x+j*3200,y,w]));}
  c.restore();let grad=c.createLinearGradient(0,0,0,115);grad.addColorStop(0,'#100f0eeb');grad.addColorStop(1,'#120e0b00');rect(0,0,960,115,grad);
  text(h.name,24,34,23);text('1P   /   '+h.en,85,31,12,gold);text(p.hp+' / '+p.max,248,33,11,cream,'right');
  rect(24,44,226,11,'#b59d71');rect(25,45,224,9,'#332822');rect(26,46,222*p.hp/p.max,7,'#d54d33');

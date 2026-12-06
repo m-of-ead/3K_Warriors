@@ -68,6 +68,11 @@ function plan(o,win=false){
 }
 function paint(c,art,list,x,y,face=1){
  c.save();c.translate(x,y);c.scale(face,1);
+ const rider=list[1],frame=rider&&data.frames[rider.id][rider.i],leg=frame?.farLeg;
+ if(leg&&list[0].id==='horse'){
+  const [dx,dy]=leg.offset,r=leg.crop;
+  c.drawImage(art[rider.id],...r,rider.x+frame.origin[0]+dx,rider.y+frame.origin[1]+dy,r[2]/data.density,r[3]/data.density);
+ }
  for(let p of list){if(p.id==='huang'||p.id.startsWith('huang-'))c.filter='contrast(1.4) brightness(1.1)';c.drawImage(art[p.id],...data.frames[p.id][p.i].crop,p.x,p.y,p.w,p.h);}
  c.restore();
 }

@@ -1,10 +1,20 @@
-// Record comparisons across each active hero's foot, signature and riding atlas.
-const fs=require('fs'),P=require('../src/poses').frames,S=require('../src/staging'),K=require('../src/engine');
-const r={zip:require('../dist/inventory.json').sha256,units:'virtual game px, manual landmarks',heroes:{}};
-for(let h of K.heroes){
- let paths=[S.foot(h.id,true),h.id+'-sig',S.seat(h.id)],v=P[paths[0]][0];
- let m=paths.flatMap(k=>P[k].map((p,i)=>[k+' '+(i+1),p]));
- function delta(t){let [id,x]=m.sort((a,b)=>Math.abs(b[1][t]-v[t])-Math.abs(a[1][t]-v[t]))[0];return {pose:id,pixels:+(x[t]-v[t]).toFixed(2),percent:+(100*(x[t]/v[t]-1)).toFixed(1)};}
- r.heroes[h.id]={n:m.length,faceHeight:-v.face[1],head:v.head,trunk:v.trunk,maxHeadDelta:delta('head'),maxTrunkDelta:delta('trunk')};
+// Compare every combat pose with the same character at rest in armed foot combat.
+const fs=require('node:fs'), F=require('../src/poses').frames, S=require('../src/staging');
+const report={zip:require('../dist/inventory.json').sha256,units:'game px, hand-marked projected body landmarks',actors:{},horse:{}};
+const source=id=>id==='rider'?'guan':id.split('-')[0];
+for(const [id,name] of [...S.cast,['guan-detail','关羽补充动作']]){
+ if(!F[id][0].trunk)continue;
+ const base=source(id),ref=F[base][0];
+ const actor=report.actors[base]??={name:S.cast.find(row=>row[0]===base)[1],poses:0,atlases:[],faceHeight:-ref.face[1],head:ref.head,trunk:ref.trunk,maxHeadDelta:{percent:0},maxTrunkDelta:{percent:0}};
+ actor.poses+=F[id].length;actor.atlases.push(id);
+ for(const [i,v] of F[id].entries())for(const [k,label] of [['head','maxHeadDelta'],['trunk','maxTrunkDelta']]){
+  const pct=100*(v[k]/ref[k]-1);
+  if(Math.abs(pct)>Math.abs(actor[label].percent))actor[label]={pose:id+' / '+(i+1),percent:+pct.toFixed(3)};
+  if(Math.abs(pct)>10.001)throw Error([name,id,i,k,pct].join(' '));
+ }
 }
-fs.writeFileSync('docs/qa/body-audit.json',JSON.stringify(r,null,2)+'\n');
+const horse=F.horse;
+report.horse={poses:horse.length,barrel:horse[0].barrel,standingWithers:-horse[0].withers[1],standingSaddle:-horse[0].seat[1]};
+report.poses=Object.values(report.actors).reduce((n,a)=>n+a.poses,horse.length);
+fs.writeFileSync('docs/qa/body-audit.json',JSON.stringify(report,null,2)+'\n');
+console.log(Object.keys(report.actors).length,'characters;',report.poses,'poses including horse');

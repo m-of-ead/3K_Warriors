@@ -50,9 +50,11 @@ for model,points in marks.items():
     pack(model+'-bare',pieces,meta,4)
 im=Image.open('art/armaments-equipment.webp').convert('RGBA');factor=im.width/750
 pieces=[]
-for a,b in [(0,58),(58,94),(94,132),(132,177),(177,212),(212,250)]:
+from village_cavalry_art import make_weapon
+for j,(a,b) in enumerate([(0,58),(58,94),(94,132),(132,177),(177,212),(212,250)]):
     p=im.crop((0,round(a*factor),im.width,round(b*factor)))
     p=p.crop(p.getchannel('A').point(lambda v:255 if v>110 else 0).getbbox())
+    if j==2:p=make_weapon()
     p.thumbnail((420,100),Image.Resampling.LANCZOS);pieces.append(p)
 pack('armaments',pieces,[{} for p in pieces],1)
 Path('src/unarmed-poses.js').write_text('const UnarmedPoses='+json.dumps(frames,separators=(',',':'))+';\nif(typeof module!=="undefined")module.exports=UnarmedPoses;\n')

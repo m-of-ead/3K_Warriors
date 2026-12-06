@@ -69,7 +69,7 @@ for name, points in marks.items():
 js='const ChroniclePoses='+json.dumps(frames,separators=(',',':'))+';\nif(typeof module!=="undefined")module.exports=ChroniclePoses;\n'
 Path('src/chronicle-poses.js').write_text(js)
 portrait=source('ma-portrait');portrait.thumbnail((500,420));portrait.save(assets/'ma-portrait.webp',quality=87)
-plates=source('chronicle-plates')
+plates=Image.open(art/'chronicle-painted.webp')
 for i in range(12):
     x=i%3;y=i//3
     frame=plates.crop((round(x*plates.width/3)+1,round(y*plates.height/4)+1,round((x+1)*plates.width/3)-1,round((y+1)*plates.height/4)-1))

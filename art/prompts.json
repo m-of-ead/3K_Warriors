@@ -202,5 +202,19 @@
       "tools/spear_scale.py",
       "tools/unarmed_art.py"
     ]
+  },
+  "village_and_cavalry": {
+    "sources": {
+      "zhang-seated-body.webp": "Six riding postures from Zhang Fei’s existing red-band, black-beard, red-cape design. Empty grips around one shaft.",
+      "zhang-standing-body.webp": "Twelve foot poses of the same Zhang Fei for armed and unarmed states.",
+      "serpent-spear.webp": "One slender continuous wavy spearhead on a dark shaft.",
+      "zhuo-village.webp": "Han-period rural road, millet, thatched farm buildings and ochre standards painted in the existing camp palette.",
+      "zhuo-layers.webp": "Six separately painted village objects and foreground cutouts.",
+      "chronicle-painted.webp": "Twelve broad painted campaign views keyed to the camp art.",
+      "select-expression-0.webp": "Paired calm and rallying portraits of Guan Yu, Zhang Fei and Zhao Yun. Existing illustrated portraits used for identity.",
+      "select-expression-1.webp": "Paired calm and rallying portraits of Huang Zhong, Ma Chao and Wei Yan using existing portrait references."
+    },
+    "packing": "tools/village_cavalry_art.py",
+    "reference_catalog": "references/weapons/ac-long-weapons/README.md"
   }
 }

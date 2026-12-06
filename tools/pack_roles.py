@@ -23,6 +23,21 @@ def pack(id,parts,meta,density,cols=3):
   im.paste(p,(x,y));meta[i]['crop']=[x,y,p.width,p.height]
  im.save(D/(id+'.webp'),quality=86)
  return meta
+# Registered croup-to-withers landmarks, shared by occupied and empty horses.
+HORSE_BARREL=106
+def horse_geometry(i):
+ m=horses[i];s=HORSE_BARREL/length(m);sx,sy,floor=m[4:]
+ if i in (2,4,5):floor=sy+{2:105,4:102,5:107}[i]*HORSE_BARREL/82/s
+ meta={'croup':[(m[0]-sx)*s,(m[1]-floor)*s],'withers':[(m[2]-sx)*s,(m[3]-floor)*s],'seat':[0,(sy-floor)*s],'barrel':HORSE_BARREL}
+ return s,sx,floor,meta
+def repack_horse():
+ items=[];frames=[]
+ for i,p in enumerate(poses('horse')):
+  w,h=preview(p,'horse');s,root,floor,m=horse_geometry(i)
+  items.append(p.resize((round(w*s*DENSITY),round(p.height/p.width*w*s*DENSITY)),F))
+  m.update(origin=[root*s,floor*s],preview=[w,h],source=list(p.size))
+  frames.append({k:rounded(v) for k,v in m.items()})
+ return pack('horse',items,frames,DENSITY,2)
 def build():
  frames={};ref={}
  def cut(k):
@@ -56,11 +71,7 @@ def build():
   for i,p in enumerate(ps):
    w,h=preview(p,id)
    if id=='horse':
-    m=horses[i];s=82/length(m);sx,sy,floor=m[4:]
-    root=sx
-    # Trotting body is registered by saddle, with controlled gait lift from the support plane.
-    if i in (2,4,5):floor=sy+([0,0,105,0,102,107][i])/s
-    meta={'croup':[(m[0]-root)*s,(m[1]-floor)*s],'withers':[(m[2]-root)*s,(m[3]-floor)*s],'seat':[0,(sy-floor)*s],'barrel':length(m)*s}
+    s,root,floor,meta=horse_geometry(i)
    else:
     m=coords[i];hx,hy,bx,by,head,gear=m[:6];floor=m[6] if len(m)>6 else h;root=bx
     parent='guan' if id in ('rider','guan-detail') else id.split('-')[0] if id.endswith(('-sig','-seat')) else id

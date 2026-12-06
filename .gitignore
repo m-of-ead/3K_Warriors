@@ -10,3 +10,6 @@ art/*.png
 private/
 __pycache__/
 docs/brief/
+
+# User-supplied visual references (local originals)
+/references/weapons/ac-long-weapons/*.png

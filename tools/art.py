@@ -24,3 +24,6 @@ import chronicle_art
 from spear_scale import build as fit_spears
 fit_spears()
 import unarmed_art
+
+from village_cavalry_art import build as pack_village_and_cavalry
+pack_village_and_cavalry()

@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const paths={flag:'M5 21V3m0 2c5-4 8 3 15-1l-1 10c-6 2-9-4-14 0',book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-8-1-10 1v14',pad:'M7 7h10q3 0 4 5l1 5q0 4-4 1l-3-2H9l-3 2q-4 3-4-1l1-5q1-5 4-5m0 3v5m-2-2.5h4m7-1h.6m2 2h.6',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',sound:'M3 10h4l5-5v14l-5-5H3zm13-2q4 4 0 8m2-11q7 7 0 14',mute:'M3 10h4l5-5v14l-5-5H3zm13 0 5 5m0-5-5 5',play:'M5 3 20 12 5 21Z',arrow:'M3 12h17m-6-6 6 6-6 6',cab:'M6 2h13l-2 11 1 8H4v-8l3-3zm2 3h8l-1 5H9zm-4 10h12'};
+const paths={lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',flag:'M5 21V3m0 2c5-4 8 3 15-1l-1 10c-6 2-9-4-14 0',book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-8-1-10 1v14',pad:'M7 7h10q3 0 4 5l1 5q0 4-4 1l-3-2H9l-3 2q-4 3-4-1l1-5q1-5 4-5m0 3v5m-2-2.5h4m7-1h.6m2 2h.6',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',sound:'M3 10h4l5-5v14l-5-5H3zm13-2q4 4 0 8m2-11q7 7 0 14',mute:'M3 10h4l5-5v14l-5-5H3zm13 0 5 5m0-5-5 5',play:'M5 3 20 12 5 21Z',arrow:'M3 12h17m-6-6 6 6-6 6',cab:'M6 2h13l-2 11 1 8H4v-8l3-3zm2 3h8l-1 5H9zm-4 10h12'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>';
 $$('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));for(let i=0;i<4;i++)$('.hero').insertAdjacentHTML('beforeend','<b class="corner" style="'+(i>1?'bottom':'top')+':4px;'+(i===1||i===2?'right':'left')+':4px;transform:rotate('+i*90+'deg)"></b>');
 const read=(key)=>{try{return JSON.parse(localStorage.getItem('3kw1.'+key))}catch{return null}},write=(key,v)=>{try{localStorage.setItem('3kw1.'+key,JSON.stringify(v));return true}catch{return false}};
@@ -30,11 +30,15 @@ function refreshCamp(){
  $('#road').replaceChildren(...Chronicle.chapters.map((s,j)=>{
   const el=document.createElement('button'),i=j+Chronicle.first;el.className='chapter';el.dataset.stage=i;
   el.disabled=!camp(i).length;el.style.setProperty('--art','url("../assets/'+s.scene+'.webp")');
-  el.innerHTML='<small>'+String(s.number).padStart(2,'0')+'　/　'+s.date+'</small><b>'+s.name+'</b><small>'+(free?'自由出战':j<journal.cleared?'已通关':j===journal.cleared?'当前章节':'尚未抵达')+'　·　'+s.place+'</small>'+icon('arrow');
+  const state=el.disabled?'locked':free?'free':j<journal.cleared?'cleared':'current';
+  const caption={locked:'未解锁',current:'当前战役',cleared:'已通关',free:'自由出战'}[state];
+  const condition=el.disabled?'通关「'+Chronicle.chapters[j-1].name+'」开放':s.place;
+  el.dataset.state=state;el.setAttribute('aria-label',[s.name,caption,condition].join('，'));
+  el.innerHTML='<small>'+String(s.number).padStart(2,'0')+'　/　'+s.date+'</small><span class="chapter-state">'+(el.disabled?icon('lock'):'')+caption+'</span><b>'+s.name+'</b><small>'+condition+'</small>'+(el.disabled?'':icon('arrow'));
   el.onclick=()=>select(i);return el;
  }));
  $$('.record button').forEach((b,i)=>{const id=K.heroes[i].id;b.disabled=!camp(Chronicle.first+current()).includes(id);
-  b.textContent=b.disabled?(!free&&Chronicle.stationed(id,current())||Chronicle.hints[id]):'选择出征 →';});
+  const station=!free&&Chronicle.stationed(id,current());b.innerHTML=b.disabled?icon(station?'flag':'lock')+' '+(station||'未解锁 · '+Chronicle.hints[id]):'选择出征 →';});
 }
 $('#roster').innerHTML=heading('武将图鉴','WARRIOR CODEX')+'<div class="grid">'+K.heroes.map(h=>'<article class="record"><small>'+(h.id==='wei'?'特殊武将':'五虎武将')+'　/　'+h.en+'</small><img src="assets/'+h.id+'-stand.webp" alt="'+h.name+'"><h2>'+h.name+' · '+h.alias+'</h2><small>'+h.role+'　·　'+K.gear[K.heroes.indexOf(h)].name+'</small><p>'+h.note+'</p><p>名技 '+h.signature+'　绝技 '+h.skill+'</p><button class="secondary">选择出征 →</button></article>').join('')+'</div>';
 $$('.record button').forEach((b,i)=>b.onclick=()=>{chosen=i;select(Chronicle.first+current())});refreshCamp();
@@ -47,8 +51,9 @@ function select(i){
  const allowed=camp(i);if(!allowed.length)return;chapter=i;let s=K.stages[i];
  if(!allowed.includes(K.heroes[chosen]?.id))chosen=K.heroes.findIndex(h=>h.id===allowed[0]);
  const order=[0,2,1,3,5,4];
- const slots=order.map(j=>{const h=K.heroes[j],can=allowed.includes(h.id),reason=!free&&Chronicle.stationed(h.id,i-Chronicle.first)||Chronicle.hints[h.id];
-  return '<button class="pick" data-fighter="'+j+'" style="--x:'+j*25+'%" aria-label="'+h.name+'，'+(can?'可出征':reason)+'" '+(can?'':'disabled')+'><span class="face '+(h.id==='ma'?'ma-face':'')+'"><i>1P</i></span><b>'+h.name+'</b><small>'+(can?h.role:reason)+'</small></button>';
+ const slots=order.map(j=>{const h=K.heroes[j],can=allowed.includes(h.id),station=!free&&Chronicle.stationed(h.id,i-Chronicle.first);
+  const status=can?'可出征':station?'驻守':'未解锁',reason=can?h.role:station||Chronicle.hints[h.id];
+  return '<button class="pick" data-fighter="'+j+'" style="--x:'+j*20+'%" aria-label="'+[h.name,status,reason].join('，')+'" '+(can?'':'disabled')+'><span class="face"><span class="headshot" aria-hidden="true"></span><i>1P</i></span><span class="pick-state">'+(can?'':icon(station?'flag':'lock'))+status+'</span><b>'+h.name+'</b><small>'+reason+'</small></button>';
  }).join('');
  dialog('pick','<div class="versus"><button class="icon close" aria-label="关闭">×</button><div class="arc-top"><i>1P</i><strong>武将选择</strong><small>PLAYER SELECT</small></div><div class="briefing" style="--plate:url(../assets/'+s.scene+'.webp)"><small>'+s.date+'　/　'+s.place+'</small><h2>'+s.name+'</h2><p>'+s.intro+'</p></div><div class="fighters">'+slots+'</div>'+(s.event==='convoy'?'<label class="convoy"><input id="convoy" type="checkbox"> 应魏延之请，增援粮关（可选）</label>':'')+'<div class="versus-bottom"><div id="bio"></div><button id="go" class="primary" autofocus>出战 ▶</button></div></div>');
  function update(){let h=K.heroes[chosen];$$('.pick').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.fighter)===chosen));$('#bio').innerHTML='<small>'+h.en+'　/　'+h.alias+'　·　'+K.gear[chosen].name+'</small><strong>'+h.signature+'</strong><em>↓ ↑ 攻</em>'}

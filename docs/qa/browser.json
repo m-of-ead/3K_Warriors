@@ -1,5 +1,5 @@
 {
-  "zip": "197a10dce52d204916460455a8c3035347a74641d2871ce4b4ad3573940400da",
+  "zip": "9983cca5c5b438a05cef9b1ccd5700b4375e5163b75007b5bf477741a0ebcfec",
   "errors": [],
   "external": [],
   "checks": [
@@ -17,10 +17,10 @@
     {
       "stage": 12,
       "hero": "guan",
-      "score": 5680,
+      "score": 5610,
       "kills": 17,
       "state": "won",
-      "ticks": 2468,
+      "ticks": 2445,
       "reserves": 2,
       "continues": 0,
       "convoy": false
@@ -28,10 +28,10 @@
     {
       "stage": 13,
       "hero": "zhang",
-      "score": 10100,
+      "score": 10125,
       "kills": 17,
       "state": "won",
-      "ticks": 2180,
+      "ticks": 2143,
       "reserves": 2,
       "continues": 0,
       "convoy": false
@@ -39,7 +39,7 @@
     {
       "stage": 14,
       "hero": "zhao",
-      "score": 17965,
+      "score": 17990,
       "kills": 18,
       "state": "won",
       "ticks": 2805,
@@ -50,7 +50,7 @@
     {
       "stage": 15,
       "hero": "zhao",
-      "score": 26480,
+      "score": 26505,
       "kills": 18,
       "state": "won",
       "ticks": 2808,
@@ -61,7 +61,7 @@
     {
       "stage": 16,
       "hero": "zhao",
-      "score": 34425,
+      "score": 34450,
       "kills": 18,
       "state": "won",
       "ticks": 2669,
@@ -72,7 +72,7 @@
     {
       "stage": 17,
       "hero": "zhao",
-      "score": 41625,
+      "score": 41650,
       "kills": 18,
       "state": "won",
       "ticks": 2572,
@@ -83,7 +83,7 @@
     {
       "stage": 18,
       "hero": "zhao",
-      "score": 50875,
+      "score": 50900,
       "kills": 18,
       "state": "won",
       "ticks": 2792,
@@ -94,7 +94,7 @@
     {
       "stage": 19,
       "hero": "zhao",
-      "score": 58910,
+      "score": 58935,
       "kills": 17,
       "state": "won",
       "ticks": 2645,
@@ -105,7 +105,7 @@
     {
       "stage": 20,
       "hero": "huang",
-      "score": 67740,
+      "score": 67765,
       "kills": 20,
       "state": "won",
       "ticks": 3229,
@@ -116,7 +116,7 @@
     {
       "stage": 21,
       "hero": "huang",
-      "score": 74375,
+      "score": 74400,
       "kills": 18,
       "state": "won",
       "ticks": 2688,
@@ -127,7 +127,7 @@
     {
       "stage": 22,
       "hero": "ma",
-      "score": 83785,
+      "score": 83810,
       "kills": 25,
       "state": "won",
       "ticks": 3309,
@@ -140,28 +140,28 @@
   "phone": {
     "draws": 181,
     "drawCallsPerSecond": 60.33534451148371,
-    "drawCpuP95Ms": 0.5999999940395355,
+    "drawCpuP95Ms": 0.3999999910593033,
     "samples": 180,
     "meanRafHz": 60.002000066668884,
-    "p95Ms": 16.799999999999955,
+    "p95Ms": 16.800000000000182,
     "maxMs": 16.800000000000182
   },
   "landscape": {
     "draws": 181,
-    "drawCallsPerSecond": 60.335344511483704,
-    "drawCpuP95Ms": 0.5999999940395355,
+    "drawCallsPerSecond": 60.33534451148371,
+    "drawCpuP95Ms": 0.30000001192092896,
     "samples": 180,
-    "meanRafHz": 60.00200006666888,
+    "meanRafHz": 60.002000066668884,
     "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   },
   "android": {
     "draws": 181,
     "drawCallsPerSecond": 60.33534451148371,
-    "drawCpuP95Ms": 0.5999999940395355,
+    "drawCpuP95Ms": 0.30000001192092896,
     "samples": 180,
     "meanRafHz": 60.002000066668884,
-    "p95Ms": 16.799999999999955,
+    "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   }
 }
