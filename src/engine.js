@@ -148,6 +148,9 @@ function strike(g,e,a,p=g.p){
  }
  e.hp=Math.max(0,e.hp-damage);if(p.classic&&a.type==='special'&&!a.paid){p.hp=Math.max(1,p.hp-7);a.paid=true;}
  if(!e.escape&&e.mount&&e.hp<e.max*.58){e.mount=0;g.items.push({id:'horse',x:e.x,y:e.y,face:e.face});e.attack=null;}
+ if(e.attack?.mode==='counter'&&a.type!=='fire'&&(p.x-e.x)*e.face>0&&e.attack.t<e.attack.startup-3){
+  e.attack.t=e.attack.startup-3;fx(g,e.x,e.y-132,'回锋','word');
+ }
  let armor=e.command&&e.hp&&a.type!=='fire';
  if(armor){
   // A flurry builds a stagger, especially during the punish window.
@@ -275,8 +278,14 @@ function command(g,e,p){
      if(e.phase===2)g.bolts.push({x:clamp(q.x+80*q.face,g.cam+35,g.cam+925),y:q.y,t:a.startup+14,damage:a.damage});
     }
    }
-   e.turn++;a.track=a.mode==='flank'?dy/a.active:0;
-   if(e.mount&&!['volley','call','thunder'].includes(a.mode))a.aim=visual.mountedAim(e,a,p);
+   e.turn++;e.walk=0;a.track=a.mode==='flank'?dy/a.active:0;
+   if(e.mount&&!['volley','call','thunder'].includes(a.mode)){
+    a.aim=visual.mountedAim(e,a,p);
+    if(a.mode==='twincut')a.secondAim=visual.mountedAim(e,{...a,t:a.startup+11},p);
+   }else if(visual.hasOfficerForm(e.portrait)&&a.mode!=='call'){
+    const part=visual.plan({...e,attack:{...a,t:a.startup+1}})[0];
+    a.reach=part.x+part.w;
+   }
    a.targetSlot=p.slot;e.attack=a;return;
   }
   // Enter diagonally while approaching from outside the current action's range.
@@ -285,14 +294,16 @@ function command(g,e,p){
  }
  let a=e.attack,t=a.t-a.startup;
  if(t>=0&&t<a.active){
+  if(e.mount&&a.step){e.walk=a.step;e.stride=(e.stride||0)+a.step;}
   e.x+=e.face*a.step;e.y=clamp(e.y+a.track,297,440);
+  if(a.mode==='twincut'&&t===10){a.done=false;if(a.secondAim)a.aim=a.secondAim;}
   if(a.mode==='call'&&!t){e.called=e.phase;
    let l=stages[g.stage].origins[g.zone];g.enemies.push(createEnemy(e.phase===1?'levy':'retainer',g.enemies.length,l,true,g.stage));}
   if(a.mode==='thunder'){if(!t)g.events.push('thunder');}
   else if(a.mode==='volley'){if(t%9===0)g.shots.push({kind:'blade',x:e.x+25*e.face,y:e.y,dir:e.face,height:93,ttl:55,damage:a.damage});}
-  else if(!a.done&&(a.mode!=='leap'||t>=a.active-5)&&touches(e,p,a)&&p.z<29&&!p.inv){hurt(g,a.damage,e.face,true,p);a.done=true;}
+  else if(!a.done&&(a.mode!=='twincut'||t<5||t>=11&&t<16)&&(a.mode!=='leap'||t>=a.active-5)&&touches(e,p,a)&&p.z<29&&!p.inv){hurt(g,a.damage,e.face,true,p);a.done=true;}
   e.arc=a.mode==='leap'?Math.sin(t*Math.PI/(a.active-1))*57:0;
- }else e.arc=0;
+ }else {e.arc=0;e.walk=0;}
  if(++a.t>=a.startup+a.active+a.recovery){e.attack=null;e.cd=e.phase===2?5:10;}
 }
 function arrow(g,o,friendly,damage){
@@ -381,7 +392,7 @@ function tick(g,input={},second={}){
  const departed=g.enemies.some(e=>e.departed);
  if(departed){
   g.enemies=g.enemies.filter(e=>!e.departed);
-  successor(g,'pin',s.chief,11,405,'brace:护主 press:扼桥|flank:回军 lunge:破浪');
+  successor(g,'pin',s.chief,11,405,'press:扼桥 brace:护主|flank:回军 lunge:破浪');
  }
  for(const bolt of g.bolts){
   if(--bolt.t===0){g.events.push('thunder');g.shake=4;

@@ -1,5 +1,5 @@
 {
-  "zip": "41fdc35370ee2d4fb64e6be6ce7a43f893453508fff0dd01a5adef039323d38c",
+  "zip": "c724b5044c1b57d4286f3eaf29b4517ebd46b49225e6bc7ab7bcd2752227051a",
   "units": "game px, hand-marked projected body landmarks",
   "actors": {
     "guan": {
@@ -333,12 +333,36 @@
         "trunk": -0.07
       }
     },
+    "xun": {
+      "name": "刘循",
+      "poses": 22,
+      "atlases": [
+        "xun",
+        "xun-seat",
+        "officer-forms / 4"
+      ],
+      "faceHeight": 140,
+      "head": 17.4,
+      "trunk": 51.52,
+      "maxHeadDelta": {
+        "percent": 0
+      },
+      "maxTrunkDelta": {
+        "pose": "xun-seat / 1",
+        "percent": -3.009
+      },
+      "attackGrowth": {
+        "head": 0,
+        "trunk": 0
+      }
+    },
     "li": {
       "name": "李典",
-      "poses": 18,
+      "poses": 22,
       "atlases": [
         "li",
-        "li-seat"
+        "li-seat",
+        "officer-forms / 1"
       ],
       "faceHeight": 136,
       "head": 16.845425301988843,
@@ -403,10 +427,11 @@
     },
     "dao": {
       "name": "淳于导",
-      "poses": 18,
+      "poses": 22,
       "atlases": [
         "dao",
-        "dao-seat"
+        "dao-seat",
+        "officer-forms / 0"
       ],
       "faceHeight": 139,
       "head": 17.38,
@@ -426,10 +451,11 @@
     },
     "jie": {
       "name": "夏侯杰",
-      "poses": 18,
+      "poses": 22,
       "atlases": [
         "jie",
-        "jie-seat"
+        "jie-seat",
+        "officer-forms / 3"
       ],
       "faceHeight": 139,
       "head": 16.64583206461601,
@@ -561,10 +587,11 @@
     },
     "chun": {
       "name": "曹纯",
-      "poses": 18,
+      "poses": 22,
       "atlases": [
         "chun",
-        "chun-seat"
+        "chun-seat",
+        "officer-forms / 2"
       ],
       "faceHeight": 136,
       "head": 19.78,
@@ -634,5 +661,5 @@
     "standingWithers": 146.11,
     "standingSaddle": 138.71
   },
-  "poses": 584
+  "poses": 622
 }

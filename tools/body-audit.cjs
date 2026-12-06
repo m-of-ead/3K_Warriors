@@ -14,6 +14,13 @@ for(const [id,name] of [...S.cast,...officers,['guan-detail','关羽补充动作
   if(Math.abs(pct)>10.001)throw Error([name,id,i,k,pct].join(' '));
  }
 }
+for(const [row,key] of ['dao','li','chun','jie','xun'].entries()){
+ const actor=report.actors[key],neutral=F[key][0],frames=F['officer-forms'].slice(row*4,row*4+4);
+ actor.poses+=frames.length;actor.atlases.push('officer-forms / '+row);
+ for(const frame of frames)for(const landmark of ['head','trunk']){
+  if(Math.abs(frame[landmark]/neutral[landmark]-1)>.026)throw Error(key+' changes size in its chapter strike');
+ }
+}
 for(const [id,actor] of Object.entries(report.actors)){
  const rest=F[id][0],engaged=F[id].slice(4,8);
  actor.attackGrowth={};

@@ -9,6 +9,7 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
   if(partner===0&&(stage<3||equipment))names.push('guan-detail');
  }
  if(s.officer)names.push(s.officer,StageArt.sheet(StageArt.seat(s.officer)),'officer-faces');
+ if(StageArt.hasOfficerForm(s.portrait))names.push('officer-forms');
  if(s.opener)names.push('admiral',StageArt.sheet(StageArt.seat('admiral')));
  if(stage===Chronicle.first)names.push('ritualist','ritualist-seat');
  if(s.battleScene==='scene-zhuo')names.push('village-props');

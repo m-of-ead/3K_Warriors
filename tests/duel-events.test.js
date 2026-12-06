@@ -58,3 +58,42 @@ test('equipped foot techniques retain the polearm throughout all phases',()=>{
   for(a.t=0;a.t<a.startup+a.active+a.recovery;a.t++)assert.equal(S.plan(p)[0].id,p.id);
  }
 });
+
+test('every chapter telegraphs a distinct opening and the five spear officers draw their own grip frames',()=>{
+ const F=require('../src/poses').frames,starts=new Set(),keys=new Set();
+ for(let i=0;i<C.chapters.length;i++){
+  const g=showdown(i);
+  if(i===5){shoot(g,g.enemies[0],9999);advance(g,65);}
+  const e=g.enemies.find(unit=>unit.big);
+  Object.assign(e,{x:g.p.x+85,y:g.p.y,cd:0,stun:0,turn:0,attack:null});
+  K.tick(g);const a=e.attack;starts.add(a.mode);
+  for(const mount of [0,650])for(const t of [a.startup-1,a.startup+2]){
+   const p=S.plan({...e,mount,attack:{...a,t}}).at(-1);
+   if(!S.hasOfficerForm(e.portrait))continue;
+   const m=F[p.id][p.i];assert.equal(p.id,'officer-forms');keys.add(p.i);
+   assert.ok(Math.hypot(m.grip[0]-m.otherWrist[0],m.grip[1]-m.otherWrist[1])>22);
+   assert.ok(Math.abs(m.gear-m.propLength)<1&&m.propLength>=180);
+  }
+ }
+ assert.equal(starts.size,11);assert.equal(keys.size,20);
+});
+test('Li Dian answers a frontal hit during his tell and Liu Xun plants his guard',()=>{
+ const g=showdown(2),li=g.enemies[0];
+ Object.assign(li,{x:g.p.x+64,y:g.p.y,cd:0,mount:0});
+ K.tick(g);assert.equal(li.attack.mode,'counter');
+ shoot(g,li,10);assert.equal(li.attack.t,li.attack.startup-3);
+ const defense=showdown(9),xun=defense.enemies[0];
+ Object.assign(xun,{x:defense.p.x+64,y:defense.p.y,cd:0,mount:0});
+ K.tick(defense);assert.equal(xun.attack.mode,'gate');
+ const health=xun.hp,x=xun.x;shoot(defense,xun,10);assert.equal(health-xun.hp,4);
+ advance(defense,40);assert.equal(xun.x,x);
+});
+test('Zhang Liao leaves a visible gap before the separately aimed second cut',()=>{
+ const g=showdown(6),e=g.enemies[0];
+ Object.assign(e,{x:g.p.x+64,y:g.p.y,cd:0});
+ K.tick(g);const a=e.attack;assert.equal(a.mode,'twincut');assert.ok(a.secondAim);
+ const first=S.plan({...e,attack:{...a,t:a.startup+2}})[1];
+ const second=S.plan({...e,attack:{...a,t:a.startup+12}})[1];assert.notEqual(first.i,second.i);
+ a.done=true;a.t=a.startup+7;g.p.inv=0;const hp=g.p.hp;
+ advance(g,4);assert.equal(hp,g.p.hp);assert.equal(a.done,false);assert.equal(a.aim,a.secondAim);
+});

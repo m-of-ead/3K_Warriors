@@ -16,5 +16,5 @@ def build():
     # Match the maximum displayed plate size, keeping the original paintings as masters.
     for i in range(3):
         im=Image.open('art/scene'+str(i)+'.webp');im.thumbnail((1450,720),F)
-        im.save('assets/scene'+str(i)+'.webp',quality=80,method=6)
+        im.save('assets/scene'+str(i)+'.webp',quality=70,method=6)
 if __name__=='__main__':build()

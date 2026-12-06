@@ -16,7 +16,7 @@ const seat=id=>id==='guan'?'rider':id+'-seat',seated=id=>id==='rider'||id.endsWi
 const skills=['断铠击','飞翔剑','粉碎拳','斩断弓','斩马蹴','踏沙回锋'];
 cast.splice(3,0,['huang','黄忠','武将','弓'],['wei','魏延','武将','刀'],['ma','马超','武将','骑枪']);
 cast.push(['ritualist','张角','主将','天公法杖'],['ritualist-seat','张角骑战','骑乘','天公法杖']);
-cast.push(['yuan','夏侯渊','主将','刀']);
+cast.push(['yuan','夏侯渊','主将','刀'],['xun','刘循','主将','长枪'],['xun-seat','刘循骑战','骑乘','长枪']);
 cast.push(...[['li','李典'],['dun','夏侯惇'],['ren','曹仁'],['dao','淳于导'],['jie','夏侯杰'],['yan','晏明'],['liao','张辽'],['huangxu','徐晃']].map(([id,n])=>[id,n,'主将','步战']));
 for(let [i,id] of heroIds.entries()){
  let n=cast[i][1];if(i<3)cast.push([id+'-foot',n+'步战','九关',i===1?'剑':'拳']);
@@ -44,10 +44,30 @@ function mounted(h,f=null,dx=0,dy=0,id="rider"){
  return parts;
 }
 const aiming=o=>!!o.attack&&(o.id==='archer'&&o.attack.bow||o.id==='huang'&&o.attack.missile)&&o.attack.t>=o.attack.startup-5&&o.attack.t<=o.attack.startup+6&&!o.stun&&o.hp;
+// Each painted grip includes its own wrist, cuff and forearm.
+const spearRows=new Map([[1,0],[2,1],[4,2],[7,3],[9,4]]);
+const hasOfficerForm=portrait=>spearRows.has(portrait);
+const motions={
+ quake: [[4,7,6],[2,3,4]], brace:[[0,5,0],[0,3,0]],
+ press: [[6,5,1],[4,3,1]],twincut:[[4,5,6],[2,3,4]],
+ leap:[[6,8,4],[4,5,2]],flank:[[1,7,3],[1,3,4]]
+};
+function officerPose(o,a,stage,riding){
+ const row=spearRows.get(o.portrait);
+ if(row!==undefined&&a.mode!=='call'){
+  const phase=stage===1?1:0;
+  return ['officer-forms',4*row+(riding?2:0)+phase];
+ }
+ if(!Number.isInteger(o.portrait)||o.portrait===12||!motions[a.mode])return null;
+ let i=motions[a.mode][riding?1:0][stage];
+ if(stage===1&&a.mode==='twincut'&&a.t>=a.startup+10)i=riding?2:7;
+ if(stage===1&&a.mode==='leap'&&a.t>=a.startup+a.active-5)i=riding?3:5;
+ return [riding?seat(o.look||o.id):(o.look||o.id),i];
+}
 // A strike and its contact line rotate about the same belt joint. The saddle and
 // seated legs stay in the horse's coordinate system throughout a return strike.
 function mountedAim(o,a,target,back=false){
- const id=seat(o.look||o.id),m=data.frames[id][3],pivot=[m.belt[0],m.belt[1]+9];
+ const [id,i]=officerPose(o,a,1,true)||[seat(o.look||o.id),3],m=data.frames[id][i],pivot=[m.belt[0],m.belt[1]+9];
  const tip=m.spearEnds?.reduce((best,p)=>p[0]>best[0]?p:best)||[m.front,m.nock?.[1]??m.belt[1]-16];
  const seatY=data.frames.horse[0].seat[1];
  const reverse=back?-1:1,dx=Math.abs((target?.x??o.x+140)-o.x);
@@ -85,12 +105,20 @@ function nock(o){
 function plan(o,win=false){
  let a=o.attack,wind=a&&a.t<=a.startup,active=a&&!wind&&a.t<=a.startup+a.active;
  let step=Math.floor((o.stride||0)/23);
+ const stage=a&&(a.t<a.startup?0:a.t<a.startup+a.active?1:2);
  if(o.mount&&o.hp){
   let rear=a?.type==='rear',h=rear?(wind?6:active?7:a.t<=a.startup+a.active+7?6:0):o.walk?[1,2,4,3,2,5][step%6]:0;
   let rider=aiming(o)?3:rear?5:a?(a.t<a.startup?2:a.t<a.startup+a.active?3:4):o.walk?1:0;
   const list=mounted(h,rider,((o.boardX||0)*(o.face||1))*(o.board||0)/10,(o.board||0)*3,seat(o.look||o.id));
-  if(a?.aim)list[1].joint=joint(data.frames[list[1].id][rider],a);
+  if(a?.mode&&!o.stun){
+   const pose=officerPose(o,a,stage,true);
+   if(pose)list[1]=part(...pose,...data.frames.horse[h].seat);
+  }
+  if(a?.aim)list[1].joint=joint(data.frames[list[1].id][list[1].i],a);
   return list;
+ }
+ if(a?.mode&&o.hp&&!win&&!o.stun){
+  const pose=officerPose(o,a,stage,false);if(pose)return [part(...pose)];
  }
  if(a?.type==='signature'&&o.equipment&&o.armed&&['guan','zhang','zhao'].includes(o.id)&&!o.stun&&o.hp&&!win){
   const lift=active?a.lift*Math.sin(Math.PI*(a.t-a.startup)/(a.active+1)):0;
@@ -124,11 +152,11 @@ function paint(c,art,list,x,y,face=1,portrait=-1){
   const m=data.frames[p.id][p.i],im=art[p.id]||art[sheet(p.id)];
   const draw=()=>{
    c.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
-   if(p.id.startsWith('ritualist')||portrait<0||!Number.isInteger(portrait)||!m.face||!art['officer-faces'])return;
+   if(p.id.startsWith('ritualist')||p.id==='officer-forms'||p.id==='xun'||p.id==='xun-seat'||portrait<0||!Number.isInteger(portrait)||!m.face||!art['officer-faces'])return;
    // The painted face sits within the original coif or helmet. Its local axes
    // follow the pose (including a fallen body) and the rider's waist transform.
    const h=m.head,lean=Math.atan2(m.face[0]-m.belt[0],m.belt[1]-m.face[1]);
-   const tilt=p.i===10?lean:lean*.38;
+   const tilt=p.i===10&&p.id!=='officer-forms'?lean:lean*.38;
    c.save();c.translate(p.x+m.origin[0]+m.face[0],p.y+m.origin[1]+m.face[1]);
    c.rotate(tilt);
    c.drawImage(art['officer-faces'],portrait%4*128,Math.floor(portrait/4)*192+128,64,64,-h*.25,-h*.46,h*.69,h*.87);
@@ -155,6 +183,6 @@ function reach(id,thrust=false){let i=id.endsWith('-sig')?2:seated(id)?3:thrust?
 const rate={far:.15,mid:.49,ground:1,near:1.32};
 function project(x,cam,plane='ground'){return x-cam*rate[plane]}
 const props={cache:[0,51,23],crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
-return {body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
+return {hasOfficerForm,body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
 })();
 if(typeof module!=='undefined')module.exports=StageArt;

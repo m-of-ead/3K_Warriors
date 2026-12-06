@@ -253,5 +253,18 @@
   "zhang_jiao": {
     "encounter": "A raised open hand calls the storm, opposite hand supports an upright bronze-ring staff; expose both shoulder–elbow–wrist chains.",
     "poses": "Twelve original full-body drawings on a four-column by three-row transparent sheet. Eight foot and four seated, all share the scale, staff, face, fitted sleeves and yellow armor wrap. The near boot is visible on horseback."
+  },
+  "officer_forms": {
+    "sources": [
+      "art/chapter-scenes-1.webp",
+      "art/chapter-scenes-2.webp",
+      "art/officer-spear-poses.webp",
+      "art/liu-xun-poses.webp"
+    ],
+    "brief": "Eleven narrative facing duels, from an overhead saber to a crouched ambush. Five separate four-pose spear studies from planted guard to committed strike on foot and horseback. Each arm has a continuous shoulder, elbow, cuff and distinct palm; only the near leg is visible on horseback. Liu Xun has separate neutral, movement and fall art.",
+    "packing": [
+      "tools/campaign_art.py",
+      "tools/officer_forms.py"
+    ]
   }
 }

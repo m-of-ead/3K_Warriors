@@ -51,8 +51,11 @@ def build():
     for i in range(12):
         master = masters[i // 6]
         y, x = divmod(i % 6, 2)
-        panel = master.crop((round(x * master.width / 2), round(y * master.height / 3),
-                             round((x+1) * master.width / 2), round((y+1) * master.height / 3)))
+        edges = (0, .346, .665, 1) if i < 6 else (0, 1/3, 2/3, 1)
+        panel = master.crop((round(x * master.width / 2), round(edges[y] * master.height),
+                             round((x+1) * master.width / 2), round(edges[y+1] * master.height)))
+        if i in (0, 1, 3, 5, 6, 8):
+            panel = ImageOps.mirror(panel)
         if i == 11:
             panel = Image.open('art/zhang-jiao-storm.webp').convert('RGB')
         panel = ImageOps.fit(panel, (width, height), method=F)
@@ -61,7 +64,7 @@ def build():
         if i in (5, 11):
             # Use the actual two additional painted enemies for their HUD and face patches.
             index = 11 if i == 5 else 12
-            cx, cy = (.60, .21) if i == 5 else (.656, .187)
+            cx, cy = (.458, .17) if i == 5 else (.656, .187)
             cx, cy = round(width*cx), round(height*cy)
             head = panel.crop((cx-57,cy-53,cx+57,cy+61))
             dx, dy = index % 4 * 128, index // 4 * 192

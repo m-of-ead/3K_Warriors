@@ -1107,7 +1107,7 @@
       "boss": "levy",
       "officer": "yan",
       "skin": "levy",
-      "plan": "press:压杖 call:聚众|sweep:扫阵 flank:绕栅",
+      "plan": "quake:当头劈 call:聚众|sweep:扫阵 flank:绕栅",
       "waves": [
         [
           "levy",
@@ -1303,6 +1303,7 @@
       "after": "伏兵收拢，刘备退回荆州驻地。往后数年，新野成了南北之间的门闩。",
       "boss": "li",
       "skin": "li",
+      "plan": "counter:察伏回锋 lunge:探营|counter:止军反刺 flank:回阵",
       "waves": [
         [
           "levy",
@@ -1505,6 +1506,7 @@
       "after": "桥后尘土散去，刘备一行得以向汉津撤走。江上还有可以求援的盟军。",
       "boss": "chun",
       "skin": "chun",
+      "plan": "ride:虎豹驰袭 dash:掠阵|flank:迂回 lunge:追锋",
       "waves": [
         [
           "guard",
@@ -1710,7 +1712,7 @@
       "boss": "retainer",
       "officer": "liao",
       "skin": "retainer",
-      "plan": "brace:护辎 lunge:守隘|quake:震道 flank:回身",
+      "plan": "twincut:双刃断后 flank:掩骑|lunge:破隘 twincut:错锋",
       "waves": [
         [
           "levy",
@@ -1812,7 +1814,7 @@
       "boss": "levy",
       "officer": "jie",
       "skin": "levy",
-      "plan": "volley:鸣镝 flank:抄堰|lunge:破栅 volley:急矢",
+      "plan": "sweep:回身挑 flank:抄堰|lunge:破栅 sweep:挑帘",
       "waves": [
         [
           "levy",
@@ -1912,7 +1914,7 @@
       "boss": "retainer",
       "officer": "dun",
       "skin": "retainer",
-      "plan": "brace:闭关 quake:震栈|call:催军 lunge:夺隘",
+      "plan": "leap:栈上跃击 lunge:夺隘|call:催军 leap:越涧",
       "waves": [
         [
           "levy",
@@ -2013,9 +2015,9 @@
       "line": "父亲把雒城交给我，益州军随我迎战！",
       "after": "雒城既下，大军南围成都。刘璋出降，成都开门。马超的西凉骑队在城北归营，孟起立枪听令。",
       "boss": "elite",
-      "officer": "dao",
+      "officer": "xun",
       "skin": "elite",
-      "plan": "dash:逼营 sweep:断路|flank:侧突 leap:越栅",
+      "plan": "gate:横枪闭关 lunge:逐梯|call:召守军 gate:守雒城",
       "waves": [
         [
           "levy",
@@ -2117,7 +2119,7 @@
       "after": "定军山的鼓声停了。黄忠一战斩夏侯渊，汉中争夺由此转势。五位武将的道路，终于汇到同一面军旗下。",
       "boss": "yuan",
       "skin": "yuan",
-      "plan": "dash:驰援 sweep:断坡|call:收阵 lunge:回马锋",
+      "plan": "flank:下坡斩 sweep:断坡|call:收阵 lunge:回马锋",
       "waves": [
         [
           "retainer",

@@ -42,5 +42,8 @@ pack_ma_weapon()
 from ritualist_art import build as pack_ritualist
 pack_ritualist()
 
+from officer_forms import build as pack_officer_forms
+pack_officer_forms()
+
 from campaign_art import build as pack_campaign
 pack_campaign()

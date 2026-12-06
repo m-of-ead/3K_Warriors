@@ -2,6 +2,7 @@
 const Duel=(()=>{
 // windup / active / recovery / reach / depth / movement / damage
 const actions={
+ counter:[36,8,29,136,19,4,19],gate:[42,10,34,124,33,0,21],twincut:[25,19,29,108,29,3,13],
  thunder:[43,12,32,430,34,0,26],
  dash:[28,17,32,90,24,11,22],ride:[32,21,39,100,26,13,26],flank:[24,16,29,100,22,9,19],
  press:[24,12,29,115,29,4,18],sweep:[33,13,35,128,39,2,24],quake:[41,9,42,106,50,1,29],
@@ -34,6 +35,8 @@ const exposed=e=>e.attack&&e.attack.t>=e.attack.startup+e.attack.active;
 function resist(e,p,a){
  if(!e.command||a.type==='fire')return 1;
  if(exposed(e))return 1.28;
+ if(e.attack?.mode==='gate'&&e.attack.t<e.attack.startup&&(p.x-e.x)*e.face>0)return .38;
+ if(e.attack?.mode==='counter'&&e.attack.t<e.attack.startup&&(p.x-e.x)*e.face>0)return .46;
  if(e.attack?.mode==='brace'&&(p.x-e.x)*e.face>0)return .32;
  return e.attack?.t>=0?.76:1;
 }
