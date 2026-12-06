@@ -34,7 +34,9 @@ test('all campaign chiefs enter mounted and retain armour after being unseated',
   g.p.x=g.endX+290;K.tick(g);const e=g.enemies.find(e=>e.big);
   assert.ok(e?.mount,s.name);const [horse,rider]=S.plan(e);
   assert.equal(horse.id,'horse');assert.ok(F[rider.id][3].crop);
-  e.mount=0;assert.equal(rider.id,S.seat(S.plan(e)[0].id));assert.ok(!g.enemies.filter(o=>!o.command&&!o.big).some(o=>o.mount));
+  const look=e.look||e.id,model=F[rider.id][rider.i];
+  assert.equal(model.owner||rider.id.replace(/-seat$/,''),look);
+  e.mount=0;const foot=S.plan(e)[0];assert.equal(F[foot.id][foot.i].owner||foot.id,look);assert.ok(!g.enemies.filter(o=>!o.command&&!o.big).some(o=>o.mount));
  }
 });
 test('Zhang and Guan share every horse gait and Zhang sits lower in each corresponding pose',()=>{
@@ -46,4 +48,24 @@ test('Zhang and Guan share every horse gait and Zhang sits lower in each corresp
  }
  const g=K.create(2,12);K.tick(g,{y:1,b:true});assert.ok(g.items.some(o=>o.fromPlayer&&o.id==='horse'));
  for(let i=0;i<60;i++)K.tick(g);K.tick(g,{a:true});assert.deepEqual(S.plan(g.p)[0],S.mounted(0)[0]);
+});
+
+test('both player slots keep the same whole rider across a full mounted attack',()=>{
+ for(const [index,hero] of K.heroes.entries()){
+  const g=K.create(index===0?2:0,12,0,{secondHero:index});
+  for(const actor of [g.p,g.p2]){
+   const original=actor.id,rest=S.plan(actor)[1],base=F[rest.id][rest.i];
+   assert.equal(base.owner,original);assert.equal(rest.id,'hero-cuts');
+   for(const back of [false,true])for(const level of [false,true]){
+    const a={type:'normal',t:0,startup:7,active:8,recovery:10,missile:original==='huang'};
+    a.aim=S.mountedAim(actor,a,{x:actor.x+(back?-95:95),y:actor.y,mount:level?650:0},back);
+    for(let t=0;t<25;t++){
+     const [horse,rider]=S.plan({...actor,attack:{...a,t}}),m=F[rider.id][rider.i];
+     assert.equal(horse.id,'horse');assert.equal(m.owner,original);
+     assert.equal(m.bootY,base.bootY);assert.equal(rider.joint,undefined);
+     if(m.study===base.study)assert.equal(m.studyScale,base.studyScale);
+    }
+   }
+  }
+ }
 });

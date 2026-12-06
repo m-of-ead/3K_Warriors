@@ -68,10 +68,22 @@ if(new URLSearchParams(location.search).get('cavalry')==='pair')groupMenu.value=
 for(const [i,label] of ridingPoses.entries())poseMenu.add(new Option(label,i));
 const riders=rows.filter(([id])=>!!Poses.frames[StageArt.seat(id)]);
 const saddleImages={};
+function ridingStudy(id,choice){
+ const chapter=Chronicle.chapters.find(s=>s.officer===id);
+ const actor={id,look:id,portrait:chapter?.portrait,hp:100,x:0,y:0,face:1,mount:650,walk:choice===1?1:0};
+ if(choice>=2){
+  const a={type:choice===5?'rear':'normal',mode:chapter?.plan?.split('|')[0]?.split(':')[0],
+           startup:8,active:8,recovery:8,t:choice===2?3:choice===4?18:10,missile:id==='huang'};
+  const back=choice>=7&&K.heroes.some(h=>h.id===id);
+  if(choice!==5)a.aim=StageArt.mountedAim(actor,a,{x:back?-105:105,y:0,mount:choice===3||choice===8},back);
+  actor.attack=a;
+ }
+ return StageArt.plan(actor);
+}
 let loaded;
 async function drawCavalry(){
  if(!loaded){
-  const ids=new Set(['horse','guard',...riders.map(([id])=>StageArt.sheet(StageArt.seat(id)))]);
+  const ids=new Set(['horse','guard','hero-cuts','officer-forms','command-seats',...riders.map(([id])=>StageArt.sheet(StageArt.seat(id)))]);
   loaded=Promise.all([...ids].map(async id=>{const im=new Image();im.src='assets/'+id+'.webp';await im.decode();saddleImages[id]=im;}));
  }
  try{await loaded;}catch{loaded=null;cavalry.dataset.ready='error';return;}
@@ -82,13 +94,7 @@ async function drawCavalry(){
   if(pair&&id!=='guan'&&id!=='zhang')continue;
   const cell=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
   canvas.width=510;canvas.height=272;caption.textContent=name;cell.append(canvas,caption);grid.append(cell);
-  const c=canvas.getContext('2d'),pose=choice<6?choice:3,h=pose===1?1:pose===5?7:0;
-  const parts=StageArt.mounted(h,pose,0,0,StageArt.seat(id));
-  if(choice>=6){
-   const actor={id,hp:100,x:0,y:0,face:1,mount:650},a={type:'normal',startup:6,active:8,recovery:9,t:8,missile:id==='huang'};
-   a.aim=StageArt.mountedAim(actor,a,{x:choice===6?155:-155,y:0,mount:choice===8},choice!==6);
-   parts[1].joint=StageArt.plan({...actor,attack:a})[1].joint;
-  }
+  const c=canvas.getContext('2d'),parts=ridingStudy(id,choice);
   c.fillStyle='#393631';c.fillRect(0,0,510,272);c.fillStyle='#957e61';c.fillRect(0,248,510,1);
   c.translate(236,248);c.scale(.78,.78);
   StageArt.paint(c,saddleImages,[StageArt.part('guard',0)],-231,0,1);
@@ -108,7 +114,7 @@ function dot(c,x,y){c.strokeStyle='#ffcd63';c.lineWidth=1.5;c.beginPath();c.arc(
 function paint(canvas,id,n){
  let c=canvas.getContext('2d'),x=190,y=273;
  c.clearRect(0,0,canvas.width,canvas.height);
- let parts=StageArt.seated(id)?StageArt.mounted(n===5?7:n===1?1:0,n,0,0,id):[StageArt.part(id,n)];
+ let parts=StageArt.seated(id)?ridingStudy(id==='rider'?'guan':id.slice(0,-5),n):[StageArt.part(id,n)];
  StageArt.paint(c,images,parts,x,y,1);
  if(!$('#lines').checked)return;
  c.lineWidth=1;c.setLineDash([6,5]);line(c,0,y,500,y,'#ff795b');line(c,x,17,x,294,'#eed7ab70');c.setLineDash([]);
@@ -129,7 +135,7 @@ async function choose(key){
  stop();let token=++gen;selected=key;frames=[];$('#pose-buttons').replaceChildren();
  $('#studio').setAttribute('aria-busy','true');$('#metrics').textContent='载入中…';
  let ids=[selected];if(selected==='guan')ids.push('guan-detail');
- try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(StageArt.seated(selected)?['horse']:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
+ try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(StageArt.seated(selected)?['horse','hero-cuts','officer-forms','command-seats']:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+StageArt.sheet(id)+'.webp'})));if(token!==gen)return;images=next;
  let [,name,group,gear]=rows.find(a=>a[0]===key);$('#model-name').textContent=name+' · '+gear;$('#class-name').textContent=group+'　/　'+key.toUpperCase();$$('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===key));
  for(let id of ids)for(let j=0;j<Poses.frames[id].length;j++){let index=frames.length;frames.push([id,j]);let b=document.createElement('button');b.textContent=StageArt.name(id,j);b.onclick=()=>{stop();draw(index)};$('#pose-buttons').append(b)}
  draw(0);

@@ -84,48 +84,41 @@ def split_ma(poses):
     pack(key,near+far,records+meta,D,3)
     for m,leg in zip(records,meta):m['farLeg']=leg
 
-# Mounts use the same head, helmet, armour, hands and weapon as each officer on foot.
-# The standing legs are replaced below the cuirass by an articulated seated leg.
-COMMANDERS=['boss','warden','admiral','li','ren','dao','jie','yan','liao','pin','yuan']
-# Source rectangle and saddle-relative pixel offset for the shared officer greaves.
-GREAVES = [(0, 0, 142, 140, -18, -15), (142, 0, 141, 137, -19, -16), (283, 0, 138, 136, -18, -15), (421, 0, 129, 122, -9, -15), (550, 0, 138, 127, -17, -16), (688, 0, 141, 158, -19, -16)]
-
+# Landmarks on the 900-high master. Both poses of an officer share one
+# camera scale and the same stirrup height. Each image includes the whole rider.
+COMMAND_STUDIES=[
+ ('ren', 0,181, [(138,30,136,94,124,180,124,81,206,28),(436,46,402,99,393,181,463,119,544,168)]),
+ ('liao',181,355,[(134,205,130,264,119,352,147,237,225,194),(433,214,399,271,389,353,471,284,550,337)]),
+ ('admiral',355,529,[(132,375,129,441,117,528,127,438,233,379),(434,397,400,450,386,526,463,456,563,517)]),
+ ('boss',529,702,[(133,554,129,609,114,701,162,589,269,542),(422,579,391,619,380,701,453,628,588,670)]),
+ ('warden',702,900,[(115,721,122,796,111,891,162,759,218,736),(418,743,386,799,376,891,463,816,563,864)])]
 def officers(poses):
-    greaves=Image.open('art/commander-greaves.webp').convert('RGBA')
-    images=[];metadata=[];groups={}
-    from saddle_art import paintings
+    from saddle_art import paintings,region
     drawn=paintings(poses)
-    groups['command-cuts']=[v for _,v in drawn]
-    images.extend(im for im,_ in drawn);metadata.extend(groups['command-cuts'])
-    for id in COMMANDERS:
-        if id in ('yan','yuan','pin'):
-            offset={'yan':0,'yuan':6,'pin':12}[id]
-            order=[0,0,1,5,4,1] if id!='pin' else [2,2,2,3,2,2]
-            groups[id+'-seat']=[drawn[offset+i][1] for i in order]
-            continue
-        groups[id+'-seat']=[]
-        for i,j in enumerate([0,1,4,5,6,9]):
-            src,m=frame(id,poses,j);ox,oy=m['origin'];bx,by=m['belt']
-            # Paste in saddle coordinates before trimming. Preserve the weapon on
-            # either side of the standing legs, including long shafts held upright.
-            size=(916,630);cx,cy=400,355
-            out=Image.new('RGBA',size)
-            def place(p,x,y):out.alpha_composite(p,(round(cx+x*D),round(cy+y*D)))
-            x,y,w,h,leg_x,leg_y=GREAVES[i]
-            out.alpha_composite(greaves.crop((x,y,x+w,y+h)),(cx+leg_x,cy+leg_y))
-            cut=(by+oy+16)*D
-            mask=Image.new('L',src.size);draw=ImageDraw.Draw(mask);draw.rectangle((0,0,src.width,cut),fill=255)
-            if m.get('spearEnds'):
-                line=[((x+ox)*D,(y+oy)*D) for x,y in m['spearEnds']]
-                draw.line(line,fill=255,width=7)
-            src.putalpha(ImageChops.multiply(src.getchannel('A'),mask));place(src,-ox-bx,-oy-by-24)
-            box=out.getchannel('A').getbbox();p=out.crop(box)
-            root=[(cx-box[0])/D,(cy-box[1])/D]
-            v=dict(origin=root,face=[m['face'][0]-bx,m['face'][1]-by-24],belt=[0,-24],head=m['head'],trunk=m['trunk'],gear=m['gear'],front=p.width/D-root[0])
-            for key in ['spearMetres','propLength']:
-                if key in m:v[key]=m[key]
-            if m.get('spearEnds'):v['spearEnds']=[[x-bx,y-by-24] for x,y in m['spearEnds']]
-            groups[id+'-seat'].append(v);images.append(p);metadata.append(v)
+    groups={'command-cuts':[m for _,m in drawn]}
+    for key,offset,order in [('yan',0,[0,0,1,5,4,1]),('yuan',6,[0,0,1,5,4,1]),('pin',12,[2,2,2,3,2,2])]:
+        groups[key+'-seat']=[drawn[offset+i][1] for i in order]
+    # These officers already have uninterrupted saddle studies. Copy their exact
+    # plates into the shared atlas for classic encounters without a chapter portrait.
+    for key,start in [('dao',2),('li',6),('jie',14)]:
+        poseset=[frame('officer-forms',poses,start+i) for i in range(2)]
+        poseset=[(im,dict(m,owner=key)) for im,m in poseset]
+        drawn.extend(poseset)
+        groups[key+'-seat']=[poseset[i][1] for i in [0,0,0,1,0,0]]
+    master=Image.open('art/armoured-riders.webp').convert('RGBA')
+    w=round(master.width*900/master.height)
+    for key,top,bottom,marks in COMMAND_STUDIES:
+        ref=poses[key][0]
+        scale=ref['trunk']/(marks[0][3]-marks[0][1])
+        records=[]
+        for i,(fx,fy,bx,by,sx,sole,hx,hy,tx,ty) in enumerate(marks):
+            origin=(sx,sole-(marks[0][5]-marks[0][3])+24/scale)
+            box=(0 if i==0 else 280,top,280 if i==0 else w,bottom)
+            im,m=region(master,w,box,(fx,fy),(bx,by),origin,scale,ref,(hx,hy),(tx,ty))
+            m.update(owner=key,studyScale=round(scale,6))
+            drawn.append((im,m));records.append(m)
+        groups[key+'-seat']=[records[n] for n in [0,0,0,1,0,0]]
+    images=[im for im,_ in drawn];metadata=[m for _,m in drawn]
     # Rows have very different shaft and plume widths. Use a shelf atlas.
     x=y=rowh=0;positions=[]
     for p,v in zip(images,metadata):

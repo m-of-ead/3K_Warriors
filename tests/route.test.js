@@ -10,7 +10,7 @@ for(let h=0;h<5;h++){
  test(id+' body references through signature and riding',()=>{
   let r=P[S.foot(id,true)][0];
   for(let k of [id+'-sig',S.seat(id)])for(let v of P[k])for(let t of ['head','trunk'])A.ok(Math.abs(v[t]/r[t]-1)<=.10,[k,t,v[t],r[t]].join(' '));
-  let g=K.create(h,3);A.equal(S.plan(g.p)[1].id,S.seat(id));K.tick(g,{x:-1});K.tick(g,{x:1,a:true});A.equal(g.p.attack.type,'wave');
+  let g=K.create(h,3);const rider=S.plan(g.p)[1];A.equal(P[rider.id][rider.i].owner,id);K.tick(g,{x:-1});K.tick(g,{x:1,a:true});A.equal(g.p.attack.type,'wave');
  });
 }
 test('signature command expiry and hitstop buffer',()=>{let g=sandbox();K.tick(g,{y:1});for(let i=0;i<19;i++)K.tick(g);K.tick(g,{y:-1,a:true});A.equal(g.p.attack.type,'normal');g=sandbox();g.freeze=3;K.tick(g,{y:1});K.tick(g,{y:-1,a:true});K.tick(g);K.tick(g);A.equal(g.p.attack.type,'signature')});

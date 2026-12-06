@@ -287,9 +287,10 @@
       "art/ma-saddle-strikes.webp",
       "art/zhang-saddle-strikes.webp",
       "art/zhao-wei-saddle-strikes.webp",
-      "art/hero-rear-strikes.webp"
+      "art/hero-rear-strikes.webp",
+      "art/armoured-riders.webp"
     ],
-    "brief": "Paint Cheng Yuanzhi and Xiahou Yuan from helmet to stirrup throughout the mounted saber swing. Keep the far leg behind the horse. Show the front of Wen Pin’s shield to the opponent, his sword in the opposite hand. Carry the spear in front of Li Dian and Liu Xun with the butt visible and the shaft continuous.",
+    "brief": "Paint Cheng Yuanzhi and Xiahou Yuan from helmet to stirrup throughout the mounted saber swing. Keep the far leg behind the horse. Show the front of Wen Pin’s shield to the opponent, his sword in the opposite hand. Carry the spear in front of Li Dian and Liu Xun with the butt visible and the shaft continuous. Render two full seated poses of Cao Ren, Zhang Liao, Cao Cao, Lu Bu and Xu Chu, including the breastplate, belt, hips and single near boot, on a transparent ground.",
     "packing": [
       "tools/saddle_art.py",
       "tools/cavalry_art.py",

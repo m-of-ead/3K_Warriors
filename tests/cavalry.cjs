@@ -10,8 +10,18 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
   const files=await p.evaluate(async()=>{
    const F=Poses.frames,A=StageArt,out={};
    const all=A.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2])),riders=all.filter(([id])=>F[A.seat(id)]);
-   const images={};const keys=new Set(['horse','officer-faces',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
+   const images={};const keys=new Set(['horse','hero-cuts','officer-forms','command-seats','officer-faces',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
    await Promise.all([...keys].map(async key=>{const im=new Image;im.src='assets/'+key+'.webp';await im.decode();images[key]=im;}));
+   function riding(id,pose){
+    const chapter=Chronicle.chapters.find(s=>s.officer===id),o={id,hp:100,x:0,y:0,face:1,mount:650,walk:pose===1};
+    if(chapter)o.portrait=chapter.portrait;
+    if(pose>=2){
+     const a={type:pose===5?'rear':'normal',mode:chapter?.plan.split(':')[0],t:pose===2?3:pose===4?17:10,startup:8,active:8,recovery:8};
+     if(pose!==5)a.aim=A.mountedAim(o,a,{x:95,y:0});
+     o.attack=a;
+    }
+    return A.plan(o);
+   }
    function board(w,h){const el=document.createElement('canvas');el.width=w;el.height=h;const c=el.getContext('2d');c.fillStyle='#393732';c.fillRect(0,0,w,h);return c}
    function label(c,s,x,y,size=20){c.fillStyle='#f7e2bb';c.font='600 '+size+'px Georgia, "Songti SC", serif';c.fillText(s,x,y)}
    function line(c,x,y,w){c.fillStyle='#9d8064';c.fillRect(x,y,w,1)}
@@ -42,15 +52,16 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
    label(pair,'关羽与张飞　／　同尺度、同落脚线',24,38,26);
    const ids=['guan','zhang'];
    for(let r=0;r<7;r++){
-    const top=65+heights.slice(0,r).reduce((sum,h)=>sum+h,0),foot=top+heights[r]-36,pose=r-1,gait=pose===5?7:pose===1?1:0;
-    const targetY=r?foot+F.horse[gait].seat[1]+F.rider[pose].face[1]:foot+F.guan[0].face[1];
+    const top=65+heights.slice(0,r).reduce((sum,h)=>sum+h,0),foot=top+heights[r]-36,pose=r-1;
+    const ref=r?riding('guan',pose)[1]:A.part('guan',0),m=F[ref.id][ref.i];
+    const targetY=foot+ref.y+m.origin[1]+m.face[1];
     pair.fillStyle=r%2?'#34332f':'#403c35';pair.fillRect(0,top,900,heights[r]);
     pair.save();pair.strokeStyle='#937752';pair.setLineDash([5,8]);pair.beginPath();
     pair.moveTo(18,targetY);pair.lineTo(882,targetY);pair.stroke();pair.restore();
     line(pair,18,foot,864);
     label(pair,r?A.name('rider',pose):'步战',20,top+24,16);
     for(const [col,id] of ids.entries()){
-     const x=col?635:200,parts=r?A.mounted(gait,pose,0,0,A.seat(id)):[A.part(id,0)];
+     const x=col?635:200,parts=r?riding(id,pose):[A.part(id,0)];
      A.paint(pair,images,parts,x,foot);
      label(pair,col?'张飞':'关羽',x-18,foot+24,18);
     }
@@ -62,7 +73,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
     for(const [j,[id,name]] of entries.entries())for(let pose=0;pose<6;pose++){
      const x=pose*330,y=52+j*211;
      c.save();c.beginPath();c.rect(x,y,330,211);c.clip();line(c,x,y+177,328);
-     c.translate(x+134,y+177);c.scale(.60,.60);A.paint(c,images,A.mounted(pose===5?7:pose===1?1:0,pose,0,0,A.seat(id)),0,0);c.restore();if(!pose)label(c,name,x+7,y+201,18);
+     c.translate(x+134,y+177);c.scale(.60,.60);A.paint(c,images,riding(id,pose),0,0);c.restore();if(!pose)label(c,name,x+7,y+201,18);
     }
     save(c,'saddles-'+group);
    }

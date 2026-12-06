@@ -62,10 +62,11 @@ const {chromium}=require('playwright');
        for(const facing of [-1,1]){
         const probe=document.createElement('canvas');probe.width=430;probe.height=370;
         const ctx=probe.getContext('2d'),baseline=340,mid=215;
-        const body=[{...p,joint:null}];
+        const body=[p];
         StageArt.paint(ctx,art,body,mid,baseline,facing,e.portrait);
         for(const wrist of [m.otherWrist,m.grip]){
-         const wx=mid+facing*(p.x+m.origin[0]+wrist[0]),wy=baseline+p.y+m.origin[1]+wrist[1];
+         const c=Math.cos(p.pitch||0),s=Math.sin(p.pitch||0);
+         const wx=mid+facing*(p.x+m.origin[0]+wrist[0]*c-wrist[1]*s),wy=baseline+p.y+m.origin[1]+wrist[0]*s+wrist[1]*c;
          const pixels=ctx.getImageData(Math.round(wx)-4,Math.round(wy)-4,9,9).data;
          if(!pixels.some((v,k)=>k%4===3&&v>210))throw Error(e.title+'手腕脱离 '+facing);
         }

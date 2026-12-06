@@ -23,8 +23,6 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
  names=[...new Set(names)];
  await Promise.all(names.map(id=>art[id]?Promise.resolve():new Promise((ok,no)=>{let im=new Image();im.onload=()=>{art[id]=id.startsWith("ground")?feather(im):im;ok()};im.onerror=()=>no(Error(id));im.src='assets/'+id.replace('scene-scroll-','chronicle-')+'.webp'})));
  for(let id in art)if(!names.includes(id))delete art[id];
- StageArt.warmRider(art,id);
- if(Number.isInteger(partner)&&K.heroes[partner])StageArt.warmRider(art,K.heroes[partner].id);
 }
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function text(str,x,y,size=14,color=cream,align='left'){c.font='bold '+size+'px "Songti SC",Georgia,serif';c.fillStyle=color;c.textAlign=align;c.shadowColor='#160e08';c.shadowBlur=3;c.fillText(str,x,y);c.shadowBlur=0}

@@ -46,7 +46,7 @@ XUN=[
  ((1054,88),(1044,164),(1043,278),(918,195),(1182,146),(1096,165),(993,180)),
  ((125,379),(142,454),(140,568),(104,565),(239,316),(167,439),(215,430)),
  ((514,511),(434,501),(433,547),(317,545),(599,542),(489,541),(518,531)),
- ((736,376),(733,453),(721,490),(758,565),(839,311),(795,435),(791,465)),
+ ((736,376),(733,453),(721,490),(758,565),(839,311),(794,433),(793,467)),
  ((1036,375),(1013,451),(1009,487),(918,480),(1174,420),(1080,448),(995,461))
 ]
 F=Image.Resampling.LANCZOS
@@ -88,6 +88,7 @@ def build():
         if r and c==1:left,right=270,603
         if r and c==2:left=603
         scale=140/215 if j<3 else 51.5/math.dist(face,belt)
+        if j>=6:scale=51.5/math.dist(XUN[6][0],XUN[6][1])
         im,m,local=tile(liu,1200,(left,r*300,right,(r+1)*300),face,belt,anchor,scale,17.4)
         B,T=local(butt),local(tip);ox,oy=m['origin']
         ends=((ox+B[0])*D,(oy+B[1])*D,(ox+T[0])*D,(oy+T[1])*D)
@@ -102,12 +103,13 @@ def build():
     limits=(0,188,377,527,691,859)
     for row,poses in enumerate(ROWS):
         for col,(key,face,belt,anchor,butt,tip,grip) in enumerate(poses):
-            if key=='xun' and col in (0,2):
-                image,record=tiles[3 if col==0 else 7]
-                drawings.append((image,dict(record)))
+            if key=='xun':
+                image,record=tiles[(0,3,6,7)[col]]
+                drawings.append((image,dict(record,owner=key)))
                 continue
             ref=standing if key=='xun' else base[key][0]
-            scale=ref['trunk']/math.dist(face,belt)
+            calibration=poses[col//2*2]
+            scale=ref['trunk']/math.dist(calibration[1],calibration[2]) if col>=2 else ref['trunk']/math.dist(face,belt)
             edges=[0,255,523,779,1030]
             im,m,local=tile(source,1030,(edges[col],limits[row],edges[col+1],limits[row+1]),
                             face,belt,anchor,scale,ref['head'])
@@ -158,7 +160,7 @@ def build():
                 B=[round(ends[0]/D-ox,2),round(ends[1]/D-oy,2)]
                 T=[round(ends[2]/D-ox,2),round(ends[3]/D-oy,2)]
                 m['origin']=[ox+px/D,oy+py/D]
-            m.update(otherWrist=local(OTHER_WRISTS[row][col]),propLength=target,grip=G,spearEnds=[B,T],gear=round(math.dist(B,T),2),front=im.width/D-m['origin'][0])
+            m.update(owner=key,otherWrist=local(OTHER_WRISTS[row][col]),propLength=target,grip=G,spearEnds=[B,T],gear=round(math.dist(B,T),2),front=im.width/D-m['origin'][0])
             drawings.append((im,m))
     meta['officer-forms']=pack('officer-forms',drawings)
     # The model viewer and secondary actions use the same actual strike drawings.

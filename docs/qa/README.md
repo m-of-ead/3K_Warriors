@@ -2,6 +2,10 @@
 
 当前十一章的实际结果与缺项见[先主传战役验收](../chronicle.md)。当前包的证据为[浏览器报告](browser.json)、[iOS 模拟器报告](ios.json)、[兵器同尺图](polearm-scale.jpg)、[三种装备状态](equipment-states.jpg)、[马超握枪细节](ma-weapon.jpg)与[双人途中复活](duo-revive.jpg)。
 
+## 骑战出招比例
+
+关羽和马超的前后对照取自两个版本的实战起手，同一匹马、同一镜头、同一距离。六位武将的骑姿都按原画固定倍率入图，回身单独标定，整个人绕鞍点瞄准。关羽在新图集的驻马、起手、下斩与收势中，近侧靴底同一高度的可见宽度为 43–45 像素。测试还逐帧绘制左右朝向的 26 名骑将，单独检查骑手的轮廓。[修复前后对照](rider-before-after.jpg) · [骑战逐帧图](mounted-continuity.jpg) · [靴宽与逐帧结果](mounted-continuity.json)
+
 ## 旧九关开发版验收 · 历史快照
 
 **五将九关流程可玩，正式发行门槛仍有缺项。** [下载静态包](../../dist/3K-Warriors.zip) · [逐关保真与缺口](../original-game-specification.md) · [美术标准](../modern-art-direction.md)

@@ -1,5 +1,5 @@
 {
-  "zip": "dfbd6f61353ffcc8b9446d832e1f10458f0933d900ae30d08eb7139a4bdc1701",
+  "zip": "7a66e3a3023cdf4e8218f7b61754f00984d10f34fcd3f8ac0486ef79f559059f",
   "errors": [],
   "external": [],
   "checks": [
@@ -72,10 +72,10 @@
     {
       "stage": 17,
       "hero": "zhao",
-      "score": 45230,
+      "score": 44510,
       "kills": 19,
       "state": "won",
-      "ticks": 3108,
+      "ticks": 3254,
       "reserves": 2,
       "continues": 0,
       "convoy": false
@@ -83,10 +83,10 @@
     {
       "stage": 18,
       "hero": "zhao",
-      "score": 53095,
+      "score": 52320,
       "kills": 18,
       "state": "won",
-      "ticks": 2946,
+      "ticks": 2969,
       "reserves": 2,
       "continues": 0,
       "convoy": false
@@ -94,7 +94,7 @@
     {
       "stage": 19,
       "hero": "zhao",
-      "score": 61065,
+      "score": 60290,
       "kills": 17,
       "state": "won",
       "ticks": 2993,
@@ -105,10 +105,10 @@
     {
       "stage": 20,
       "hero": "huang",
-      "score": 69075,
+      "score": 69650,
       "kills": 20,
       "state": "won",
-      "ticks": 3013,
+      "ticks": 2958,
       "reserves": 2,
       "continues": 0,
       "convoy": false
@@ -116,18 +116,18 @@
     {
       "stage": 21,
       "hero": "huang",
-      "score": 76235,
+      "score": 76335,
       "kills": 19,
       "state": "won",
-      "ticks": 3092,
-      "reserves": 1,
+      "ticks": 3323,
+      "reserves": 2,
       "continues": 0,
       "convoy": false
     },
     {
       "stage": 22,
       "hero": "ma",
-      "score": 86015,
+      "score": 86115,
       "kills": 25,
       "state": "won",
       "ticks": 3307,
@@ -139,17 +139,17 @@
   "browser": "158.0.8127.108",
   "phone": {
     "draws": 181,
-    "drawCallsPerSecond": 60.335344511483726,
-    "drawCpuP95Ms": 0.5,
+    "drawCallsPerSecond": 60.33534451148371,
+    "drawCpuP95Ms": 0.7000000029802322,
     "samples": 180,
-    "meanRafHz": 60.0020000666689,
+    "meanRafHz": 60.002000066668884,
     "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   },
   "landscape": {
     "draws": 181,
     "drawCallsPerSecond": 60.33534451148371,
-    "drawCpuP95Ms": 0.5,
+    "drawCpuP95Ms": 0.7999999970197678,
     "samples": 180,
     "meanRafHz": 60.002000066668884,
     "p95Ms": 16.700000000000273,
@@ -157,10 +157,10 @@
   },
   "android": {
     "draws": 181,
-    "drawCallsPerSecond": 60.335344511483726,
-    "drawCpuP95Ms": 0.7000000029802322,
+    "drawCallsPerSecond": 60.33735582372159,
+    "drawCpuP95Ms": 0.7999999970197678,
     "samples": 180,
-    "meanRafHz": 60.0020000666689,
+    "meanRafHz": 60.00400026668445,
     "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   }

@@ -53,7 +53,7 @@ def paintings(poses):
         ref = poses[key][0]
         for i,(face,belt,seat_x,hand,tip) in enumerate(points):
             r,c = divmod(i,3)
-            scale = ref['trunk']/math.dist(face,belt)
+            scale = ref['trunk']/math.dist(points[0][0],points[0][1])
             root = (seat_x,belt[1]+24/scale)
             drawings.append(region(source,900,(c*300,r*300,c*300+300,r*300+300),
                                    face,belt,root,scale,ref,hand,tip))
@@ -61,11 +61,13 @@ def paintings(poses):
     ref = poses['pin'][0]
     for i,(face,belt,root,hand,tip) in enumerate(SHIELD):
         r,c = divmod(i,2)
-        scale = ref['trunk']/math.dist(face,belt)
+        scale = ref['trunk']/math.dist(SHIELD[r*2][0],SHIELD[r*2][1])
         if root is None:
             root = (belt[0]-15,belt[1]+24/scale)
         # Left and right figures have separate feet and can approach the half-way gutter.
         split = 380
         box = (0 if c==0 else split,r*440,split if c==0 else 868,(r+1)*440)
         drawings.append(region(source,868,box,face,belt,root,scale,ref,hand,tip))
+    for i,(_,m) in enumerate(drawings):
+        m['owner']='yan' if i<6 else 'yuan' if i<12 else 'pin'
     return drawings

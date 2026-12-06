@@ -1,16 +1,17 @@
 {
-  "zip": "dfbd6f61353ffcc8b9446d832e1f10458f0933d900ae30d08eb7139a4bdc1701",
+  "zip": "7a66e3a3023cdf4e8218f7b61754f00984d10f34fcd3f8ac0486ef79f559059f",
   "units": "game px, hand-marked projected body landmarks",
   "actors": {
     "guan": {
       "name": "关羽",
-      "poses": 42,
+      "poses": 48,
       "atlases": [
         "guan",
         "rider",
         "guan-foot",
         "guan-sig",
-        "guan-detail"
+        "guan-detail",
+        "hero-cuts"
       ],
       "faceHeight": 152,
       "head": 19.76,
@@ -30,13 +31,14 @@
     },
     "zhao": {
       "name": "赵云",
-      "poses": 48,
+      "poses": 53,
       "atlases": [
         "zhao",
         "zhao-foot",
         "zhao-sig",
         "zhao-seat",
-        "zhao-bare"
+        "zhao-bare",
+        "hero-cuts"
       ],
       "faceHeight": 146,
       "head": 19.47,
@@ -56,12 +58,13 @@
     },
     "zhang": {
       "name": "张飞",
-      "poses": 36,
+      "poses": 42,
       "atlases": [
         "zhang",
         "zhang-foot",
         "zhang-sig",
-        "zhang-seat"
+        "zhang-seat",
+        "hero-cuts"
       ],
       "faceHeight": 136,
       "head": 19.38158708734042,
@@ -81,12 +84,13 @@
     },
     "huang": {
       "name": "黄忠",
-      "poses": 36,
+      "poses": 41,
       "atlases": [
         "huang",
         "huang-sig",
         "huang-seat",
-        "huang-bare"
+        "huang-bare",
+        "hero-cuts"
       ],
       "faceHeight": 139,
       "head": 19.86,
@@ -106,12 +110,13 @@
     },
     "wei": {
       "name": "魏延",
-      "poses": 36,
+      "poses": 41,
       "atlases": [
         "wei",
         "wei-sig",
         "wei-seat",
-        "wei-bare"
+        "wei-bare",
+        "hero-cuts"
       ],
       "faceHeight": 135,
       "head": 19.29,
@@ -131,12 +136,13 @@
     },
     "ma": {
       "name": "马超",
-      "poses": 36,
+      "poses": 42,
       "atlases": [
         "ma",
         "ma-sig",
         "ma-seat",
-        "ma-bare"
+        "ma-bare",
+        "hero-cuts"
       ],
       "faceHeight": 137,
       "head": 18.9,
@@ -234,8 +240,8 @@
         "percent": 3.221
       },
       "maxTrunkDelta": {
-        "pose": "boss-seat / 2",
-        "percent": -5.147
+        "pose": "boss-seat / 4",
+        "percent": -7.994
       },
       "attackGrowth": {
         "head": 2.47,
@@ -253,12 +259,12 @@
       "head": 21.14,
       "trunk": 59.89,
       "maxHeadDelta": {
-        "pose": "warden-seat / 4",
+        "pose": "warden / 6",
         "percent": -3.5
       },
       "maxTrunkDelta": {
-        "pose": "warden / 4",
-        "percent": 3.206
+        "pose": "warden-seat / 4",
+        "percent": -14.009
       },
       "attackGrowth": {
         "head": 2.51,
@@ -349,8 +355,8 @@
         "percent": 0
       },
       "maxTrunkDelta": {
-        "pose": "xun / 4",
-        "percent": 1.905
+        "pose": "xun-seat / 4",
+        "percent": 3.169
       },
       "attackGrowth": {
         "head": 0,
@@ -372,8 +378,8 @@
         "percent": 0
       },
       "maxTrunkDelta": {
-        "pose": "li / 4",
-        "percent": 5.516
+        "pose": "li-seat / 4",
+        "percent": 27.254
       },
       "attackGrowth": {
         "head": 0,
@@ -418,7 +424,7 @@
         "percent": 3.121
       },
       "maxTrunkDelta": {
-        "pose": "ren-seat / 2",
+        "pose": "ren / 2",
         "percent": -8.141
       },
       "attackGrowth": {
@@ -442,8 +448,8 @@
         "percent": -6.617
       },
       "maxTrunkDelta": {
-        "pose": "dao / 4",
-        "percent": 7.289
+        "pose": "dao-seat / 4",
+        "percent": 24.507
       },
       "attackGrowth": {
         "head": -1.15,
@@ -465,8 +471,8 @@
         "percent": 0
       },
       "maxTrunkDelta": {
-        "pose": "jie / 4",
-        "percent": 6.841
+        "pose": "jie-seat / 4",
+        "percent": -11.764
       },
       "attackGrowth": {
         "head": 0,
@@ -512,8 +518,8 @@
         "percent": 2.471
       },
       "maxTrunkDelta": {
-        "pose": "liao / 5",
-        "percent": -3.867
+        "pose": "liao-seat / 4",
+        "percent": 12.498
       },
       "attackGrowth": {
         "head": 2.47,
@@ -649,8 +655,8 @@
         "percent": 2.464
       },
       "maxTrunkDelta": {
-        "pose": "pin / 3",
-        "percent": -7.776
+        "pose": "pin-seat / 4",
+        "percent": 9.099
       },
       "attackGrowth": {
         "head": 2.46,
@@ -664,5 +670,5 @@
     "standingWithers": 146.11,
     "standingSaddle": 138.71
   },
-  "poses": 638
+  "poses": 671
 }

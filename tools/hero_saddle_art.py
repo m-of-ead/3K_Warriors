@@ -52,6 +52,13 @@ marks['rear-wei']=[
 marks['rear-huang']=[
  ((245,929),(292,1065),260,(284,962),(96,1042),(12,1090)),
  ((673,929),(732,1067),712,(738,961),(484,986),(418,963))]
+# Face-to-near-boot calibration at rest. Every frame on one study uses the
+# same magnification, even when a chin drops toward the breastplate.
+face_to_boot={'guan':154,'zhang':149,'ma':146,'huang':140,'wei':142,'zhao':143}
+face_y={'guan':-83,'zhang':-75,'ma':-76,'huang':-73,'wei':-72,'zhao':-73}
+sole_y={'guan':[250,249,250,520,520,521], 'zhang':[344,344,344,705,706,705],
+        'ma':[343,344,344,706,707,706], 'huang':[346]*3,'zhao':[315]*3,'wei':[684]*3,
+        'rear-zhao':[393,394],'rear-wei':[808,808],'rear-huang':[1291,1294]}
 armory={'ma':(5,204),'guan':(0,244),'zhang':(2,260),'zhao':(1,204)}
 def isolated(master,face):
     binary=master.getchannel('A').point(lambda a:255 if a>32 else 0)
@@ -83,11 +90,22 @@ def with_weapon(im,m,local,rear,front,tip,prop,length):
     along=(xx-front_px[0])*old_axis[0]+(yy-front_px[1])*old_axis[1]
     across=-(xx-front_px[0])*old_axis[1]+(yy-front_px[1])*old_axis[0]
     raw=np.asarray(canvas).copy()
-    raw[(along>8)&(np.abs(across)<(23 if length==244 else 14)),3]=0
+    # Protect the connected costume and limbs. An unbounded eraser along
+    # the old shaft used to cut straight through the waist or cape.
+    alpha=im.getchannel('A').point(lambda a:255 if a>30 else 0)
+    thick=alpha.filter(ImageFilter.MinFilter(9))
+    costume=Image.new('L',canvas.size)
+    for landmark in (m['face'],m['belt']):
+        xy=tuple(round((a+b)*density) for a,b in zip(m['origin'],landmark))
+        if thick.getpixel(xy)==255:ImageDraw.floodfill(thick,xy,128)
+    body=thick.point(lambda a:255 if a==128 else 0).filter(ImageFilter.MaxFilter(13))
+    costume.paste(body,(pad,pad))
+    exposed=np.asarray(costume)==0
+    raw[exposed&(along>8)&(along<np.linalg.norm(tip_px-front_px)+5)&(np.abs(across)<(23 if length==244 else 14)),3]=0
     back=(xx-rear_px[0])*u[0]+(yy-rear_px[1])*u[1]
     cross=(xx-rear_px[0])*v[0]+(yy-rear_px[1])*v[1]
     # The ferrule is the only painted item behind the rear grip on this narrow band.
-    raw[(back<-8)&(np.abs(cross)<5),3]=0
+    raw[exposed&(back<-8)&(np.abs(cross)<5),3]=0
     output=Image.fromarray(raw)
     w=round(length*density);weapon=prop.resize((w,max(3,round(w*prop.height/prop.width))),Image.Resampling.LANCZOS)
     # The shaft axis is taken near its straight rear quarter, independent of curved blade form.
@@ -118,12 +136,12 @@ def build():
         width=867 if key.startswith('rear-') else 1080
         master=master.resize((width,round(master.height*width/master.width)),Image.Resampling.LANCZOS)
         ref=base[name][0]
-        for face,belt,seat_x,rear,hand,tip in row:
-            scale=ref['trunk']/math.dist(face,belt)
-            root=(seat_x,belt[1]+24/scale)
+        scale=face_to_boot[name]/(sole_y[key][0]-row[0][0][1])
+        for sole,(face,belt,seat_x,rear,hand,tip) in zip(sole_y[key],row):
+            root=(seat_x,sole-(face_y[name]+face_to_boot[name])/scale)
             single=isolated(master,face)
             im,m,local=tile(single,width,(0,0,*single.size),face,belt,root,scale,ref['head'])
-            m.update(grip=local(hand),contact=local(tip),gear=ref['gear'])
+            m.update(owner=name, study=key, studyScale=round(scale,6), bootY=local((seat_x,sole))[1], grip=local(hand),contact=local(tip),gear=ref['gear'])
             if name in armory:
                 j,length=armory[name];x,y,w,h=gear[j]['crop']
                 im=with_weapon(im,m,local,rear,hand,tip,props.crop((x,y,x+w,y+h)),length)

@@ -18,9 +18,29 @@ const os=require('node:os'),path=require('node:path'),assert=require('node:asser
    }
    const keys=new Set(['horse','hero-cuts','officer-forms','command-seats','officer-faces',...cases.map(([k])=>A.sheet(A.seat(k)))]);
    await Promise.all([...keys].map(async k=>{const im=new Image();im.src='assets/'+k+'.webp';await im.decode();art[k]=im}));
-   for(const hero of K.heroes)A.warmRider(art,hero.id);
    const probe=document.createElement('canvas');probe.width=370;probe.height=286;
    const ctx=probe.getContext('2d',{willReadFrequently:true}),sx=185,sy=173;
+   // Read painted boot pixels at the same depth below the saddle, independent
+   // of weapon bounds, trailing hair or projected face-to-belt distance.
+   const strip=document.createElement('canvas');strip.width=1024;strip.height=16;
+   const sample=strip.getContext('2d',{willReadFrequently:true}),bootSpans={};
+   for(const m of F['hero-cuts']){
+    const [x,y,w,h]=m.crop;
+    const base=Math.round((m.bootY+m.origin[1])*Poses.density);
+    const top=base-12,height=Math.min(base+3,h)-top;
+    sample.clearRect(0,0,strip.width,height);
+    sample.drawImage(art['hero-cuts'],x,y+top,w,height,0,0,w,height);
+    const pixels=sample.getImageData(0,0,w,height),width=pixels.width;
+    let left=width,right=-1;
+    for(let j=0;j<pixels.data.length/4;j++)if(pixels.data[j*4+3]>180){
+     left=Math.min(left,j%width);right=Math.max(right,j%width);
+    }
+    if(right<=left)throw Error(m.study+' near boot absent');
+    (bootSpans[m.study]??=[]).push(right-left+1);
+   }
+   for(const [study,widths] of Object.entries(bootSpans)){
+    if(Math.max(...widths)/Math.min(...widths)>1.12)throw Error(study+' painted boot changes scale: '+widths);
+   }
    function components(){
     const {width:w,height:h}=probe,alpha=ctx.getImageData(0,0,w,h).data;
     const seen=new Uint8Array(w*h),stack=new Int32Array(w*h),sizes=[];
@@ -66,7 +86,7 @@ const os=require('node:os'),path=require('node:path'),assert=require('node:asser
      }
     }
    }
-   return {names,checked,worst,worstCase,breaks,jpg:proof.toDataURL('image/jpeg',.94).split(',')[1]};
+   return {names,checked,bootSpans,worst,worstCase,breaks,jpg:proof.toDataURL('image/jpeg',.94).split(',')[1]};
   });
   const jpg=out.jpg;delete out.jpg;
   if(!process.env.RIDER_QA_ZIP){

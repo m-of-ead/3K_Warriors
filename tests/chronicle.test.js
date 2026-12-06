@@ -11,7 +11,7 @@ function hit(g,damage){
 }
 function wait(g,t){for(let i=0;i<t;i++)K.tick(g);}
 for(const [i,h] of K.heroes.entries())test(h.name+' mounted → armed foot → empty hands → recover own weapon',()=>{
- const g=fixture(i),p=g.p;assert.equal(p.hp,p.max);assert.ok(p.mount&&p.armed);assert.equal(S.plan(p).at(-1).id,S.seat(h.id));
+ const g=fixture(i),p=g.p;assert.equal(p.hp,p.max);assert.ok(p.mount&&p.armed);const rider=S.plan(p).at(-1);assert.equal(F[rider.id][rider.i].owner,h.id);
  const first=Math.floor(p.max*.7);hit(g,p.max-first-1);assert.ok(p.mount&&p.armed);
  hit(g,1);assert.equal(p.mount,0);assert.ok(p.armed);assert.equal(S.plan(p)[0].id,h.id);
  const final=Math.floor(p.max*.25);hit(g,p.hp-final-1);assert.ok(p.armed);hit(g,1);
