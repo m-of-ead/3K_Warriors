@@ -80,6 +80,8 @@ def build():
     trunk0,head0=ref[parent+"-foot"] if id.endswith(("-sig","-seat")) and parent+"-foot" in ref else ref[parent]
     s=math.sqrt(trunk0/length(m)*head0/head)
     if parent==id and i<4:s=(targets[id]-[0,2,0,2][i])/(floor-hy)
+    if id=='zhao-seat':
+     s=min(s*1.105,head0*1.095/head,trunk0*1.095/length(m));root+=14/s;floor+=3/s
     if parent==id and i==10:root=(bx+hx)/2-7
     meta={'face':[(hx-root)*s,(hy-floor)*s],'belt':[(bx-root)*s,(by-floor)*s],'trunk':length(m)*s,'head':head*s,'gear':gear*s,'front':(w-root)*s}
    src=p.size

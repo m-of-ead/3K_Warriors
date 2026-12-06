@@ -1,5 +1,5 @@
 {
-  "zip": "9983cca5c5b438a05cef9b1ccd5700b4375e5163b75007b5bf477741a0ebcfec",
+  "zip": "d849dd35b8b55a5c02135e5733a760c867a39ecc576bfa29e3d6528c3527d36d",
   "units": "game px, hand-marked projected body landmarks",
   "actors": {
     "guan": {
@@ -59,8 +59,8 @@
       "head": 19.38158708734042,
       "trunk": 55.229638770685526,
       "maxHeadDelta": {
-        "pose": "zhang-sig / 4",
-        "percent": 5.048
+        "pose": "zhang-seat / 1",
+        "percent": -9.429
       },
       "maxTrunkDelta": {
         "pose": "zhang-sig / 3",
@@ -135,16 +135,16 @@
       "atlases": [
         "guard"
       ],
-      "faceHeight": 129,
-      "head": 18.14,
-      "trunk": 51.39,
+      "faceHeight": 136,
+      "head": 19.12,
+      "trunk": 54.18,
       "maxHeadDelta": {
         "pose": "guard / 6",
-        "percent": -3.749
+        "percent": -3.713
       },
       "maxTrunkDelta": {
         "pose": "guard / 2",
-        "percent": 7.083
+        "percent": 7.161
       }
     },
     "archer": {
@@ -153,16 +153,16 @@
       "atlases": [
         "archer"
       ],
-      "faceHeight": 129,
-      "head": 18.43,
-      "trunk": 56.23,
+      "faceHeight": 136,
+      "head": 19.43,
+      "trunk": 59.28,
       "maxHeadDelta": {
         "pose": "archer / 11",
-        "percent": 6.945
+        "percent": 6.948
       },
       "maxTrunkDelta": {
         "pose": "archer / 11",
-        "percent": -6.509
+        "percent": -6.511
       }
     },
     "elite": {
@@ -171,23 +171,24 @@
       "atlases": [
         "elite"
       ],
-      "faceHeight": 134,
-      "head": 18.84,
-      "trunk": 52.72,
+      "faceHeight": 139,
+      "head": 19.55,
+      "trunk": 54.69,
       "maxHeadDelta": {
         "pose": "elite / 12",
-        "percent": 4.459
+        "percent": 4.399
       },
       "maxTrunkDelta": {
         "pose": "elite / 7",
-        "percent": 4.458
+        "percent": 4.462
       }
     },
     "boss": {
       "name": "吕布",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "boss"
+        "boss",
+        "boss-seat"
       ],
       "faceHeight": 149,
       "head": 19.87,
@@ -197,15 +198,16 @@
         "percent": 4.328
       },
       "maxTrunkDelta": {
-        "pose": "boss / 2",
+        "pose": "boss-seat / 2",
         "percent": -5.147
       }
     },
     "warden": {
       "name": "许褚",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "warden"
+        "warden",
+        "warden-seat"
       ],
       "faceHeight": 148,
       "head": 21.14,
@@ -215,15 +217,16 @@
         "percent": -3.217
       },
       "maxTrunkDelta": {
-        "pose": "warden / 6",
+        "pose": "warden-seat / 4",
         "percent": 3.356
       }
     },
     "admiral": {
       "name": "曹操",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "admiral"
+        "admiral",
+        "admiral-seat"
       ],
       "faceHeight": 133,
       "head": 21,
@@ -239,9 +242,10 @@
     },
     "yuan": {
       "name": "夏侯渊",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "yuan"
+        "yuan",
+        "yuan-seat"
       ],
       "faceHeight": 144,
       "head": 20,
@@ -256,20 +260,20 @@
     },
     "li": {
       "name": "李典",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "li"
+        "li",
+        "li-seat"
       ],
       "faceHeight": 136,
-      "head": 17,
-      "trunk": 49.11,
+      "head": 16.845425301988843,
+      "trunk": 46.15185014243519,
       "maxHeadDelta": {
-        "pose": "li / 11",
-        "percent": -3.882
+        "percent": 0
       },
       "maxTrunkDelta": {
-        "pose": "li / 3",
-        "percent": 4.602
+        "pose": "li / 4",
+        "percent": 5.516
       }
     },
     "dun": {
@@ -293,27 +297,29 @@
     },
     "ren": {
       "name": "曹仁",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "ren"
+        "ren",
+        "ren-seat"
       ],
       "faceHeight": 129,
       "head": 21.15,
       "trunk": 55.15,
       "maxHeadDelta": {
-        "pose": "ren / 7",
+        "pose": "ren-seat / 5",
         "percent": 4.113
       },
       "maxTrunkDelta": {
-        "pose": "ren / 2",
+        "pose": "ren-seat / 2",
         "percent": -8.141
       }
     },
     "dao": {
       "name": "淳于导",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "dao"
+        "dao",
+        "dao-seat"
       ],
       "faceHeight": 139,
       "head": 17.38,
@@ -329,27 +335,28 @@
     },
     "jie": {
       "name": "夏侯杰",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "jie"
+        "jie",
+        "jie-seat"
       ],
       "faceHeight": 139,
-      "head": 16.49,
-      "trunk": 54.39,
+      "head": 16.64583206461601,
+      "trunk": 45.605019355112354,
       "maxHeadDelta": {
-        "pose": "jie / 5",
-        "percent": 4.791
+        "percent": 0
       },
       "maxTrunkDelta": {
-        "pose": "jie / 5",
-        "percent": -4.541
+        "pose": "jie / 4",
+        "percent": 6.841
       }
     },
     "yan": {
       "name": "晏明",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "yan"
+        "yan",
+        "yan-seat"
       ],
       "faceHeight": 139,
       "head": 19.55,
@@ -359,15 +366,16 @@
         "percent": 6.394
       },
       "maxTrunkDelta": {
-        "pose": "yan / 5",
+        "pose": "yan-seat / 3",
         "percent": -6.019
       }
     },
     "liao": {
       "name": "张辽",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "liao"
+        "liao",
+        "liao-seat"
       ],
       "faceHeight": 138,
       "head": 17.81,
@@ -406,16 +414,16 @@
       "atlases": [
         "levy"
       ],
-      "faceHeight": 129,
-      "head": 18.43,
-      "trunk": 50.89,
+      "faceHeight": 136,
+      "head": 19.43,
+      "trunk": 53.65,
       "maxHeadDelta": {
         "pose": "levy / 9",
-        "percent": -4.395
+        "percent": -4.375
       },
       "maxTrunkDelta": {
         "pose": "levy / 9",
-        "percent": 4.579
+        "percent": 4.585
       }
     },
     "retainer": {
@@ -424,16 +432,16 @@
       "atlases": [
         "retainer"
       ],
-      "faceHeight": 132,
-      "head": 18.86,
-      "trunk": 53.42,
+      "faceHeight": 137,
+      "head": 19.57,
+      "trunk": 55.44,
       "maxHeadDelta": {
         "pose": "retainer / 9",
-        "percent": 4.189
+        "percent": 4.19
       },
       "maxTrunkDelta": {
         "pose": "retainer / 4",
-        "percent": -5.635
+        "percent": -5.574
       }
     },
     "chun": {
@@ -475,9 +483,10 @@
     },
     "pin": {
       "name": "文聘",
-      "poses": 12,
+      "poses": 18,
       "atlases": [
-        "pin"
+        "pin",
+        "pin-seat"
       ],
       "faceHeight": 137,
       "head": 19.89,
@@ -498,5 +507,11 @@
     "standingWithers": 146.11,
     "standingSaddle": 138.71
   },
-  "poses": 500
+  "charger": {
+    "poses": 8,
+    "barrel": 129,
+    "standingWithers": 169.85,
+    "standingSaddle": 154.91
+  },
+  "poses": 574
 }

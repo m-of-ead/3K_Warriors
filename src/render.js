@@ -3,11 +3,16 @@ const art={},cream='#fff1ce',gold='#f1c479',canvas=document.querySelector('#scre
 async function load(hero,stage,equipment=!!K.stages[stage].scene){
  const id=K.heroes[hero].id,s=K.stages[stage];
  let names=[StageArt.foot(id,stage>=3&&!equipment),id+'-sig',StageArt.seat(id),'horse',s.battleScene||'scene'+stage,s.battleScene==='scene-zhuo'?'ground-zhuo':'ground'+s.biome,'scenery-mid','scenery-near','elite','guard','archer','levy','retainer','flight-arrow','waymarks',...s.extras,...s.chiefs,'props'];
+ if(hero===2)names.push('charger');
  if(s.battleScene==='scene-zhuo')names.push('village-props');
  if(equipment)names.push('armaments',StageArt.bare(id));
  if(!hero&&(stage<3||equipment))names.push('guan-detail');
- for(let id of [...s.chiefs,...s.extras])if(['dun','huangxu','chun'].includes(id))names.push(StageArt.seat(id));
- await Promise.all(names.map(id=>art[id]?Promise.resolve():new Promise((ok,no)=>{let im=new Image();im.onload=()=>{art[id]=id.startsWith("ground")?feather(im):im;ok()};im.onerror=()=>no(Error(id));im.src='assets/'+id+'.webp'})));
+ for(const key of [...s.chiefs,...s.extras,...(s.event==='convoy'?['elite']:[])]){
+  if(key==='en')continue;
+  let look=StageArt.officerLook(key);names.push(look,StageArt.sheet(StageArt.seat(look)));
+ }
+ names=[...new Set(names)];
+ await Promise.all(names.map(id=>art[id]?Promise.resolve():new Promise((ok,no)=>{let im=new Image();im.onload=()=>{art[id]=id.startsWith("ground")?feather(im):im;ok()};im.onerror=()=>no(Error(id));im.src='assets/'+id.replace('scene-scroll-','chronicle-')+'.webp'})));
  for(let id in art)if(!names.includes(id))delete art[id];
 }
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
@@ -37,14 +42,14 @@ function actor(g,o){
  if(p){c.strokeStyle='#ffe5a17d';c.lineWidth=1.5;c.beginPath();c.ellipse(x,o.y,33,6,0,0,Math.PI*2);c.stroke();}
  if(p&&o.inv&&Math.floor(g.t/5)%2)c.globalAlpha=.94;
  StageArt.paint(c,art,parts,x,y,o.face);
- if(StageArt.aiming(o)&&a.t<=a.startup){let v=StageArt.nock(o);drawArrow(v.x-g.cam,v.y,o.face,v.length,v.slope);}
+ if(StageArt.aiming(o)&&a.t<=a.startup){let v=StageArt.nock(o);drawArrow(v.x-g.cam,v.y,v.dir,v.length,v.slope);}
  if(o.command&&Duel.exposed(o))text('隙',x,y+faceY,14,gold,'center');
  c.restore();
  if(p&&g.t<120)text('1P ▾',x,y+faceY,13,gold,'center');
  if(!p&&o.hp&&o.hp<o.max){rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');}
 }
 function prop(g,o){let x=StageArt.project(o.x,g.cam);if(x< -140||x>1100)return;
- if(o.id==='horse'){shadow(x,o.y,94,10);StageArt.paint(c,art,StageArt.mounted(0),x,o.y,o.face||1);
+ if(o.id==='horse'){shadow(x,o.y,94,10);StageArt.paint(c,art,StageArt.mounted(0,null,0,0,"rider",o.horseType||"horse"),x,o.y,o.face||1);
  if(Math.abs(g.p.x-o.x)<75&&!g.p.mount)text(g.p.equipment&&(!g.p.armed||g.p.hp<=g.p.max*K.equipmentRules.unseat)?'伤重难骑':'A · 上马',x,o.y-165,12,gold,'center');return;}
  if(o.id==='torch'){shadow(x,o.y,18,4);rect(x-4,o.y-45,8,45,'#542916');flame(x,o.y-38,34,g.t);if(g.zone===g.last)text('伏火',x,o.y-85,14,gold,'center');return;}
  if(o.hidden){text('✧',x,o.y-4,14,gold);return;}
@@ -94,19 +99,33 @@ function village(g,plane){
   c.drawImage(art['village-props'],...r,x,y-h,w,h);
  }
 }
+// A handscroll is one continuous painted landscape. Travel reveals its local
+// viewpoints in order. Only the unmarked earth texture repeats beneath the actors.
+function landscape(g,id){
+ const im=art[id],strip=id.startsWith('scene-scroll-'),aspect=im.width/im.height;
+ const height=strip?Math.max(314,1390/aspect):Math.max(486,1260/aspect),width=height*aspect;
+ const progress=Math.max(0,Math.min(1,g.cam/Math.max(1,g.endX)));
+ const x=-5-Math.max(0,width-970)*progress;
+ c.drawImage(im,x,strip?-3:-6,width,height);
+}
 function field(g){
  if(K.stages[g.stage].battleScene==='scene-zhuo'){
-  tile(g,'scene-zhuo','far',-6,1080,486);
+  landscape(g,'scene-zhuo');
   tile(g,'ground-zhuo','ground',252,1160,236);
   village(g,'mid');return;
  }
- tile(g,K.stages[g.stage].battleScene||'scene'+g.stage,'far',-6,1165,492);
- rect(-8,-6,980,492,['rgba(194,161,123,.18)','rgba(145,164,180,.19)','rgba(157,111,88,.15)'][K.stages[g.stage].biome]);
- scenery(g,'mid',[3,7,11].includes(g.stage)?[[1,970,295,230]]:middle);
- const ids=K.stages[g.stage].marks||[[0,1,0],[3,5,4],[6,7,3],[0,4,0],[1,4,1],[2,1,2],[3,5,3],[4,0,4],[5,3,5],[6,3,6],[7,6,7],[8,4,8]][g.stage];
- for(let i=0;i<3;i++){
-  let x=StageArt.project(1040+i*760,g.cam,'mid'),r=Poses.frames.waymarks[ids[i]].crop,w=385,h=w*r[3]/r[2];
-  if(x>970||x+w<0)continue;c.save();c.globalAlpha=.9;c.drawImage(art.waymarks,...r,x,292-h,w,h);c.restore();
+ const stage=K.stages[g.stage],scene=stage.battleScene||'scene'+g.stage;
+ landscape(g,scene);
+ rect(-8,-6,980,492,['rgba(194,161,123,.10)','rgba(145,164,180,.11)','rgba(157,111,88,.10)'][stage.biome]);
+ // Architecture is painted into the scroll at its own depth. Overlay only
+ // scenery that belongs to this terrain and has a separate ground contact.
+ const river=['scene1','scene6','scene7','scene8','scene-scroll-2','scene-scroll-5'].includes(scene);
+ const mountain=['scene3','scene11','scene-scroll-9','scene-scroll-11'].includes(scene);
+ const decor=river?[4,3]:mountain?[8,0]:['scene2','scene9','scene10'].includes(scene)?[6,7]:[];
+ for(let i=0;i<decor.length;i++){
+  const x=StageArt.project(620+i*1180,g.cam,'mid'),r=Poses.frames.waymarks[decor[i]].crop;
+  const w=[210,260][i],h=w*r[3]/r[2],foot=[280,288][i];
+  if(x<970&&x+w>0)c.drawImage(art.waymarks,...r,x,foot-h,w,h);
  }
  tile(g,'ground'+K.stages[g.stage].biome,'ground',254,2220,236);
  rect(-8,-6,980,492,'rgba(32,27,19,.14)');

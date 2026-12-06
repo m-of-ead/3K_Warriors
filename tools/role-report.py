@@ -15,6 +15,7 @@ for k,cn,*_ in rows:
  if k.endswith('-sig'):extra[k]=['起手','发力','出击','随势','收势','归位']
  if k.endswith('-seat'):extra[k]=extra['rider']
 images={k:Image.open('assets/'+k+'.webp').convert('RGBA') for k in names}
+images['charger']=Image.open('assets/charger.webp').convert('RGBA')
 size=.78
 def paint(canvas,k,j,x,y):
  v=F[k][j];a,b,w,h=v['crop'];im=images[k].crop((a,b,a+w,b+h));im=im.resize((round(w/rho*size),round(h/rho*size)),Image.Resampling.LANCZOS)
@@ -37,7 +38,7 @@ for k,cn in names.items():
   draw.line((xx+2,y,xx+W-2,y),fill='#e69378');draw.line((x,yy+10,x,y+5),fill='#716e66')
   draw.text((xx+8,yy+8),str(i+1).zfill(2),fill='#f1dfad')
   if (k=='rider' or k.endswith('-seat')):
-   j=7 if i==5 else 1 if i==1 else 0;paint_far(sheet,k,i,x,y+F['horse'][j]['seat'][1]*size);paint(sheet,'horse',j,x,y);y+=F['horse'][j]['seat'][1]*size
+   j=7 if i==5 else 1 if i==1 else 0;horse='charger' if k=='zhang-seat' else 'horse';paint_far(sheet,k,i,x,y+F[horse][j]['seat'][1]*size);paint(sheet,horse,j,x,y);y+=F[horse][j]['seat'][1]*size
   paint(sheet,k,i,x,y)
   vals=[i+1,extra.get(k,labels)[i]]
   if k=='horse':vals+=[v['barrel'],round(-v['seat'][1],1)]
@@ -56,6 +57,6 @@ for j,k in enumerate(ids):
  paint(sheet,a,0,74,y)
  for h,x in enumerate([248,429,601]):paint(sheet,k+'-sig',h*2,x,y)
  seat='rider' if j==0 else k+'-seat'
- paint_far(sheet,seat,0,820,y+F['horse'][0]['seat'][1]*size);paint(sheet,'horse',0,820,y);paint(sheet,seat,0,820,y+F['horse'][0]['seat'][1]*size)
+ horse='charger' if k=='zhang' else 'horse';paint_far(sheet,seat,0,820,y+F[horse][0]['seat'][1]*size);paint(sheet,horse,0,820,y);paint(sheet,seat,0,820,y+F[horse][0]['seat'][1]*size)
  ImageDraw.Draw(sheet).line((0,y,1050,y),fill='#9c5644')
 sheet.save(out/'signatures.jpg',quality=91)

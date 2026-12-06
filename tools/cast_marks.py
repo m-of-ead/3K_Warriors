@@ -2,7 +2,7 @@
 sources={k:k+'-adult-body' for k in ['archer','guard','elite','warden','yan','zhang','zhang-foot','boss']}
 sources.update({'zhao':'zhao-lance-body','zhao-foot':'zhao-hilt-body','zhao-sig':'zhao-hilt-six','zhao-seat':'zhao-unified-seat','huang':'huang-final-body','huang-seat':'huang-unified-seat','huang-sig':'huang-unified-six','pin':'pin-clear-body','chun-seat':'chun-riding-seat'})
 sources.update({k:k+'-body' for k in ['en','levy','retainer','chun']})
-targets={'zhao':146,'zhao-foot':146,'huang':139,'guard':129,'archer':129,'elite':134,'zhang-foot':136,'zhang':136,'boss':149,'warden':148,'yan':139,'levy':129,'retainer':132,'chun':136,'en':132,'pin':137,'li':136,'jie':139,'dao':139,'liao':138}
+targets={'zhao':146,'zhao-foot':146,'huang':139,'guard':136,'archer':136,'elite':139,'zhang-foot':136,'zhang':136,'boss':149,'warden':148,'yan':139,'levy':136,'retainer':137,'chun':136,'en':132,'pin':137,'li':136,'jie':139,'dao':139,'liao':138}
 marks={}
 swap=['zhao','zhao-foot','guard','elite','warden','archer','zhang','zhang-foot','boss','yan','levy','retainer']
 def m(k,s):marks[k]=[list(map(float,row.split())) for row in s.split(',')]

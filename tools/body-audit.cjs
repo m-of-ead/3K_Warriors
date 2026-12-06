@@ -2,7 +2,8 @@
 const fs=require('node:fs'), F=require('../src/poses').frames, S=require('../src/staging');
 const report={zip:require('../dist/inventory.json').sha256,units:'game px, hand-marked projected body landmarks',actors:{},horse:{}};
 const source=id=>id==='rider'?'guan':id.split('-')[0];
-for(const [id,name] of [...S.cast,['guan-detail','关羽补充动作']]){
+const officers=Object.keys(F).filter(id=>S.sheet(id)==='command-seats').map(id=>[id,S.cast.find(r=>r[0]===source(id))[1]+'骑战']);
+for(const [id,name] of [...S.cast,...officers,['guan-detail','关羽补充动作']]){
  if(!F[id][0].trunk)continue;
  const base=source(id),ref=F[base][0];
  const actor=report.actors[base]??={name:S.cast.find(row=>row[0]===base)[1],poses:0,atlases:[],faceHeight:-ref.face[1],head:ref.head,trunk:ref.trunk,maxHeadDelta:{percent:0},maxTrunkDelta:{percent:0}};
@@ -15,6 +16,7 @@ for(const [id,name] of [...S.cast,['guan-detail','关羽补充动作']]){
 }
 const horse=F.horse;
 report.horse={poses:horse.length,barrel:horse[0].barrel,standingWithers:-horse[0].withers[1],standingSaddle:-horse[0].seat[1]};
-report.poses=Object.values(report.actors).reduce((n,a)=>n+a.poses,horse.length);
+report.charger={poses:F.charger.length,barrel:F.charger[0].barrel,standingWithers:-F.charger[0].withers[1],standingSaddle:-F.charger[0].seat[1]};
+report.poses=Object.values(report.actors).reduce((n,a)=>n+a.poses,horse.length+F.charger.length);
 fs.writeFileSync('docs/qa/body-audit.json',JSON.stringify(report,null,2)+'\n');
 console.log(Object.keys(report.actors).length,'characters;',report.poses,'poses including horse');

@@ -15,15 +15,51 @@ $$('[data-who]').forEach(b=>b.onclick=()=>{selected=b.dataset.who+'-sig';$('#ref
 gallery.insertAdjacentHTML('beforeend','<details id="census"><summary>全员同尺　/　武将、主将与兵卒</summary><p>脚线到脸中心为面高，单位为游戏像素。长柄超出画幅时，可点开全图。</p><div class="all-people"></div></details>');
 let started=false;
 $('#census').ontoggle=async()=>{if(!$('#census').open||started)return;started=true;
- for(let [key,n,role] of rows.filter(r=>['武将','主将','敌兵','前锋'].includes(r[2]))){
-  let id=StageArt.foot(key,true),b=document.createElement('button'),v=Poses.frames[id][0];
-  b.innerHTML='<canvas width="260" height="205"></canvas><b>'+n+'</b><small>'+role+' · '+Math.round(-v.face[1])+' px</small>';
+ for(let [key,n,role] of K.lineup()){
+  let id=key,b=document.createElement('button'),v=Poses.frames[id][0];
+  b.innerHTML='<canvas width="260" height="205"></canvas><b>'+n+'</b><small>'+role+' · 面高 '+Math.round(-v.face[1])+' / 头高 '+v.head.toFixed(1)+' px</small>';
   b.onclick=()=>{selected=id;$('#ref').value='guan-foot';open.click()};$('.all-people').append(b);
   let im=new Image();im.src='assets/'+id+'.webp';await im.decode();
   StageArt.paint(b.firstChild.getContext('2d'),{[id]:im},[StageArt.part(id,0)],111,202);
  }
  $('#census').dataset.ready='yes';
 };
+const cavalry=document.createElement('details');cavalry.id='cavalry';
+cavalry.innerHTML='<summary>骑将同尺　/　六将与敌军主将</summary><label>骑姿 <select></select></label><div class="mounted-grid"></div>';
+gallery.append(cavalry);
+const ridingPoses=['驻马','行进','蓄势','骑击','收势','扬蹄','斜击步兵','回身击步兵','回身击骑将'];
+const poseMenu=cavalry.querySelector('select');
+for(const [i,label] of ridingPoses.entries())poseMenu.add(new Option(label,i));
+const riders=rows.filter(([id])=>!!Poses.frames[StageArt.seat(id)]);
+const saddleImages={};
+let loaded;
+async function drawCavalry(){
+ if(!loaded){
+  const ids=new Set(['horse','charger','guard',...riders.map(([id])=>StageArt.sheet(StageArt.seat(id)))]);
+  loaded=Promise.all([...ids].map(async id=>{const im=new Image();im.src='assets/'+id+'.webp';await im.decode();saddleImages[id]=im;}));
+ }
+ try{await loaded;}catch{loaded=null;cavalry.dataset.ready='error';return;}
+ const grid=cavalry.querySelector('.mounted-grid'),choice=Number(poseMenu.value);
+ grid.replaceChildren();
+ for(const [id,name] of riders){
+  const cell=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
+  canvas.width=510;canvas.height=272;caption.textContent=name;cell.append(canvas,caption);grid.append(cell);
+  const c=canvas.getContext('2d'),pose=choice<6?choice:3,h=pose===1?1:pose===5?7:0;
+  const parts=StageArt.mounted(h,pose,0,0,StageArt.seat(id));
+  if(choice>=6){
+   const actor={id,hp:100,x:0,y:0,face:1,mount:650},a={type:'normal',startup:6,active:8,recovery:9,t:8,missile:id==='huang'};
+   a.aim=StageArt.mountedAim(actor,a,{x:choice===6?155:-155,y:0,mount:choice===8},choice!==6);
+   parts[1].joint=StageArt.plan({...actor,attack:a})[1].joint;
+  }
+  c.fillStyle='#393631';c.fillRect(0,0,510,272);c.fillStyle='#957e61';c.fillRect(0,248,510,1);
+  c.translate(236,248);c.scale(.78,.78);
+  StageArt.paint(c,saddleImages,[StageArt.part('guard',0)],-231,0,1);
+  StageArt.paint(c,saddleImages,parts,0,0,1);
+ }
+ cavalry.dataset.ready='yes';
+}
+cavalry.ontoggle=()=>{if(cavalry.open)drawCavalry()};poseMenu.onchange=drawCavalry;
+if(new URLSearchParams(location.search).has('cavalry')){show('roster');cavalry.open=true;requestAnimationFrame(()=>cavalry.scrollIntoView());}
 function stop(){clearInterval(timer);timer=null;$('#cycle').textContent='连播';$('#cycle').setAttribute('aria-pressed','false')}
 function leave(){stop();gen++;gallery.hidden=true;pane.hidden=true;grid.hidden=false;gallery.hidden=false;open.hidden=false;images={}}
 open.onclick=()=>{gallery.hidden=true;pane.hidden=false;grid.hidden=true;open.hidden=true;choose(selected);$('#studio-close').focus()};
@@ -55,7 +91,7 @@ async function choose(key){
  stop();let token=++gen;selected=key;frames=[];$('#pose-buttons').replaceChildren();
  $('#studio').setAttribute('aria-busy','true');$('#metrics').textContent='载入中…';
  let ids=[selected];if(selected==='guan')ids.push('guan-detail');
- try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(StageArt.seated(selected)?['horse']:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
+ try{let next={};await Promise.all([...ids,...($('#ref').value&&$('#ref').value!==selected?[$('#ref').value]:[]),...(StageArt.seated(selected)?[StageArt.steed(selected)]:[])].map(id=>new Promise((ok,no)=>{let im=new Image;im.onload=()=>{next[id]=im;ok()};im.onerror=no;im.src='assets/'+id+'.webp'})));if(token!==gen)return;images=next;
  let [,name,group,gear]=rows.find(a=>a[0]===key);$('#model-name').textContent=name+' · '+gear;$('#class-name').textContent=group+'　/　'+key.toUpperCase();$$('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===key));
  for(let id of ids)for(let j=0;j<Poses.frames[id].length;j++){let index=frames.length;frames.push([id,j]);let b=document.createElement('button');b.textContent=StageArt.name(id,j);b.onclick=()=>{stop();draw(index)};$('#pose-buttons').append(b)}
  draw(0);

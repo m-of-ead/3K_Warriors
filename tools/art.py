@@ -27,3 +27,8 @@ import unarmed_art
 
 from village_cavalry_art import build as pack_village_and_cavalry
 pack_village_and_cavalry()
+from cavalry_art import build as pack_officers
+pack_officers()
+
+from scroll_art import build as pack_scrolls
+pack_scrolls()

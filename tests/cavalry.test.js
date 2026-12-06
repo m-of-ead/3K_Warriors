@@ -1,0 +1,42 @@
+const test=require('node:test'),assert=require('node:assert/strict'),K=require('../src/engine'),S=require('../src/staging'),F=require('../src/poses').frames;
+function encounter(hero,dir,mounted,back){
+ const g=K.create(hero,12),p=g.p;
+ p.x=465;p.face=dir;g.items=[];const e=g.enemies[0];
+ Object.assign(e,{id:mounted?'dun':'guard',mount:mounted?650:0,stun:300,x:p.x+(back?-dir:dir)*(hero===3?215:83),y:p.y,hp:100,max:100});
+ g.enemies=[e];return g;
+}
+for(const dir of [-1,1])for(const saddle of [0,650])for(let h=0;h<6;h++){
+ test(K.heroes[h].name+' reverse strike '+dir+' target saddle '+saddle,()=>{
+  const g=encounter(h,dir,saddle,true),p=g.p,e=g.enemies[0];
+  for(let i=0;i<4;i++)K.tick(g,{x:dir});
+  K.tick(g,{x:-dir});K.tick(g,{x:-dir,a:true});
+  const a=p.attack;assert.equal(a.aim.back,true);assert.equal(a.aim.dir,-dir);assert.equal(a.aim.level,!!saddle);
+  while(a.t<a.startup&&p.attack)K.tick(g,{x:-dir});
+  const [horse,rider]=S.plan(p);assert.equal(p.face,dir);assert.equal(horse.joint,undefined);
+  assert.equal(rider.joint.turn,-1);assert.equal(rider.joint.pitch===0,!!saddle);
+  assert.ok(!K.touches(p,{x:p.x+dir*60,y:p.y,mount:saddle},a));
+  for(let n=0;n<70&&e.hp===100;n++)K.tick(g);
+  assert.ok(e.hp<100);assert.equal(p.face,dir);
+ });
+}
+test('ordinary reverse hold turns and attack from a standstill follows chosen facing',()=>{
+ const g=encounter(1,1,0,false);K.tick(g,{x:1});
+ for(let i=0;i<12;i++)K.tick(g,{x:-1});
+ assert.equal(g.p.face,-1);K.tick(g,{a:true});assert.equal(g.p.attack.aim.back,false);
+ const fresh=encounter(1,1,0,false);K.tick(fresh,{x:-1,a:true});assert.equal(fresh.p.face,-1);assert.equal(fresh.p.attack.aim.dir,-1);
+});
+test('all campaign chiefs enter mounted and retain armour after being unseated',()=>{
+ for(let stage=0;stage<K.stages.length;stage++){
+  const g=K.create(0,stage),s=K.stages[stage];g.zone=g.last-1;g.enemies=[];g.locked=false;
+  g.p.x=g.endX+290;K.tick(g);const e=g.enemies.find(e=>e.big);
+  assert.ok(e?.mount,s.name);const [horse,rider]=S.plan(e);
+  assert.equal(horse.id,'horse');assert.ok(F[rider.id][3].crop);
+  e.mount=0;assert.equal(rider.id,S.seat(S.plan(e)[0].id));assert.ok(!g.enemies.filter(o=>!o.command&&!o.big).some(o=>o.mount));
+ }
+});
+test('charger anatomy holds across eight poses and stays with dismounted horse',()=>{
+ for(const m of F.charger)assert.ok(Math.abs(Math.hypot(m.croup[0]-m.withers[0],m.croup[1]-m.withers[1])-129)<.02);
+ const g=K.create(2,12);K.tick(g,{y:1,b:true});const dropped=g.items.find(o=>o.fromPlayer);
+ assert.equal(dropped.horseType,'charger');for(let i=0;i<60;i++)K.tick(g);K.tick(g,{a:true});
+ assert.equal(S.plan(g.p)[0].id,'charger');
+});

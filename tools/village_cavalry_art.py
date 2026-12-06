@@ -110,6 +110,9 @@ def actors(model,source,marks,weapon):
         floor=box[3]/k;trunk=math.hypot(fx-bx,fy-by)
         scale=136/(floor-fy) if not mounted and i<4 else math.sqrt(56.8/trunk*19.6/head)
         root,base=SADDLE[i] if mounted else (bx,floor)
+        if mounted:
+            scale*=.93
+            base-=11  # seat under the pelvis, above the hanging skirts
         pixel=scale*D
         body=patch.resize(tuple(max(1,round(v/k*pixel)) for v in patch.size),F)
         grips=[((a-left)*pixel,(b-top)*pixel) for a,b in [(rx,ry),(gx,gy)]]
@@ -143,16 +146,16 @@ def actors(model,source,marks,weapon):
 
 def pack_expressions():
     # Two expressions per character from paired portraits, indexed in engine order.
-    cell=352
+    cell=300
     sheet=Image.new('RGB',(6*cell,2*cell))
     for group,columns in enumerate([[0,2,1],[3,5,4]]):
-        src=Image.open('art/select-expression-'+str(group)+'.webp')
+        src=Image.open('art/select-bust-'+str(group)+'.webp')
         for row in range(2):
             for col,hero in enumerate(columns):
                 x=round(col*src.width/3);y=round(row*src.height/2)
                 box=(x+3,y+3,round((col+1)*src.width/3)-3,round((row+1)*src.height/2)-3)
                 sheet.paste(src.crop(box).resize((cell,cell),F),(hero*cell,row*cell))
-    sheet.save('assets/select-expressions.webp',quality=89,method=6)
+    sheet.save('assets/select-expressions.webp',quality=84,method=6)
 
 def build():
     pack_expressions()

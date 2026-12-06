@@ -1,6 +1,10 @@
 # 角色定稿与动作检查
 
-[原作角色与本作缺项](original-cast.md)。九关名册见[逐人档案](profiles.md)，包含五名武将、十一名主将、三名前锋与五类兵卒。[当期全员比例及装备](census.md)。比例和服装见[现代美术规范](../modern-art-direction.md)，关卡配对见[原版规范](../original-game-specification.md)。[五将同尺](../qa/lineup.jpg) · [招式与骑乘](signatures.jpg) · [全部 416 个姿势](frames.md)。下表主将配对对应三章别传。尺度以角色本身为准，兵器、头饰与披风不计入身高。标定值使用游戏坐标，不能解读为历史人物身高。
+[原作角色与本作缺项](original-cast.md)。九关名册见[逐人档案](profiles.md)，包含五名武将、十一名主将、三名前锋与五类兵卒。[当期全员比例及装备](census.md)。比例和服装见[现代美术规范](../modern-art-direction.md)，关卡配对见[原版规范](../original-game-specification.md)。[五将同尺](../qa/lineup.jpg) · [招式与骑乘](signatures.jpg) · [逐姿势尺寸表](frames.md)。下表主将配对对应三章别传。尺度以角色本身为准，兵器、头饰与披风不计入身高。标定值使用游戏坐标，不能解读为历史人物身高。
+
+[35 个出场身份同尺图](../qa/cast-at-scale.jpg)覆盖 26 种人物造型，另列八名关卡主将及截粮先锋使用的甲装。刀兵、弓手和郡兵面高均为 136 游戏像素，盾卫 137，精兵 139。六名玩家武将为 135–152。各行按足底对齐，人物、兵器和马匹保持战场倍率。
+
+[六将六种骑姿](../qa/saddles-heroes.jpg) · [十四名敌将六种骑姿](../qa/saddles-commanders.jpg) · [回马枪实战取帧](../qa/return-strike.jpg)
 
 | 身份 | 名称 | 识别特征 | 主要动作与美术重点 |
 |---|---|---|---|
