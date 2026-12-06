@@ -2,7 +2,7 @@
 
 原创中文横版街机战役，独立实现，开发中。五将可从博望坡打到华容道，九关原型支持逐关选玩。虎牢关起的三章保留为别传，两条路线各有存档。尚未达到原作保真与正式发行门槛。与 Capcom 无关联。
 
-[街机点将](docs/qa/fighters.jpg) · [全员同尺](docs/roles/census.md) · [新版关卡与主将](docs/march.md) · [离弦实拍](docs/qa/flight.jpg) · [五将同尺](docs/qa/lineup.jpg) · [五将招式录像](docs/qa/signatures.webm) · [原版规范](docs/original-game-specification.md) · [现代美术规范](docs/modern-art-direction.md) · [角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
+[街机点将](docs/qa/fighters.jpg) · [原街机人物对照与缺项](docs/roles/original-cast.md) · [全员同尺](docs/roles/census.md) · [新版关卡与主将](docs/march.md) · [离弦实拍](docs/qa/flight.jpg) · [五将同尺](docs/qa/lineup.jpg) · [五将招式录像](docs/qa/signatures.webm) · [原版规范](docs/original-game-specification.md) · [现代美术规范](docs/modern-art-direction.md) · [角色名册](docs/roles/README.md) · [逐姿势检查](docs/roles/frames.md) · [前后对照](docs/roles/motion.webm)
 
 [下载静态开发包](dist/3K-Warriors.zip) · [验收记录](docs/qa/README.md) · [研究证据](docs/research/README.md) · [机制和参数](docs/design.md)
 

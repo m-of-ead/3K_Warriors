@@ -1,7 +1,7 @@
 {
-  "sha256": "09f021b9d55e3da56da17a9ac9a86d399c4d8f08392799363af091618ed0275c",
-  "compressed": 15661566,
-  "expanded": 15768783,
+  "sha256": "555885da826c689258ee1affa62b353e94e36823aa772454b900545443b7e874",
+  "compressed": 15575072,
+  "expanded": 15683415,
   "files": {
     "ASSETS.txt": {
       "size": 647,
@@ -44,8 +44,8 @@
       "sha256": "03ad040b7f442e0ee10b3244eadcf494d26ea875dba17e7ab86a7f306f7a4e04"
     },
     "assets/elite.webp": {
-      "size": 215400,
-      "sha256": "f87f82e99de1f470879b628952f1330cbe4f3b7b11ce78556b7fb6f566678120"
+      "size": 199962,
+      "sha256": "668065b0cf098f1507d99a134270b9fc9082251f2a0cd4e2269756ef7ffb0ebc"
     },
     "assets/en.webp": {
       "size": 213432,
@@ -232,8 +232,8 @@
       "sha256": "5e70d8aeeef366baa1fe32f588ebd30cf71767f5d15db599e509878ec370b204"
     },
     "assets/warden.webp": {
-      "size": 323948,
-      "sha256": "7ce6ce19a41615f8b9cf90bfdae110dda786ab96d00a72a628328c5d41abf47f"
+      "size": 339762,
+      "sha256": "677e567d081817013b997e6eff4cc73a8ab0d52be75cfa4afd54dcff3fde3ed6"
     },
     "assets/waymarks.webp": {
       "size": 365934,
@@ -284,28 +284,28 @@
       "sha256": "d1fba046bf74db6119f951a5d27f6b660210730385c1418ad559e83acfb332b5"
     },
     "assets/zhao-foot-stand.webp": {
-      "size": 30770,
-      "sha256": "123e3e3d30473c34b0f46fd0416bfda38c8e6f908d70606f6f229a1ce8c91a16"
+      "size": 30550,
+      "sha256": "35a22f2acd40ca2073e1805460aa0cc9fb762e93d879987b76cdd3157c3ba164"
     },
     "assets/zhao-foot.webp": {
-      "size": 348026,
-      "sha256": "486956fe0e4f9632e16b5571de131df52be99224393398abdaca520bda343db4"
+      "size": 348864,
+      "sha256": "f4a054c036ce3fadce13b04a91a28d84e6dec68b08321c31d80c031f56d90742"
     },
     "assets/zhao-seat.webp": {
-      "size": 141668,
-      "sha256": "dfb819384996b9b85e5f62e36e8fe9e6ed513038fbd09ab2ce8adee097bfaa2e"
+      "size": 123680,
+      "sha256": "710293c7e4576177d32458142e2e24d20f82f8604a0f47f23fc6e783a60f2900"
     },
     "assets/zhao-sig.webp": {
-      "size": 162668,
-      "sha256": "03d75a34f6722d5383feb379dc0c5a67d4e7289cc730f11c7d099b9dc14b0fc4"
+      "size": 162562,
+      "sha256": "2d9277f0a2f813f8d4ff77b6b9b06c78410ebc1a7c5296645dd9e05513995b7e"
     },
     "assets/zhao-stand.webp": {
-      "size": 37432,
-      "sha256": "112d416b7122d6dd51205a9eebb44cb623f7a0e4cd49c40ff09a886f0529bbd0"
+      "size": 32036,
+      "sha256": "dab6ce8290492f1c72c21f4bfebaf841685ef3f22dd8a7de37fb87b65bc76c3a"
     },
     "assets/zhao.webp": {
-      "size": 416914,
-      "sha256": "caab591fbcd0ca50137c88fb7d533a9c00d09bcf30559796398e1ace41cfcbbe"
+      "size": 352760,
+      "sha256": "d28622ddbb88ddec5616ecc507e07fa490a7e257bda59eae69888dad1beb7820"
     },
     "index.html": {
       "size": 3289,
@@ -336,8 +336,8 @@
       "sha256": "fe4c060392bb5d33ea4de9d03737e08500b1e45b52f574aa3a05101612242499"
     },
     "src/poses.js": {
-      "size": 78052,
-      "sha256": "307bc25e1c5605124c286c5b85ad84dfe22faef0bd8d1176e557456e34edfed8"
+      "size": 79206,
+      "sha256": "f0e949ddc9e38606cfb702b9bfb0cbf67832938d815d00666abfb86cacb435a6"
     },
     "src/rects.js": {
       "size": 147,
@@ -348,8 +348,8 @@
       "sha256": "05f6a0c4370508a889832a51c483eb69234bc5a68a35a61090bb3685738e791d"
     },
     "src/review.js": {
-      "size": 8364,
-      "sha256": "cee410ac09e52c07a199d32a48652d69a634bd5c6bccd9cadb75598ece503f78"
+      "size": 8492,
+      "sha256": "54e6acedbfec10080066ed0662faa10d3de54dd5e573eed533b9e5e9eda90c7c"
     },
     "src/route.js": {
       "size": 2509,
@@ -369,7 +369,7 @@
     },
     "sw.js": {
       "size": 2740,
-      "sha256": "d4afeb8a14ab5d289a931aa8123fabb9b3f1e8e09afde2fdfd89faaadb2974a0"
+      "sha256": "58a17fbe9c9e59db4b86304d4ae17a640dd55fb19aa50c96ad9f83964d7f8b67"
     }
   }
 }

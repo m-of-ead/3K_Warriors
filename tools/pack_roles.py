@@ -4,6 +4,7 @@ from inspect_pose import poses,source_id
 from landmarks import marks,targets,horses
 import math,route_marks as new
 import cast_marks as rev
+import weapon_pose
 new.marks.update(rev.marks);new.targets.update(rev.targets)
 marks.update(new.marks);targets.update(new.targets)
 DENSITY=1.5
@@ -26,7 +27,16 @@ def build():
  frames={};ref={}
  def cut(k):
   im=master(k);return im.crop(im.getchannel('A').point(lambda a:255 if a>64 else 0).getbbox())
- blade=cut('blade-art').resize((87,7),F)
+ jian=master('han-jian')
+ # Preserve both edge planes and the center ridge from the continuous jian painting.
+ sword=jian.crop((54,293,2121,428)).resize((96,12),F)
+ lance_idle=poses('zhao')[0]
+ _,height=preview(lance_idle,'zhao')
+ face_y=marks['zhao'][0][1]
+ head=marks['zhao'][0][4]*targets['zhao']/(height-face_y)
+ # Standing sole-to-crown is sole-to-face-center plus half a head.
+ lance_length=round(targets['zhao']+2.5*head)
+ props=weapon_pose.weapon_layers(lance_idle,poses('elite')[5],lance_length,DENSITY)
  cut('arrow-art').resize((210,28),F).save(D/'flight-arrow.webp',quality=91)
  pic=master('portraits-five');pic.thumbnail((1560,740),F);pic.save(D/'portraits-five.webp',quality=90)
  master('waymarks');ws=poses('waymarks')
@@ -64,23 +74,24 @@ def build():
    src=p.size
    size=(round(w*s*DENSITY),round((h if id in rev.marks else p.height/p.width*w)*s*DENSITY))
    q=p.resize(size,F);adjustY=0
-   if id in rev.swords:
-    # Sprite composition with a rigid 58-game-pixel illustrated blade, including its separate fixed grip anchor.
-    x,y,deg=rev.swords[id][i];x=x*s*DENSITY-2;y=y*s*DENSITY
-    rad=math.radians(deg);rot=blade.rotate(-deg,Image.Resampling.BICUBIC,expand=True)
-    X=round(x+blade.width/2*math.cos(rad)-rot.width/2);Y=round(y+blade.width/2*math.sin(rad)-rot.height/2)
-    dy=max(0,-Y);board=Image.new('RGBA',(max(q.width,X+rot.width),max(q.height,Y+rot.height)+dy))
-    board.paste(q,(0,dy));board.alpha_composite(rot,(X,Y+dy));q=board;adjustY=dy/DENSITY
-    meta.update(gear=64,blade=58,grip=[x/DENSITY-root*s,y/DENSITY-floor*s],angle=deg,front=q.width/DENSITY-root*s)
+   if id in weapon_pose.SWORD:
+    grip=weapon_pose.SWORD[id][i]
+    q,left_pad,pad=weapon_pose.seat_blade(q,sword,grip,s*DENSITY,meta,DENSITY)
+    meta['grip']=[(grip[2]-root)*s,(grip[3]-floor)*s]
+    meta['handAxis']=[(grip[0]-root)*s,(grip[1]-floor)*s]
+   else:
+    q,left_pad,pad=weapon_pose.equipment(q,id,i,s*DENSITY,s,meta,props)
+   adjustY=pad/DENSITY
+   if id!='horse':meta['front']=(q.width-left_pad)/DENSITY-root*s
    if id in rev.nocks and i==(3 if id.endswith('-seat') else 5):
     nx,ny=rev.nocks[id];meta.update(nock=[(nx-root)*s,(ny-floor)*s])
    items.append(q)
-   meta.update(origin=[root*s,floor*s+adjustY],preview=[w,h],source=list(src))
+   meta.update(origin=[root*s+left_pad/DENSITY,floor*s+adjustY],preview=[w,h],source=list(src))
    data.append({k:rounded(v) for k,v in meta.items()})
    if i==0 and id in ('guan','zhao','zhang','huang','wei','guan-foot','zhao-foot','zhang-foot'):
     # Same portrait artboard and sole baseline in both codex and pick screen.
     card=Image.new('RGBA',(462,275))
-    card.paste(q,(round(116*DENSITY-root*s*DENSITY),round(174*DENSITY-floor*s*DENSITY)))
+    card.paste(q,(round(116*DENSITY-root*s*DENSITY-left_pad),round(174*DENSITY-floor*s*DENSITY)))
     card.save(D/(id+'-stand.webp'),quality=89)
   frames[id]=pack(id,items,data,DENSITY,2 if id in ['rider','horse','guan-detail'] else 3)
  for id in ['scenery-mid','scenery-near']:

@@ -2,7 +2,7 @@
   "ref": "07788f32399176cde3196f2688d1b2ef87bd2dab",
   "hero": "guan",
   "policy": "tests/pilot.js at ref, automatic continue on defeat, fixed 60 Hz including hitstop",
-  "zip": "09f021b9d55e3da56da17a9ac9a86d399c4d8f08392799363af091618ed0275c",
+  "zip": "555885da826c689258ee1affa62b353e94e36823aa772454b900545443b7e874",
   "before": [
     {
       "stage": "虎牢关",
@@ -238,15 +238,15 @@
       "scroll": 3370,
       "waves": 9,
       "defeated": 17,
-      "seconds": 41.7,
-      "bossSeconds": 12,
-      "incomingDamage": 89,
+      "seconds": 43.4,
+      "bossSeconds": 14.6,
+      "incomingDamage": 111,
       "continues": 0,
       "bosses": {
         "boss": {
           "hp": 495,
           "attempts": 9,
-          "active": 6
+          "active": 8
         }
       }
     },
@@ -256,14 +256,14 @@
       "scroll": 3370,
       "waves": 9,
       "defeated": 18,
-      "seconds": 60.4,
-      "bossSeconds": 10.6,
-      "incomingDamage": 180,
-      "continues": 1,
+      "seconds": 61.2,
+      "bossSeconds": 12.1,
+      "incomingDamage": 161,
+      "continues": 0,
       "bosses": {
         "warden": {
           "hp": 445,
-          "attempts": 6,
+          "attempts": 7,
           "active": 6
         }
       }
@@ -274,15 +274,15 @@
       "scroll": 3370,
       "waves": 10,
       "defeated": 20,
-      "seconds": 68.2,
-      "bossSeconds": 11.6,
-      "incomingDamage": 252,
+      "seconds": 64.4,
+      "bossSeconds": 8.5,
+      "incomingDamage": 196,
       "continues": 1,
       "bosses": {
         "admiral": {
           "hp": 370,
-          "attempts": 8,
-          "active": 7
+          "attempts": 5,
+          "active": 5
         }
       }
     },
@@ -310,15 +310,15 @@
       "scroll": 4000,
       "waves": 11,
       "defeated": 21,
-      "seconds": 64.5,
-      "bossSeconds": 10.2,
-      "incomingDamage": 140,
-      "continues": 0,
+      "seconds": 65.6,
+      "bossSeconds": 11.5,
+      "incomingDamage": 177,
+      "continues": 1,
       "bosses": {
         "dun": {
           "hp": 410,
-          "attempts": 6,
-          "active": 4
+          "attempts": 7,
+          "active": 5
         }
       }
     },
@@ -328,15 +328,15 @@
       "scroll": 4150,
       "waves": 11,
       "defeated": 21,
-      "seconds": 71.4,
-      "bossSeconds": 10.1,
-      "incomingDamage": 150,
+      "seconds": 72.1,
+      "bossSeconds": 9.8,
+      "incomingDamage": 135,
       "continues": 0,
       "bosses": {
         "warden": {
           "hp": 445,
           "attempts": 6,
-          "active": 5
+          "active": 4
         }
       }
     },
@@ -347,8 +347,8 @@
       "waves": 11,
       "defeated": 22,
       "seconds": 72.3,
-      "bossSeconds": 13.2,
-      "incomingDamage": 151,
+      "bossSeconds": 13.3,
+      "incomingDamage": 139,
       "continues": 0,
       "bosses": {
         "ren": {
@@ -364,15 +364,15 @@
       "scroll": 4080,
       "waves": 10,
       "defeated": 26,
-      "seconds": 75.9,
-      "bossSeconds": 13.7,
-      "incomingDamage": 251,
-      "continues": 1,
+      "seconds": 68.5,
+      "bossSeconds": 8.9,
+      "incomingDamage": 142,
+      "continues": 0,
       "bosses": {
         "dao": {
           "hp": 390,
-          "attempts": 10,
-          "active": 9
+          "attempts": 7,
+          "active": 5
         }
       }
     },
@@ -382,20 +382,20 @@
       "scroll": 4050,
       "waves": 11,
       "defeated": 22,
-      "seconds": 74.5,
+      "seconds": 71.2,
       "bossSeconds": 13.1,
-      "incomingDamage": 165,
+      "incomingDamage": 140,
       "continues": 0,
       "bosses": {
         "jie": {
           "hp": 295,
-          "attempts": 7,
-          "active": 4
+          "attempts": 8,
+          "active": 7
         },
         "yan": {
           "hp": 320,
-          "attempts": 6,
-          "active": 5
+          "attempts": 7,
+          "active": 6
         }
       }
     },
@@ -405,9 +405,9 @@
       "scroll": 4000,
       "waves": 12,
       "defeated": 23,
-      "seconds": 82.9,
-      "bossSeconds": 11.4,
-      "incomingDamage": 166,
+      "seconds": 84.2,
+      "bossSeconds": 12.7,
+      "incomingDamage": 214,
       "continues": 0,
       "bosses": {
         "liao": {
@@ -423,15 +423,15 @@
       "scroll": 4720,
       "waves": 13,
       "defeated": 25,
-      "seconds": 90.2,
-      "bossSeconds": 14.1,
-      "incomingDamage": 235,
+      "seconds": 81.7,
+      "bossSeconds": 12.1,
+      "incomingDamage": 180,
       "continues": 1,
       "bosses": {
         "huangxu": {
           "hp": 450,
-          "attempts": 8,
-          "active": 7
+          "attempts": 7,
+          "active": 6
         }
       }
     },
@@ -441,20 +441,20 @@
       "scroll": 5330,
       "waves": 15,
       "defeated": 35,
-      "seconds": 113,
-      "bossSeconds": 25.2,
-      "incomingDamage": 248,
+      "seconds": 111.7,
+      "bossSeconds": 26.7,
+      "incomingDamage": 209,
       "continues": 1,
       "bosses": {
         "boss": {
           "hp": 495,
-          "attempts": 8,
+          "attempts": 9,
           "active": 8
         },
         "admiral": {
           "hp": 370,
           "attempts": 7,
-          "active": 6
+          "active": 7
         }
       }
     }
