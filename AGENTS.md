@@ -20,3 +20,6 @@
 
 ## 历史参考库（角色设计前必读）
 [汉末三国历史与角色设计参考库](references/historical-reference/README.md) 提供独立人物卡、装备、服装甲胄、兵器、马匹马具、史料分级及原创招式建议。先读对应人物卡与来源，再对照现行角色标定。研究提案不得自行替代已实现玩法；史实、文学、原创与未知分开；图片授权不明仅链接。
+
+## 历史年表、地图与关卡叙事
+新增关卡前先读 [刘备集团成长叙事](references/historical-reference/world/campaign.md)、[全史年表](references/historical-reference/world/timeline.md) 与 [地点库](references/historical-reference/world/places.md)。史实和文学分层；现有11章保留，M节点为提案，角色出场、地名、时代装备按年表核验。

@@ -82,3 +82,6 @@
 | 万雷归地 | 显圣后体力低于一成时仅发动一次。张角升空，在战场各处布雷，第五秒末俯冲至最初标记的位置，对落点附近造成 55 点伤害。 |
 
 银发金冠、墨绿符袍与蓝白雷光贯穿悬浮、出掌、引雷和俯冲四个姿势。[角色原画](../art/zhang-jiao-ascended.webp) · [四幅实战画面](qa/zhang-jiao-ascension.jpg)
+
+## 历史叙事研究扩展（不改变现行11章）
+[先主传刘备集团成长关卡提案](../references/historical-reference/world/campaign.md) · [184–280事件年表](../references/historical-reference/world/timeline.md) · [历史地图](../references/historical-reference/world/maps/README.md)。新研究节点与现有 CH01–11 分离；含三英战吕布、过五关斩六将等明确标注的文学插章。后续改变实际章节需单独实施、测试与审阅。
