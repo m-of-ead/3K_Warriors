@@ -140,13 +140,14 @@ function attack(g,type,target,back=false,p=g.p){let a=move(p.hero,type,type==='n
 }
 function fx(g,x,y,label,kind){g.fx.push({x,y,label,kind,t:0});}
 function strike(g,e,a,p=g.p){
- if(e.retreat)return;
+ if(e.retreat||e.storm)return;
  let damage=Math.round(a.damage*duel.resist(e,p,a));
  if(e.escape&&e.hp-damage<=e.max/2){
   e.hp=Math.ceil(e.max/2);e.retreat=55;e.mount=650;e.attack=null;e.stun=0;e.push=0;e.face=1;
   announce(g,'曹操引骑撤向乌林','文聘策马回身，接守栈桥。');return;
  }
  e.hp=Math.max(0,e.hp-damage);if(p.classic&&a.type==='special'&&!a.paid){p.hp=Math.max(1,p.hp-7);a.paid=true;}
+ if(e.thunder&&thunderThreshold(g,e))return;
  if(!e.escape&&e.mount&&e.hp<e.max*.58){e.mount=0;g.items.push({id:'horse',x:e.x,y:e.y,face:e.face});e.attack=null;}
  if(e.attack?.mode==='counter'&&a.type!=='fire'&&(p.x-e.x)*e.face>0&&e.attack.t<e.attack.startup-3){
   e.attack.t=e.attack.startup-3;fx(g,e.x,e.y-132,'回锋','word');
@@ -161,7 +162,7 @@ function strike(g,e,a,p=g.p){
  g.combo++;g.best=Math.max(g.combo,g.best);g.clock=115;g.score+=10*g.combo;p.qi=clamp(p.qi+(a.type==='special'?0:7),0,100);
  g.freeze=a.heavy?7:4;g.shake=a.heavy?6:3;g.events.push('hit');fx(g,e.x,impactHeight(p,e,a)??e.y-64,'−'+damage,'hit');
  if(e.hp===0){if(g.stage===story.first&&e.title===stages[g.stage].chief&&!g.deaths)g.secretDue=true;
-  if(e.thunder)g.secretWon=true;
+  if(e.thunder){g.secretWon=true;g.bolts=[];}
   if(e.convoy)g.convoyWon=true;if(e.id==='en')g.items.push({id:'tally',x:e.x,y:e.y});e.dead=32;g.kills++;g.score+=e.big?800:100;g.items.push({id:'coin',x:e.x,y:e.y});}
 }
 function unseat(g,p=g.p){p.mount=0;g.items.push({id:'horse',x:p.x,y:p.y,face:p.face,fromPlayer:true,slot:p.slot});p.z=39;}
@@ -204,7 +205,9 @@ function touches(p,o,a){
  return d>=(a.all?-a.reach:-14)&&d<=a.reach;
 }
 function player(g,u,b,p,controls){
- physics(p);for(let k of ['link','queue','dash','tap','board','boost'])if(p[k]>0)p[k]--;
+ physics(p);
+ if(g.t<p.paralyzedUntil){p.queue=p.sigQueue=0;controls.lastX=u.x;return;}
+ for(let k of ['link','queue','dash','tap','board','boost'])if(p[k]>0)p[k]--;
  if(p.story){
   if(!p.attack&&!p.stun&&g.t%20===0)p.qi=clamp(p.qi+1,0,100);
   if(p.hero===3&&p.armed){if(u.a&&!p.stun)p.drawTicks=Math.min(45,(p.drawTicks||0)+1);else {if(!p.stun&&p.drawTicks>=26){p.charged=true;b.a=true;}p.drawTicks=0;}}
@@ -264,6 +267,64 @@ function player(g,u,b,p,controls){
  }
  g.items=g.items.filter(i=>!i.used);
 }
+// A lethal hit also crosses a threshold. Resolve it before awarding the kill.
+function thunderThreshold(g,e){
+ if(e.phase!==3){
+  if(e.hp*10>=e.max*3||!party(g).some(p=>p.hp*5>p.max*3))return false;
+  if(e.mount)g.items.push({id:'horse',x:e.x,y:e.y,face:e.face});
+  Object.assign(e,{phase:3,hp:e.max,mount:0,attack:null,stun:0,push:0,down:false,arc:16,cd:18,turn:0,guard:0});
+  g.bolts=[];announce(g,'天公显圣','苍天已死，黄天当立！');return true;
+ }
+ if(e.ultimateUsed||e.hp*10>=e.max)return false;
+ e.hp=Math.max(1,e.hp);e.ultimateUsed=true;e.stun=e.push=0;e.attack=null;
+ const p=opponent(g,e);
+ e.storm={start:g.t,fromX:e.x,fromY:e.y,x:p.x,y:p.y};g.bolts=[];
+ announce(g,'万雷归地','雷云升起，避开地上的雷印。');return true;
+}
+function stormFlight(g,e){
+ const s=e.storm,t=g.t-s.start;
+ if(t>=300){
+  e.x=s.x;e.y=s.y;e.arc=0;e.storm=null;e.cd=65;g.events.push('thunder');g.shake=8;
+  for(const p of party(g))if(Math.abs(p.x-e.x)<100&&Math.abs(p.y-e.y)<49)hurt(g,55,e.face,true,p);
+  fx(g,e.x,e.y-40,'万雷归地','hit');return;
+ }
+ const descent=clamp((t-282)/18,0,1);s.diving=t>=282;
+ e.arc=16+150*Math.min(1,t/34)*(1-descent);
+ e.x=s.fromX+(s.x-s.fromX)*descent;e.y=s.fromY+(s.y-s.fromY)*descent;
+ if(t%54===1&&t<260){
+  const row=Math.floor(t/54);
+  for(let i=0;i<7;i++)g.bolts.push({x:g.cam+51+i*139+(row%2)*23,y:310+((i+row)%3)*55,t:26,charge:26,damage:17,blue:true});
+ }
+}
+function ascendedCombat(g,e,p){
+ const dx=p.x-e.x,dy=p.y-e.y;
+ e.arc=15+3*Math.sin(g.t*.08);
+ if(!e.attack){
+  e.face=sign(dx)||e.face;
+  if(e.cd)return;
+  const palm=Math.abs(dx)<=143&&Math.abs(dy)<=25&&e.lastSpell!=='palm';
+  const a=palm?{mode:'palm',label:'掌心雷',startup:10,active:6,recovery:21,reach:143,lane:25,damage:12}:
+   {mode:'thunder',label:'天外三雷',startup:20,active:6,recovery:16,reach:950,lane:0,damage:26};
+  Object.assign(a,{t:0,track:0,step:0,hit:[]});e.attack=a;e.lastSpell=a.mode;
+  if(!palm){
+   const other=party(g).find(q=>q!==p&&q.hp);
+   const offset=p.x-g.cam<480?1:-1;
+   const marks=[[p.x,p.y],[p.x+offset*85,p.y],other?[other.x,other.y]:[p.x+offset*45,p.y+(p.y<370?48:-48)]];
+   for(const [x,y] of marks)g.bolts.push({x:clamp(x,g.cam+22,g.cam+938),y,t:a.startup,charge:a.startup,damage:a.damage,blue:true});
+  }
+  return;
+ }
+ const a=e.attack;
+ if(++a.t>=a.startup&&a.t<a.startup+a.active&&a.mode==='palm'){
+  for(const q of party(g)){
+   const forward=(q.x-e.x)*e.face;
+   if(!q.hp||q.inv||q.z>29||forward<0||forward>a.reach||Math.abs(q.y-e.y)>a.lane||a.hit.includes(q.slot))continue;
+   hurt(g,a.damage,e.face,false,q);a.hit.push(q.slot);
+   if(q.hp){q.paralyzedUntil=g.t+60;fx(g,q.x,q.y-104,'麻痹','word');}
+  }
+ }
+ if(a.t>=a.startup+a.active+a.recovery){e.attack=null;e.cd=2;}
+}
 function command(g,e,p){
  let dx=p.x-e.x,dy=p.y-e.y;
  if(!e.attack){
@@ -310,7 +371,11 @@ function arrow(g,o,friendly,damage){
  const socket=visual.nock(o);
  g.shots.push({kind:'arrow',friendly,slot:o.slot,x:socket.x,y:o.y,height:o.y-socket.y,dir:socket.dir,aimed:!!o.attack?.aim,ttl:68,damage,born:g.t,length:socket.length,slope:socket.slope});
 }
-function enemy(g,e){if(e.retreat){e.walk=5;e.stride=(e.stride||0)+5;e.x+=6;e.retreat--;if(!e.retreat)e.departed=true;return;}physics(e);if(!e.hp||e.stun){e.arc=0;return;}
+function enemy(g,e){if(e.retreat){e.walk=5;e.stride=(e.stride||0)+5;e.x+=6;e.retreat--;if(!e.retreat)e.departed=true;return;}if(e.thunder&&e.hp){
+ if(!e.storm)thunderThreshold(g,e);
+ if(e.storm){stormFlight(g,e);return;}
+ if(e.phase===3){physics(e);if(!e.stun)ascendedCombat(g,e,opponent(g,e));return;}
+ }physics(e);if(!e.hp||e.stun){e.arc=0;return;}
  const p=opponent(g,e);if(e.command)return command(g,e,p);
  if(e.id==='en'){
   e.age=(e.age||0)+1;let dir=e.age<74?-1:1;e.face=dir;walk(e,dir,0,3.3);
@@ -372,7 +437,7 @@ function tick(g,input={},second={}){
  g.t++;g.events=[];
  if(g.p.equipment)g.items=g.items.filter(i=>i.id!=='weapon'||g.t<i.expires);
  const one=buttons(g,g.p,g,input),two=g.p2&&buttons(g,g.p2,g.controls2,second);
- if(g.freeze){g.freeze--;return;}
+ if(g.freeze){g.freeze--;for(const e of g.enemies)if(e.storm)stormFlight(g,e);return;}
  g.pending={};if(two)g.controls2.pending={};
  g.shake*=.72;
  if(g.notice)g.notice--;if(g.clock&&!--g.clock)g.combo=0;
@@ -395,7 +460,7 @@ function tick(g,input={},second={}){
   successor(g,'pin',s.chief,11,405,'press:扼桥 brace:护主|flank:回军 lunge:破浪');
  }
  for(const bolt of g.bolts){
-  if(--bolt.t===0){g.events.push('thunder');g.shake=4;
+  if(--bolt.t===0){if(!g.events.includes('thunder'))g.events.push('thunder');g.shake=4;
    for(const target of live)if(Math.abs(target.x-bolt.x)<38&&Math.abs(target.y-bolt.y)<20)hurt(g,bolt.damage,-target.face,true,target);
   }
  }
@@ -434,7 +499,7 @@ function tick(g,input={},second={}){
  }
  let delta=target-g.cam;g.cam+=Math.abs(delta)<.1?delta:clamp(delta*.24,-7,7);
 }
-function resume(g){if(g.state!=='lost')return;for(const p of party(g)){const x=g.p2?clamp(p.x,g.cam+100,g.cam+825):p.x;Object.assign(p,base(p.id,x,p.y,p.max),{inv:100,queue:0,sigQueue:0,mount:0,link:0});if(p.equipment){Object.assign(p,{armed:true,mount:650,turnUntil:0,rideForwardAt:null,returnQueued:false,drawTicks:0,charged:false,drive:0,qi:65});}}g.items=g.items.filter(i=>i.id!=='weapon'&&!i.fromPlayer);g.state='fight';if(g.reserves>0)g.reserves--;else g.continues=(g.continues||0)+1;g.freeze=0;g.shots=[];}
+function resume(g){if(g.state!=='lost')return;for(const p of party(g))p.paralyzedUntil=0;for(const p of party(g)){const x=g.p2?clamp(p.x,g.cam+100,g.cam+825):p.x;Object.assign(p,base(p.id,x,p.y,p.max),{inv:100,queue:0,sigQueue:0,mount:0,link:0});if(p.equipment){Object.assign(p,{armed:true,mount:650,turnUntil:0,rideForwardAt:null,returnQueued:false,drawTicks:0,charged:false,drive:0,qi:65});}}g.items=g.items.filter(i=>i.id!=='weapon'&&!i.fromPlayer);g.state='fight';if(g.reserves>0)g.reserves--;else g.continues=(g.continues||0)+1;g.freeze=0;g.shots=[];}
 function lineup(){
  const people=visual.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2])).map(([id,name,role])=>[id,name,role,story.chapters.find(s=>s.chief===name)?.portrait??(name==='曹操'?5:name==='张角'?12:-1)]);
  const captains=story.chapters.filter(s=>!people.some(r=>r[1]===s.chief)).map(s=>[s.officer,s.chief,s.name,s.portrait]);

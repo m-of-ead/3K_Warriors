@@ -93,7 +93,16 @@ GREAVES = [(0, 0, 142, 140, -18, -15), (142, 0, 141, 137, -19, -16), (283, 0, 13
 def officers(poses):
     greaves=Image.open('art/commander-greaves.webp').convert('RGBA')
     images=[];metadata=[];groups={}
+    from saddle_art import paintings
+    drawn=paintings(poses)
+    groups['command-cuts']=[v for _,v in drawn]
+    images.extend(im for im,_ in drawn);metadata.extend(groups['command-cuts'])
     for id in COMMANDERS:
+        if id in ('yan','yuan','pin'):
+            offset={'yan':0,'yuan':6,'pin':12}[id]
+            order=[0,0,1,5,4,1] if id!='pin' else [2,2,2,3,2,2]
+            groups[id+'-seat']=[drawn[offset+i][1] for i in order]
+            continue
         groups[id+'-seat']=[]
         for i,j in enumerate([0,1,4,5,6,9]):
             src,m=frame(id,poses,j);ox,oy=m['origin'];bx,by=m['belt']

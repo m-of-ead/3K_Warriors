@@ -36,7 +36,7 @@ function name(id,i){
 function part(id,i,x=0,y=0){let m=data.frames[id][i],r=m.crop;
  return {id,i,x:x-m.origin[0],y:y-m.origin[1],w:r[2]/data.density,h:r[3]/data.density};}
 const officerSeats=new Set(['boss','warden','admiral','li','ren','dao','jie','yan','liao','pin','yuan'].map(seat));
-const sheet=id=>officerSeats.has(id)?'command-seats':id;
+const sheet=id=>id==='command-cuts'||officerSeats.has(id)?'command-seats':id;
 const officerLook=id=>({levy:'li',retainer:'ren',elite:'jie'})[id]||id;
 function mounted(h,f=null,dx=0,dy=0,id="rider"){
  let m=data.frames.horse[h],parts=[part('horse',h)];
@@ -52,7 +52,16 @@ const motions={
  press: [[6,5,1],[4,3,1]],twincut:[[4,5,6],[2,3,4]],
  leap:[[6,8,4],[4,5,2]],flank:[[1,7,3],[1,3,4]]
 };
-function officerPose(o,a,stage,riding){
+function officerPose(o,a,stage,riding,level=a.aim?.level){
+ if(o.portrait===11&&['press','brace','lunge','flank'].includes(a.mode)){
+  return ['command-cuts',(riding?14:12)+(stage===1?1:0)];
+ }
+ if(riding&&[0,10].includes(o.portrait)&&a.mode&&a.mode!=='call'){
+  const start=o.portrait===0?0:6;
+  const recovery=a.t-a.startup-a.active;
+  const pose=stage===0?(a.t<a.startup*.25?0:1):stage===1?(level?5:2):!level&&recovery<a.recovery*.33?3:4;
+  return ['command-cuts',start+pose];
+ }
  const row=spearRows.get(o.portrait);
  if(row!==undefined&&a.mode!=='call'){
   const phase=stage===1?1:0;
@@ -66,16 +75,30 @@ function officerPose(o,a,stage,riding){
 }
 // A strike and its contact line rotate about the same belt joint. The saddle and
 // seated legs stay in the horse's coordinate system throughout a return strike.
+const cutStart={ma:0,guan:6,zhang:12,huang:18,zhao:21,wei:24};
+function heroCut(o,stage,level,back){
+ const start=cutStart[o.id];
+ if(start==null||!data.frames['hero-cuts']?.[start])return null;
+ const reverseStart={zhao:27,wei:29,huang:31}[o.id];
+ if(back&&reverseStart!=null)return ['hero-cuts',reverseStart+(level?1:0)];
+ if(level&&!back)return null;
+ const i=back?(stage===0?3:level?5:4):stage;
+ return ['hero-cuts',start+i];
+}
 function mountedAim(o,a,target,back=false){
- const [id,i]=officerPose(o,a,1,true)||[seat(o.look||o.id),3],m=data.frames[id][i],pivot=[m.belt[0],m.belt[1]+9];
- const tip=m.spearEnds?.reduce((best,p)=>p[0]>best[0]?p:best)||[m.front,m.nock?.[1]??m.belt[1]-16];
+ const [id,i]=heroCut(o,1,!!target?.mount,back)||officerPose(o,a,1,true,!!target?.mount)||[seat(o.look||o.id),3],m=data.frames[id][i],pivot=[m.belt[0],m.belt[1]+9];
+ const tip=m.contact||m.spearEnds?.reduce((best,p)=>p[0]>best[0]?p:best)||[m.front,m.nock?.[1]??m.belt[1]-16];
  const seatY=data.frames.horse[0].seat[1];
  const reverse=back?-1:1,dx=Math.abs((target?.x??o.x+140)-o.x);
+ if(id==='hero-cuts'){
+  const line=[m.grip,tip].map(([x,y])=>[x*reverse,seatY+y]);
+  return {back,dir:o.face*reverse,reach:Math.max(...line.map(p=>p[0])),level:!!target?.mount,line,pitch:0};
+ }
  const enemyY=target?.mount?seatY-42:-99;
  const desired=(target?.y??o.y)-o.y+enemyY-seatY-pivot[1];
  const armX=Math.max(25,tip[0]-pivot[0]),armY=tip[1]-pivot[1];
  let pitch=0;
- if(!target?.mount){
+ if(!target?.mount&&id!=='command-cuts'){
   if(a.missile)pitch=Math.atan2(desired-(m.nock?.[1]??pivot[1])+pivot[1],Math.max(100,dx));
   else pitch=Math.atan2(desired,Math.max(32,Math.min(armX,dx)))-Math.atan2(armY,armX);
   pitch=Math.min(a.missile?.60:1.13,Math.max(.12,pitch));
@@ -90,7 +113,10 @@ function joint(m,a){
  let t=a.t,finish=a.startup+a.active;
  let blend=t<a.startup?Math.min(1,(t+1)/Math.max(1,a.startup-1)):t>finish?Math.max(0,1-(t-finish)/Math.max(1,a.recovery-1)):1;
  blend=blend*blend*(3-2*blend);
- return {pivot,turn:a.aim.back?Math.cos(Math.PI*blend):1,pitch:a.aim.pitch*blend};
+ const angle=Math.PI*blend,profile=Math.cos(angle);
+ // At a quarter turn we see the depth of the ribcage instead of a zero-width torso.
+ const turn=a.aim.back?Math.sign(profile||1)*Math.hypot(profile,.56*Math.sin(angle)):1;
+ return {pivot,turn,pitch:a.aim.pitch*blend};
 }
 function rotated(x,y,j){
  if(!j)return [x,y];
@@ -100,12 +126,16 @@ function rotated(x,y,j){
 function nock(o){
  let top=plan(o).at(-1),m=data.frames[top.id][top.i];
  let [x,y]=rotated(...m.nock,top.joint);
- return {x:o.x+o.face*(top.x+m.origin[0]+x),y:o.y-o.z+top.y+m.origin[1]+y,length:o.id==='archer'?113:o.mount?91:82,slope:top.joint?Math.tan(top.joint.pitch):o.id==='archer'?.045:o.mount?0:.14,dir:o.attack?.aim?.dir||o.face};
+ return {x:o.x+o.face*(top.x+m.origin[0]+x),y:o.y-o.z+top.y+m.origin[1]+y,length:o.id==='archer'?113:o.mount?91:82,slope:m.slope??(top.joint?Math.tan(top.joint.pitch):o.id==='archer'?.045:o.mount?0:.14),dir:o.attack?.aim?.dir||o.face};
 }
 function plan(o,win=false){
  let a=o.attack,wind=a&&a.t<=a.startup,active=a&&!wind&&a.t<=a.startup+a.active;
  let step=Math.floor((o.stride||0)/23);
  const stage=a&&(a.t<a.startup?0:a.t<a.startup+a.active?1:2);
+ if(o.thunder&&o.phase===3){
+  const pose=o.storm?(o.arc&&o.storm.diving?3:2):a?.mode==='palm'?1:a?2:0;
+  return [part('ascended',pose)];
+ }
  if(o.mount&&o.hp){
   let rear=a?.type==='rear',h=rear?(wind?6:active?7:a.t<=a.startup+a.active+7?6:0):o.walk?[1,2,4,3,2,5][step%6]:0;
   let rider=aiming(o)?3:rear?5:a?(a.t<a.startup?2:a.t<a.startup+a.active?3:4):o.walk?1:0;
@@ -114,7 +144,11 @@ function plan(o,win=false){
    const pose=officerPose(o,a,stage,true);
    if(pose)list[1]=part(...pose,...data.frames.horse[h].seat);
   }
-  if(a?.aim)list[1].joint=joint(data.frames[list[1].id][list[1].i],a);
+  if(a?.aim){
+   const cut=heroCut(o,stage,a.aim.level,a.aim.back);
+   if(cut)list[1]=part(...cut,...data.frames.horse[h].seat);
+   else if(list[1].id!=='command-cuts')list[1].joint=joint(data.frames[list[1].id][list[1].i],a);
+  }
   return list;
  }
  if(a?.mode&&o.hp&&!win&&!o.stun){
@@ -141,6 +175,119 @@ function plan(o,win=false){
  }
  return [part(id,i)];
 }
+// Cut the painted rider into overlapping fabric panels once per source pose.
+// Each live frame only positions the cached panels. No canvas readback is
+// required, including when WebKit loads the game from an offline directory.
+const riderMeshes=new WeakMap();
+function riderMesh(source,portrait,p,m,draw){
+ let frames=riderMeshes.get(source);
+ if(!frames){frames=new Map();riderMeshes.set(source,frames);}
+ const reverse=(p.joint.turn??1)!==1;
+ const key=p.id+'|'+p.i+'|'+portrait+'|'+reverse;
+ if(frames.has(key))return frames.get(key);
+ const [px,py]=p.joint.pivot,ox=m.origin[0]+px,oy=m.origin[1]+py;
+ const left=-ox,right=left+p.w,top=-oy,bottom=top+p.h;
+ const ends=m.spearEnds?.map(([x,y])=>[x-px,y-py]);
+ const xs=new Set([left,right]);
+ const add=x=>{if(x>left&&x<right)xs.add(x);};
+ (reverse?[-50,-29,-13,0,15,32,54,74]:[-35,0,35]).forEach(add);
+ if(ends)for(const [x] of ends)for(const delta of (reverse?[-8,0,8]:[-6,6]))add(x+delta);
+ const levels=reverse?[0,1/3,2/3,1]:[0,.5,1],lastRow=levels.length-1;
+ const vertices=[];
+ const columns=Array.from(xs).sort((a,b)=>a-b).map(x=>{
+  let waist=-5+Math.max(0,Math.abs(x)-27)*.30;
+  if(ends){
+   const [[ax,ay],[bx,by]]=ends,span=bx-ax;
+   if(x>=Math.min(ax,bx)-5&&x<=Math.max(ax,bx)+5){
+    const f=Math.min(1,Math.max(0,(x-ax)/(span||1)));
+    waist=Math.max(waist,(Math.abs(span)<8?Math.max(ay,by):ay+(by-ay)*f)+5);
+   }
+  }
+  return levels.map(t=>{
+   const q={x,y:waist+t*43,weight:1-t*t*(3-2*t),u:0,v:0};vertices.push(q);return q;
+  });
+ });
+ const panels=[],d=data.density;
+ function panel(kind,points,shape=points){
+  const x=Math.max(left,Math.floor(Math.min(...shape.map(q=>q.x)))-1);
+  const y=Math.max(top,Math.floor(Math.min(...shape.map(q=>q.y)))-1);
+  const w=Math.min(right,Math.ceil(Math.max(...shape.map(q=>q.x)))+1)-x;
+  const h=Math.min(bottom,Math.ceil(Math.max(...shape.map(q=>q.y)))+1)-y;
+  if(w<=0||h<=0)return;
+  panels.push({kind,points,shape,x,y,w,h,sw:Math.ceil(w*d),sh:Math.ceil(h*d)});
+ }
+ function rigid(upper){
+  const j=upper?0:lastRow,edge=upper?top:Math.max(bottom,...columns.map(col=>col[j].y))+1;
+  const path=[{x:left,y:edge},...columns.map(col=>({x:col[j].x,y:col[j].y+(upper?.65:-.65)})),{x:right,y:edge}];
+  panel(upper?'upper':'lower',path);
+ }
+ function triangle(a,b,c){
+  const points=[a,b,c],edge=(u,v)=>Math.hypot(u.x-v.x,u.y-v.y);
+  const wa=edge(b,c),wb=edge(a,c),wc=edge(a,b),perimeter=wa+wb+wc;
+  const mx=(a.x*wa+b.x*wb+c.x*wc)/perimeter,my=(a.y*wa+b.y*wb+c.y*wc)/perimeter;
+  const twiceArea=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x));
+  // Offset each edge a pixel even on long, narrow panels by using the incenter.
+  const expand=Math.min(.35,perimeter*.95/twiceArea);
+  panel('belt',points,points.map(q=>({x:q.x+(q.x-mx)*expand,y:q.y+(q.y-my)*expand})));
+ }
+ rigid(false);
+ for(let j=lastRow-1;j>=0;j--)for(let i=1;i<columns.length;i++){
+  const l=columns[i-1],r=columns[i];triangle(l[j],r[j],r[j+1]);triangle(l[j],r[j+1],l[j+1]);
+ }
+ rigid(true);
+ const atlas=document.createElement('canvas');
+ atlas.width=Math.max(512,...panels.map(cell=>cell.sw+2));let tx=1,ty=1,row=0;
+ for(const cell of panels.slice().sort((a,b)=>b.sh-a.sh)){
+  if(tx+cell.sw>=atlas.width){tx=1;ty+=row+2;row=0;}
+  cell.tx=tx;cell.ty=ty;tx+=cell.sw+2;row=Math.max(row,cell.sh);
+ }
+ atlas.height=ty+row+1;
+ const c=atlas.getContext('2d');
+ for(const cell of panels){
+  const dx=cell.sw/cell.w,dy=cell.sh/cell.h;
+  c.save();c.setTransform(dx,0,0,dy,cell.tx-cell.x*dx,cell.ty-cell.y*dy);
+  c.beginPath();for(const [i,q] of cell.shape.entries()){
+   if(i)c.lineTo(q.x,q.y);else c.moveTo(q.x,q.y);
+  }
+  c.closePath();c.clip();c.translate(-p.x-ox,-p.y-oy);draw(c);c.restore();
+ }
+ const mesh={atlas,vertices,panels};frames.set(key,mesh);return mesh;
+}
+function positionBelt(mesh,turn,pitch){
+ for(const q of mesh.vertices){
+  const angle=pitch*q.weight,cs=Math.cos(angle),sn=Math.sin(angle);
+  q.u=(1+(turn-1)*q.weight)*(q.x*cs-q.y*sn);q.v=q.x*sn+q.y*cs;
+ }
+}
+function drawPanel(c,atlas,cell){
+ c.drawImage(atlas,cell.tx,cell.ty,cell.sw,cell.sh,cell.x,cell.y,cell.w,cell.h);
+}
+function drawBelt(c,mesh){
+ for(const cell of mesh.panels){
+  if(cell.kind!=='belt')continue;
+  const [a,b,d]=cell.points,bx=b.x-a.x,by=b.y-a.y,dx=d.x-a.x,dy=d.y-a.y,det=bx*dy-dx*by;
+  const bu=b.u-a.u,bv=b.v-a.v,du=d.u-a.u,dv=d.v-a.v;
+  const A=(bu*dy-du*by)/det,B=(bv*dy-dv*by)/det,C=(du*bx-bu*dx)/det,D=(dv*bx-bv*dx)/det;
+  c.save();c.transform(A,B,C,D,a.u-A*a.x-C*a.y,a.v-B*a.x-D*a.y);
+  drawPanel(c,mesh.atlas,cell);c.restore();
+ }
+}
+// Prepare the three player strike poses before the first input on a new mount.
+function warmRider(art,id){
+ const name=seat(id),source=art[name];if(!source)return;
+ for(const i of [2,3,4]){
+  const p=part(name,i),m=data.frames[name][i];p.joint={pivot:[m.belt[0],m.belt[1]+9]};
+  riderMesh(source,-1,p,m,c=>c.drawImage(source,...m.crop,p.x,p.y,p.w,p.h));
+ }
+}
+function bendRider(c,p,m,draw,source,portrait){
+ const {pivot,turn,pitch}=p.joint,mesh=riderMesh(source,portrait,p,m,draw);
+ c.save();c.translate(p.x+m.origin[0]+pivot[0],p.y+m.origin[1]+pivot[1]);
+ drawPanel(c,mesh.atlas,mesh.panels[0]);
+ positionBelt(mesh,turn,pitch);drawBelt(c,mesh);
+ c.scale(turn,1);c.rotate(pitch);drawPanel(c,mesh.atlas,mesh.panels.at(-1));
+ c.restore();
+}
 function paint(c,art,list,x,y,face=1,portrait=-1){
  c.save();c.translate(x,y);c.scale(face,1);
  const rider=list[1],frame=rider&&data.frames[rider.id][rider.i],leg=frame?.farLeg;
@@ -150,32 +297,21 @@ function paint(c,art,list,x,y,face=1,portrait=-1){
  }
  for(const p of list){
   const m=data.frames[p.id][p.i],im=art[p.id]||art[sheet(p.id)];
-  const draw=()=>{
-   c.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
-   if(p.id.startsWith('ritualist')||p.id==='officer-forms'||p.id==='xun'||p.id==='xun-seat'||portrait<0||!Number.isInteger(portrait)||!m.face||!art['officer-faces'])return;
+  const draw=(ctx=c)=>{
+   ctx.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
+   if(p.id==='ascended'||p.id.startsWith('ritualist')||p.id==='officer-forms'||p.id==='command-cuts'||p.id==='xun'||p.id==='xun-seat'||portrait<0||!Number.isInteger(portrait)||!m.face||!art['officer-faces'])return;
    // The painted face sits within the original coif or helmet. Its local axes
    // follow the pose (including a fallen body) and the rider's waist transform.
    const h=m.head,lean=Math.atan2(m.face[0]-m.belt[0],m.belt[1]-m.face[1]);
    const tilt=p.i===10&&p.id!=='officer-forms'?lean:lean*.38;
-   c.save();c.translate(p.x+m.origin[0]+m.face[0],p.y+m.origin[1]+m.face[1]);
-   c.rotate(tilt);
-   c.drawImage(art['officer-faces'],portrait%4*128,Math.floor(portrait/4)*192+128,64,64,-h*.25,-h*.46,h*.69,h*.87);
-   c.restore();
+   ctx.save();ctx.translate(p.x+m.origin[0]+m.face[0],p.y+m.origin[1]+m.face[1]);
+   ctx.rotate(tilt);
+   ctx.drawImage(art['officer-faces'],portrait%4*128,Math.floor(portrait/4)*192+128,64,64,-h*.25,-h*.46,h*.69,h*.87);
+   ctx.restore();
   };
   if(p.id==='huang'||p.id.startsWith('huang-'))c.filter='contrast(1.4) brightness(1.1)';
   if(!p.joint||p.joint.pitch===0&&p.joint.turn===1){draw();continue;}
-  const {pivot,turn,pitch}=p.joint,X=p.x+m.origin[0]+pivot[0],Y=p.y+m.origin[1]+pivot[1];
-  // The waist seam runs down into the skirt behind the thigh. Extend the mask
-  // on the weapon side so long downturned blades stay attached to the hands.
-  const seam=[[-400,30],[-48,30],[-24,8],[0,1],[20,3],[51,15],[83,17],[86,155],[450,155]];
-  function layer(upper){
-   c.save();c.translate(X,Y);
-   if(upper){c.scale(turn,1);c.rotate(pitch);}
-   c.beginPath();const edge=upper?-500:450;c.moveTo(-400,edge);
-   for(let [x,y] of seam)c.lineTo(x,y+(upper?2:0));
-   c.lineTo(450,edge);c.closePath();c.clip();c.translate(-X,-Y);draw();c.restore();
-  }
-  layer(false);layer(true);
+  bendRider(c,p,m,draw,im,portrait);
  }
  c.restore();
 }
@@ -183,6 +319,6 @@ function reach(id,thrust=false){let i=id.endsWith('-sig')?2:seated(id)?3:thrust?
 const rate={far:.15,mid:.49,ground:1,near:1.32};
 function project(x,cam,plane='ground'){return x-cam*rate[plane]}
 const props={cache:[0,51,23],crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
-return {hasOfficerForm,body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
+return {warmRider,hasOfficerForm,body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
 })();
 if(typeof module!=='undefined')module.exports=StageArt;

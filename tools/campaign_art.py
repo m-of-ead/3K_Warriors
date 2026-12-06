@@ -38,6 +38,8 @@ def build():
     banner.thumbnail((1440, 865), F)
     banner.save('assets/banner.webp', quality=81, method=6)
     masters = [Image.open('art/chapter-scenes-%d.webp' % i).convert('RGB') for i in (1, 2)]
+    revised = Image.open('art/chapter-arms.webp').convert('RGB')
+    panels = {chapter:i for i,chapter in enumerate((1,2,4,5,9,10))}
     officers = Image.open('art/chapter-commanders.webp').convert('RGBA')
     cell = officers.width // 3
     width, height = 480, 274
@@ -56,6 +58,9 @@ def build():
                              round((x+1) * master.width / 2), round(edges[y+1] * master.height)))
         if i in (0, 1, 3, 5, 6, 8):
             panel = ImageOps.mirror(panel)
+        if i in panels:
+            r,c = divmod(panels[i],2)
+            panel = revised.crop((c*960,r*548,(c+1)*960,(r+1)*548))
         if i == 11:
             panel = Image.open('art/zhang-jiao-storm.webp').convert('RGB')
         panel = ImageOps.fit(panel, (width, height), method=F)
@@ -64,7 +69,7 @@ def build():
         if i in (5, 11):
             # Use the actual two additional painted enemies for their HUD and face patches.
             index = 11 if i == 5 else 12
-            cx, cy = (.458, .17) if i == 5 else (.656, .187)
+            cx, cy = (.453, .171) if i == 5 else (.656, .187)
             cx, cy = round(width*cx), round(height*cy)
             head = panel.crop((cx-57,cy-53,cx+57,cy+61))
             dx, dy = index % 4 * 128, index // 4 * 192
@@ -74,6 +79,9 @@ def build():
             ImageDraw.Draw(mask).ellipse((4,2,60,62),fill=255)
             face.putalpha(mask.filter(ImageFilter.GaussianBlur(3)))
             faces.paste(face,(dx,dy+128))
+    ascended = Image.open('art/zhang-jiao-ascended.webp')
+    face = ascended.crop((862, 5, 1108, 251)).resize((128, 128), F)
+    faces.paste(face, (128, 576))
     result.save('assets/chapter-battles.webp', quality=71, method=6)
     faces.save('assets/officer-faces.webp', quality=85, method=6)
 

@@ -22,7 +22,7 @@ test('only a clean first chapter unlocks one thunder duel',()=>{
   Object.assign(boss,{x:g.p.x+160,y:g.p.y,cd:0,stun:0,attack:null,turn:0});
   K.tick(g);assert.equal(g.bolts.length,1);const bolt=g.bolts[0];assert.ok(bolt.t>=40);
   g.p.inv=0;advance(g,bolt.t);assert.equal(g.p.hp,g.p.max-26);
-  shoot(g,boss,2000);advance(g,50);assert.equal(g.state,'won');assert.equal(g.secretWon,true);
+  g.p.hp=Math.floor(g.p.max*.6);shoot(g,boss,2000);advance(g,50);assert.equal(g.state,'won');assert.equal(g.secretWon,true);
  }
 });
 test('a player can leave the marked thunder lane',()=>{

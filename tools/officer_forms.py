@@ -1,7 +1,7 @@
 """Register full, unmirrored two-hand paintings on the combat and saddle baselines."""
 from pathlib import Path
 import math
-from PIL import Image
+from PIL import Image, ImageDraw
 from spear_scale import extend, manifest
 from village_cavalry_art import write_manifest
 
@@ -11,11 +11,11 @@ D=1.5
 ROWS=[
  [('dao',(136,51),(129,104),(123,182),(133,180),(167,7),(156,62)),
   ('dao',(390,53),(356,105),(349,182),(301,115),(504,47),(435,70)),
-  ('dao',(657,51),(649,107),(648,133),(645,146),(697,8),(681,62)),
+  ('dao',(657,51),(649,107),(648,133),(669,106),(696,8),(683,60)),
   ('dao',(913,51),(869,106),(868,133),(824,116),(1022,49),(956,70))],
  [('li',(120,233),(111,281),(110,366),(140,365),(144,194),(139,281)),
   ('li',(389,234),(350,286),(347,366),(295,278),(504,333),(426,311)),
-  ('li',(639,232),(622,282),(620,312),(661,316),(668,192),(659,283)),
+  ('li',(639,232),(622,282),(620,312),(660,283),(667,192),(660,283)),
   ('li',(893,233),(853,287),(851,312),(811,278),(1020,331),(933,309))],
  [('chun',(153,407),(110,458),(110,521),(44,460),(188,448),(95,455)),
   ('chun',(403,405),(351,454),(347,520),(293,447),(506,419),(403,433)),
@@ -32,16 +32,23 @@ ROWS=[
 ]
 # The other wrist is recorded even when it holds reins or raises a palm.
 OTHER_WRISTS=[
- [(143,114),(342,100),(669,105),(863,100)],
+ [(143,114),(342,100),(670,106),(863,100)],
  [(174,253),(331,285),(700,251),(845,286)],
  [(158,437),(324,439),(679,436),(828,448)],
  [(63,629),(285,616),(604,618),(814,611)],
  [(93,704),(343,743),(614,713),(852,754)]
 ]
-# An upright foot reference and five supplemental travel, reaction and riding drawings.
-XUN=[((157,84),(155,155),(151,277)),((457,84),(456,155),(456,278)),
-     ((756,84),(752,155),(752,278)),((109,392),(145,453),(144,566)),
-     ((509,519),(433,500),(427,557)),((730,390),(741,458),(727,497))]
+# Face, belt, origin, spear butt, tip, front and rear hands on the 1200px proof.
+XUN=[
+ ((156,63),(156,142),(151,278),(126,275),(233,18),(177,142),(196,175)),
+ ((460,65),(451,145),(448,279),(400,272),(542,37),(465,157),(491,165)),
+ ((752,64),(748,144),(746,279),(690,272),(839,43),(763,151),(766,171)),
+ ((1054,88),(1044,164),(1043,278),(918,195),(1182,146),(1096,165),(993,180)),
+ ((125,379),(142,454),(140,568),(104,565),(239,316),(167,439),(215,430)),
+ ((514,511),(434,501),(433,547),(317,545),(599,542),(489,541),(518,531)),
+ ((736,376),(733,453),(721,490),(758,565),(839,311),(795,435),(791,465)),
+ ((1036,375),(1013,451),(1009,487),(918,480),(1174,420),(1080,448),(995,461))
+]
 F=Image.Resampling.LANCZOS
 
 def pack(name,drawings,quality=79):
@@ -74,20 +81,31 @@ def build():
     arsenal=manifest(Path('src/unarmed-poses.js'))['armaments'][1]['crop']
     x,y,w,h=arsenal;prop=Image.open('assets/armaments.webp').convert('RGBA').crop((x,y,x+w,y+h))
     tiles=[]
-    for j,(face,belt,anchor) in enumerate(XUN):
-        r,c=divmod(j,3)
-        left=(0,300,600)[c];right=left+300
-        if r: left,right=[(0,264),(265,625),(626,900)][c]
-        scale=140/193
-        if j==4:scale=51/math.dist(face,belt)
-        im,m,_=tile(liu,900,(left,r*300,right,(r+1)*300),face,belt,anchor,scale,17.4)
-        m.update(gear=189,propLength=189)
+    for j,(face,belt,anchor,butt,tip,grip,other) in enumerate(XUN):
+        r,c=divmod(j,4)
+        left,right=c*300,(c+1)*300
+        if r and c==0:right=270
+        if r and c==1:left,right=270,603
+        if r and c==2:left=603
+        scale=140/215 if j<3 else 51.5/math.dist(face,belt)
+        im,m,local=tile(liu,1200,(left,r*300,right,(r+1)*300),face,belt,anchor,scale,17.4)
+        B,T=local(butt),local(tip);ox,oy=m['origin']
+        ends=((ox+B[0])*D,(oy+B[1])*D,(ox+T[0])*D,(oy+T[1])*D)
+        im,px,py,ends=extend(im,ends,189)
+        m['origin']=[ox+px/D,oy+py/D]
+        m.update(gear=189,propLength=189,grip=local(grip),otherWrist=local(other),
+                 spearEnds=[[ends[i]/D-ox,ends[i+1]/D-oy] for i in (0,2)],
+                 front=im.width/D-m['origin'][0])
         tiles.append((im,m))
     standing=tiles[0][1]
     drawings=[]
     limits=(0,188,377,527,691,859)
     for row,poses in enumerate(ROWS):
         for col,(key,face,belt,anchor,butt,tip,grip) in enumerate(poses):
+            if key=='xun' and col in (0,2):
+                image,record=tiles[3 if col==0 else 7]
+                drawings.append((image,dict(record)))
+                continue
             ref=standing if key=='xun' else base[key][0]
             scale=ref['trunk']/math.dist(face,belt)
             edges=[0,255,523,779,1030]
@@ -113,6 +131,24 @@ def build():
                 expanded.alpha_composite(hand,(pad+gx-9,pad+gy-10))
                 bb=expanded.getchannel('A').getbbox()
                 im=expanded.crop(bb);m['origin']=[v+(pad-b)/D for v,b in zip(m['origin'],bb[:2])]
+            if key in ('dao','li') and col==2:
+                # The seated master stops at the lower fist. Paint the missing
+                # ferrule in front of the thigh, then retain the gripping fingers.
+                lower=local(OTHER_WRISTS[row][col]) if key=='dao' else G
+                axis=math.dist(lower,T);ux=(T[0]-lower[0])/axis;uy=(T[1]-lower[1])/axis
+                B=[lower[0]-45*ux,lower[1]-45*uy]
+                pad=75;out=Image.new('RGBA',(im.width+2*pad,im.height+2*pad))
+                out.alpha_composite(im,(pad,pad));draw=ImageDraw.Draw(out)
+                def pixel(pt):
+                    return tuple(round((pt[j]+m['origin'][j])*D+pad) for j in (0,1))
+                bottom=pixel(B);knuckles=pixel(lower)
+                draw.line((bottom,knuckles),fill='#573b27',width=4)
+                draw.line(((bottom[0]+1,bottom[1]),(knuckles[0]+1,knuckles[1])),fill='#ad8960',width=2)
+                draw.line((bottom,pixel([B[0]+4*ux,B[1]+4*uy])),fill='#c6a368',width=4)
+                gx,gy=knuckles;hand=im.crop((gx-pad-7,gy-pad-6,gx-pad+7,gy-pad+6))
+                out.alpha_composite(hand,(gx-7,gy-6))
+                bounds=out.getchannel('A').getbbox();im=out.crop(bounds)
+                m['origin']=[u+(pad-b)/D for u,b in zip(m['origin'],bounds[:2])]
             target={'dao':190,'li':190,'chun':192,'jie':192,'xun':189}[key]
             if not (key=='chun' and col in (0,2)):
                 # Keep wrists and sockets in place. Change only the exposed end.
@@ -129,8 +165,8 @@ def build():
     def copy_frame(index):
         im,record=drawings[index]
         return im,dict(record)
-    foot=pack('xun',tiles[:5]+[copy_frame(16),copy_frame(17)])
-    saddle=pack('xun-seat',[tiles[5],copy_frame(18),copy_frame(19)])
+    foot=pack('xun',[tiles[k] for k in (0,1,2,4,5)]+[copy_frame(16),copy_frame(17)])
+    saddle=pack('xun-seat',[tiles[6],copy_frame(18),copy_frame(19)])
     meta['xun']=[foot[k] for k in (0,1,2,1,5,6,5,6,2,3,4,0)]
     meta['xun-seat']=[saddle[k] for k in (0,0,1,2,1,0)]
     write_manifest(path,'ChroniclePoses',meta)

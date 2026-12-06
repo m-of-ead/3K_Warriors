@@ -2,7 +2,7 @@
 const fs=require('node:fs'), F=require('../src/poses').frames, S=require('../src/staging');
 const report={zip:require('../dist/inventory.json').sha256,units:'game px, hand-marked projected body landmarks',actors:{},horse:{}};
 const source=id=>id==='rider'?'guan':id.split('-')[0];
-const officers=Object.keys(F).filter(id=>S.sheet(id)==='command-seats').map(id=>[id,S.cast.find(r=>r[0]===source(id))[1]+'骑战']);
+const officers=Object.keys(F).filter(id=>S.seated(id)&&S.sheet(id)==='command-seats').map(id=>[id,S.cast.find(r=>r[0]===source(id))[1]+'骑战']);
 for(const [id,name] of [...S.cast,...officers,['guan-detail','关羽补充动作']]){
  if(!F[id][0].trunk)continue;
  const base=source(id),ref=F[base][0];
@@ -14,9 +14,11 @@ for(const [id,name] of [...S.cast,...officers,['guan-detail','关羽补充动作
   if(Math.abs(pct)>10.001)throw Error([name,id,i,k,pct].join(' '));
  }
 }
-for(const [row,key] of ['dao','li','chun','jie','xun'].entries()){
- const actor=report.actors[key],neutral=F[key][0],frames=F['officer-forms'].slice(row*4,row*4+4);
- actor.poses+=frames.length;actor.atlases.push('officer-forms / '+row);
+const strikes=['dao','li','chun','jie','xun'].map((id,row)=>[id,'officer-forms',row*4,4]);
+strikes.push(['yan','command-cuts',0,6],['yuan','command-cuts',6,6],['pin','command-cuts',12,4]);
+for(const [key,atlas,start,count] of strikes){
+ const actor=report.actors[key],neutral=F[key][0],frames=F[atlas].slice(start,start+count);
+ actor.poses+=frames.length;actor.atlases.push(atlas+' / '+(start+1)+'–'+(start+count));
  for(const frame of frames)for(const landmark of ['head','trunk']){
   if(Math.abs(frame[landmark]/neutral[landmark]-1)>.026)throw Error(key+' changes size in its chapter strike');
  }

@@ -5,7 +5,7 @@ const cp=require('node:child_process'), assert=require('node:assert/strict');
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ritual-duel-'));
  cp.execFileSync('python3',['-m','zipfile','-e','dist/3K-Warriors.zip',dir]);
- const browser=await chromium.launch({channel:'chrome'});
+ const browser=await chromium.launch({channel:'chrome',args:['--mute-audio']});
  try{
   const page=await browser.newPage({viewport:{width:1200,height:760}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -41,9 +41,49 @@ const cp=require('node:child_process'), assert=require('node:assert/strict');
    g.moment=null;g.notice=0;leader.x=g.cam+600;leader.y=g.p.y;leader.mount=650;
    leader.attack=null;leader.cd=0;leader.turn=0;leader.stun=0;K.tick(g);
    Paint.draw(g);if(!g.bolts.length)throw Error('雷阵未标记');
-   return result.toDataURL('image/jpeg',.94).split(',')[1];
+   // Start a fresh cast at the phase threshold and follow live simulation ticks.
+   g.bolts=[];g.items=[];leader.hp=Math.floor(leader.max*.55);leader.attack=null;leader.turn=leader.cd=0;
+   g.p.x=g.cam+410;g.p.face=1;g.p.inv=600;leader.x=g.p.x+175;leader.y=g.p.y;
+   K.tick(g);
+   if(leader.phase!==2||leader.attack?.label!=='连环落雷'||g.bolts.length!==2)throw Error('二阶段雷阵');
+   const [first,second]=g.bolts;
+   if(second.t-first.t!==14||second.x-first.x!==80)throw Error('两道雷的落点或间隔');
+   const board=document.createElement('canvas');board.width=1320;board.height=355;
+   const ink=board.getContext('2d'),view=document.querySelector('#screen canvas');
+   ink.fillStyle='#24211e';ink.fillRect(0,0,1320,355);ink.fillStyle='#f4dbab';
+   ink.font='bold 23px "Songti SC",serif';ink.fillText('张角二阶段　／　连环落雷',16,30);
+   const positions=[['双圈预警',0],['第一道落在脚下',first.t],['第二道落在身前',second.t]];
+   let elapsed=0;
+   for(const [i,[caption,t]] of positions.entries()){
+    while(elapsed<t){K.tick(g);elapsed++;}
+    Paint.draw(g);const scale=view.width/960;
+    const cx=(first.x+second.x)/2-g.cam;
+    ink.drawImage(view,(cx-298)*scale,(first.y-335)*scale,620*scale,385*scale,i*440+4,46,432,268);
+    ink.font='bold 18px "Songti SC",serif';ink.fillText(caption,14+440*i,341);
+   }
+   const jpg=canvas=>canvas.toDataURL('image/jpeg',.94).split(',')[1];
+   const storm=document.createElement('canvas');storm.width=1280;storm.height=710;
+   const art=storm.getContext('2d');art.fillStyle='#20201c';art.fillRect(0,0,1280,710);
+   function capture(index,title){
+    Paint.draw(g);const x=(index%2)*640,y=Math.floor(index/2)*355;
+    art.drawImage(view,x,y,640,320);art.fillStyle='#ecdcb5';art.font='bold 19px "Songti SC",serif';art.fillText(title,x+13,y+345);
+   }
+   Object.assign(leader,{hp:100,attack:null,stun:0,cd:0,mount:0,y:g.p.y,x:g.p.x+80});
+   g.p.mount=0;g.p.hp=g.p.max;leader.x=g.p.x+136;leader.y=g.p.y+7;g.bolts=[];K.tick(g);if(leader.phase!==3||leader.hp!==leader.max)throw Error('显圣失败');
+   g.moment=null;leader.cd=0;g.p.inv=0;K.tick(g);
+   while(leader.attack.t<leader.attack.startup)K.tick(g);
+   if(g.p.paralyzedUntil!==g.t+60)throw Error('掌心雷未命中');capture(0,'掌心雷　命中后一秒麻痹');
+   leader.x=g.p.x+245;while(leader.attack?.mode!=='thunder')K.tick(g);
+   if(g.bolts.length!==3)throw Error('天外三雷数量');g.p.inv=999;
+   while(g.bolts[0].t>0)K.tick(g);capture(1,'天外三雷　同时落下');
+   leader.hp=49;K.tick(g);const start=leader.storm.start;g.p.x-=119;g.p.y+=17;
+   while(g.t<start+131)K.tick(g);g.moment=null;capture(2,'万雷归地　腾空布雷');
+   while(g.t<start+299)K.tick(g);capture(3,'第五秒末　俯冲至雷印');
+   return {poses:jpg(result),thunder:jpg(board),ascended:jpg(storm)};
   });
-  fs.writeFileSync('docs/qa/zhang-jiao.jpg',Buffer.from(proof,'base64'));
+  fs.writeFileSync('docs/qa/zhang-jiao.jpg',Buffer.from(proof.poses,'base64'));
+  fs.writeFileSync('docs/qa/zhang-jiao-thunder.jpg',Buffer.from(proof.thunder,'base64'));
+  fs.writeFileSync('docs/qa/zhang-jiao-ascension.jpg',Buffer.from(proof.ascended,'base64'));
   assert.deepEqual(errors,[]);console.log('Hidden duel, independent mounted/foot casting, ground warning and recovery rendered from the ZIP.');
  }finally{await browser.close();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exit(1)});

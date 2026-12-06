@@ -1,5 +1,5 @@
 {
-  "zip": "c724b5044c1b57d4286f3eaf29b4517ebd46b49225e6bc7ab7bcd2752227051a",
+  "zip": "dfbd6f61353ffcc8b9446d832e1f10458f0933d900ae30d08eb7139a4bdc1701",
   "units": "game px, hand-marked projected body landmarks",
   "actors": {
     "guan": {
@@ -313,10 +313,11 @@
     },
     "yuan": {
       "name": "夏侯渊",
-      "poses": 18,
+      "poses": 24,
       "atlases": [
         "yuan",
-        "yuan-seat"
+        "yuan-seat",
+        "command-cuts / 7–12"
       ],
       "faceHeight": 144,
       "head": 20,
@@ -339,21 +340,21 @@
       "atlases": [
         "xun",
         "xun-seat",
-        "officer-forms / 4"
+        "officer-forms / 17–20"
       ],
       "faceHeight": 140,
       "head": 17.4,
-      "trunk": 51.52,
+      "trunk": 51.44,
       "maxHeadDelta": {
         "percent": 0
       },
       "maxTrunkDelta": {
-        "pose": "xun-seat / 1",
-        "percent": -3.009
+        "pose": "xun / 4",
+        "percent": 1.905
       },
       "attackGrowth": {
         "head": 0,
-        "trunk": 0
+        "trunk": 0.12
       }
     },
     "li": {
@@ -362,7 +363,7 @@
       "atlases": [
         "li",
         "li-seat",
-        "officer-forms / 1"
+        "officer-forms / 5–8"
       ],
       "faceHeight": 136,
       "head": 16.845425301988843,
@@ -431,7 +432,7 @@
       "atlases": [
         "dao",
         "dao-seat",
-        "officer-forms / 0"
+        "officer-forms / 1–4"
       ],
       "faceHeight": 139,
       "head": 17.38,
@@ -455,7 +456,7 @@
       "atlases": [
         "jie",
         "jie-seat",
-        "officer-forms / 3"
+        "officer-forms / 13–16"
       ],
       "faceHeight": 139,
       "head": 16.64583206461601,
@@ -474,10 +475,11 @@
     },
     "yan": {
       "name": "晏明",
-      "poses": 18,
+      "poses": 24,
       "atlases": [
         "yan",
-        "yan-seat"
+        "yan-seat",
+        "command-cuts / 1–6"
       ],
       "faceHeight": 139,
       "head": 19.55,
@@ -591,7 +593,7 @@
       "atlases": [
         "chun",
         "chun-seat",
-        "officer-forms / 2"
+        "officer-forms / 9–12"
       ],
       "faceHeight": 136,
       "head": 19.78,
@@ -633,10 +635,11 @@
     },
     "pin": {
       "name": "文聘",
-      "poses": 18,
+      "poses": 22,
       "atlases": [
         "pin",
-        "pin-seat"
+        "pin-seat",
+        "command-cuts / 13–16"
       ],
       "faceHeight": 137,
       "head": 19.89,
@@ -661,5 +664,5 @@
     "standingWithers": 146.11,
     "standingSaddle": 138.71
   },
-  "poses": 622
+  "poses": 638
 }

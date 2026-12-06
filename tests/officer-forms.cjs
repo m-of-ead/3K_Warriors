@@ -70,6 +70,20 @@ const {chromium}=require('playwright');
          if(!pixels.some((v,k)=>k%4===3&&v>210))throw Error(e.title+'手腕脱离 '+facing);
         }
        }
+       // Follow the visible shaft at packaged resolution. Keep the axis clear of the face.
+       const [butt,tip]=m.spearEnds,dx=tip[0]-butt[0],dy=tip[1]-butt[1];
+       const clearance=Math.abs(dx*(butt[1]-m.face[1])-dy*(butt[0]-m.face[0]))/Math.hypot(dx,dy);
+       if(clearance<m.head*.65)throw Error(e.title+'枪杆经过面部');
+       const shaft=document.createElement('canvas');shaft.width=m.crop[2];shaft.height=m.crop[3];
+       const sc=shaft.getContext('2d',{willReadFrequently:true});
+       sc.drawImage(art[p.id],...m.crop,0,0,shaft.width,shaft.height);
+       let gap=0;
+       for(let n=3;n<=97;n++){
+        const wx=(m.origin[0]+butt[0]+dx*n/100)*Poses.density,wy=(m.origin[1]+butt[1]+dy*n/100)*Poses.density;
+        const pixels=sc.getImageData(Math.round(wx)-2,Math.round(wy)-2,5,5).data;
+        gap=pixels.some((v,j)=>j%4===3&&v>85)?0:gap+1;
+        if(gap>2)throw Error(e.title+'枪杆断开于 '+n+'%');
+       }
        hands.save();hands.beginPath();hands.rect(left,top,347,250);hands.clip();
        const centerX=(m.otherWrist[0]+m.grip[0])/2,centerY=(Math.min(m.face[1],m.otherWrist[1],m.grip[1])+Math.max(m.belt[1],m.otherWrist[1],m.grip[1]))/2;
        hands.translate(left+174,top+124);hands.scale(2.05,2.05);

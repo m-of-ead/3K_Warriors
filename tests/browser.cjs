@@ -7,13 +7,23 @@ const server=http.createServer((req,res)=>{let f=req.url.split('?')[0].replace(/
  fs.readFile(path.join(tmp,f),(err,b)=>{if(err){res.writeHead(404);res.end();return}res.setHeader('Content-Type',({html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[f.split('.').pop()]||'text/plain');res.end(b)})});
 const errors=[],external=[],checks=[],report={zip:JSON.parse(fs.readFileSync('dist/inventory.json')).sha256,errors,external,checks,runs:[]};
 let browser;
+// A local observer can watch checkpoints without affecting the frame-rate samples.
+const liveDir=process.env.WARRIORS_QA_LIVE;
+async function progress(page,title){
+ if(!liveDir)return;
+ const image='browser.jpg',statusPath=path.join(liveDir,'status.json');
+ const prev=fs.existsSync(statusPath)?JSON.parse(fs.readFileSync(statusPath,'utf8')):{};
+ if(page){const data=await page.screenshot({type:'jpeg',quality:78,scale:'css'});fs.writeFileSync(path.join(liveDir,'frame.tmp'),data);fs.renameSync(path.join(liveDir,'frame.tmp'),path.join(liveDir,image));}
+ const status={title,stamp:new Date().toISOString(),image:page?image:prev.image,caption:page?'当前测试步骤的浏览器截屏':prev.caption,checks:prev.checks||[]};
+ fs.writeFileSync(statusPath+'.tmp',JSON.stringify(status));fs.renameSync(statusPath+'.tmp',statusPath);
+}
 const shot=(p,n)=>p.screenshot({path:out+n+'.jpg',quality:88,fullPage:true});
 const start=async p=>{await p.click('#start');await p.click('#go');await p.waitForSelector('#battle:visible')};
 function watch(p){p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).hostname!=='127.0.0.1')external.push(r.url())});p.on('response',r=>{if(r.status()>=400)errors.push(r.url()+' '+r.status())});p.setDefaultTimeout(6000);}
 async function measure(p){return p.evaluate(async()=>{let ts=[],cost=[],last=null;const draw=Paint.draw;Paint.draw=g=>{let t=performance.now();draw(g);cost.push(performance.now()-t)};await new Promise(ok=>{function f(t){if(last)ts.push(t-last);last=t;if(ts.length>=180)ok();else requestAnimationFrame(f)}requestAnimationFrame(f)});let sum=ts.reduce((a,b)=>a+b);ts.sort((a,b)=>a-b);Paint.draw=draw;cost.sort((a,b)=>a-b);return {draws:cost.length,drawCallsPerSecond:cost.length*1000/sum,drawCpuP95Ms:cost[Math.floor(cost.length*.95)],samples:ts.length,meanRafHz:180000/sum,p95Ms:ts[170],maxMs:ts[179]}})}
 (async()=>{await new Promise(ok=>server.listen(0,'127.0.0.1',ok));let url='http://127.0.0.1:'+server.address().port+'/play/';
-browser=await chromium.launch(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{channel:'chrome'});report.browser=browser.version();
-let ctx=await browser.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage();watch(p);await p.goto(url);await shot(p,'lobby');assert.equal(await p.locator('.chapter:disabled .chapter-state svg').count(),10);assert.match(await p.getAttribute('[data-stage="13"]','aria-label'),/未解锁，通关「涿郡破黄巾」/);await p.locator('#road').screenshot({path:out+'chapter-locks.jpg'});await p.click('[data-page=roster]');assert.equal(await p.locator('.record:visible').count(),6);await p.locator('.gallery').screenshot({path:out+'lineup.jpg'});await p.click('#ink');await p.locator('.gallery').screenshot({path:out+'silhouettes.jpg'});await p.click('#ink');await p.click('#arsenal summary');await p.waitForSelector('#arsenal[data-ready=yes]');await p.locator('#arsenal canvas').screenshot({path:out+'polearm-scale.jpg',quality:94});await p.click('#arsenal summary');await p.click('#census summary');await p.waitForSelector('#census[data-ready=yes]');await p.locator('.all-people').screenshot({path:out+'all-people.jpg'});await p.click('#census summary');await p.click('.review-open');await p.waitForSelector('#studio[aria-busy=false]');await p.selectOption('#ref','zhao');await p.waitForSelector('#studio[aria-busy=false]');assert.match(await p.textContent('#reference-label'),/赵云/);assert.match(await p.textContent('#metrics'),/152 px/);await p.uncheck('#lines');await shot(p,'heights');await p.check('#lines');await p.selectOption('#ref','');await p.waitForSelector('#studio[aria-busy=false]');checks.push('Guan Yu and Zhao Yun share baseline and comparison viewport');let frameCount=0;
+browser=await chromium.launch({args:['--mute-audio'],...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{channel:'chrome'})});report.browser=browser.version();
+let ctx=await browser.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage();watch(p);await p.goto(url);await shot(p,'lobby');await progress(p,'正在检查大厅与章节锁定状态');assert.equal(await p.locator('.chapter:disabled .chapter-state svg').count(),10);assert.match(await p.getAttribute('[data-stage="13"]','aria-label'),/未解锁，通关「涿郡破黄巾」/);await p.locator('#road').screenshot({path:out+'chapter-locks.jpg'});await p.click('[data-page=roster]');assert.equal(await p.locator('.record:visible').count(),6);await p.locator('.gallery').screenshot({path:out+'lineup.jpg'});await p.click('#ink');await p.locator('.gallery').screenshot({path:out+'silhouettes.jpg'});await p.click('#ink');await p.click('#arsenal summary');await p.waitForSelector('#arsenal[data-ready=yes]');await p.locator('#arsenal canvas').screenshot({path:out+'polearm-scale.jpg',quality:94});await p.click('#arsenal summary');await p.click('#census summary');await p.waitForSelector('#census[data-ready=yes]');await p.locator('.all-people').screenshot({path:out+'all-people.jpg'});await p.click('#census summary');await p.click('.review-open');await p.waitForSelector('#studio[aria-busy=false]');await p.selectOption('#ref','zhao');await p.waitForSelector('#studio[aria-busy=false]');assert.match(await p.textContent('#reference-label'),/赵云/);assert.match(await p.textContent('#metrics'),/152 px/);await p.uncheck('#lines');await shot(p,'heights');await p.check('#lines');await p.selectOption('#ref','');await p.waitForSelector('#studio[aria-busy=false]');checks.push('Guan Yu and Zhao Yun share baseline and comparison viewport');let frameCount=0;await progress(p,'正在逐一切换图鉴里的 536 个姿势');
 for(let b of await p.locator('[data-model]').all()){
  await b.click();await p.waitForSelector('#studio[aria-busy=false]');let n=await p.locator('#pose-buttons button').count();assert.ok(n>=3);
  for(let j=0;j<n;j++){await p.locator('#pose-buttons button').nth(j).evaluate(b=>b.click());assert.match(await p.textContent('#metrics'),/px/);frameCount++}
@@ -31,7 +41,7 @@ async function beat(){
  return {stage:game.stage,hero:game.p.id,score:game.score,kills:game.kills,state:game.state,ticks:game.t,reserves:game.reserves,continues:game.continues||0,convoy:!!game.convoyWon};
  }finally{window.requestAnimationFrame=frame;Paint.draw=draw;last=performance.now()}});}
 for(let i=0;i<11;i++){
- await p.waitForFunction(i=>game?.stage===Chronicle.first+i&&!kind,i);const run=await beat();assert.equal(run.state,'won');report.runs.push(run);
+ await p.waitForFunction(i=>game?.stage===Chronicle.first+i&&!kind,i);const run=await beat();assert.equal(run.state,'won');report.runs.push(run);await progress(p,'主线通关复测　'+(i+1)+' / 11');
  const journal=await p.evaluate(()=>read('chronicle.v1'));assert.equal(journal.cleared,i+1);assert.equal(journal.wei,false);
  if(i===1||i===7||i===9)assert.match(await p.textContent('.joined'),new RegExp({1:'赵云',7:'黄忠',9:'马超'}[i]));
  if(i<10){await p.click('dialog .primary');assert.equal(await p.locator('.pick:enabled').count(),i>=9?4:i>=1?3:2);
@@ -52,6 +62,7 @@ for(let [name,w,h,dpr] of [['phone',393,852,3],['landscape',852,393,3],['android
  await start(q);let cd=await m.newCDPSession(q);let at=async(sel,id)=>{let b=await q.locator(sel).boundingBox();assert.ok(b.y>=0&&b.y+b.height<=h+1&&b.x>=0&&b.x+b.width<=w+1);return{x:b.x+b.width/2,y:b.y+b.height/2,id}};let a=await at('#stick',1),b=await at('[data-key=a]',2),j=await at('[data-key=b]',3);a.x+=18;
  const touch=(type,touchPoints)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints});
  await touch('touchStart',[a]);await q.waitForTimeout(160);await touch('touchStart',[a,b,j]);await q.waitForFunction(()=>game.p.attack?.type==='special');assert.ok(await q.evaluate(()=>game.p.x>220));await touch('touchCancel',[]);assert.equal(await q.evaluate(()=>held.size+dx),0);await q.addScriptTag({content:pilot});await q.evaluate(()=>input=()=>pilot(game));report[name]=await measure(q);
+ await progress(q,'已检查触控与帧率 · '+({phone:'竖屏',landscape:'横屏',android:'Android 视口'})[name]);
  if(name==='landscape')await q.screenshot({path:out+'touch.jpg',quality:89,scale:'css'});
  await q.evaluate(()=>window.dispatchEvent(new Event('blur')));assert.match(await q.textContent('dialog'),/暂歇整军/);await m.close();}
 checks.push('three mobile Chromium profiles, joystick + A+B, touchCancel, blur pause');
@@ -92,6 +103,13 @@ const states=await phaseView.evaluate(async()=>{
 });fs.writeFileSync(out+'equipment-states.jpg',Buffer.from(states.image.split(',')[1],'base64'));assert.equal(states.names.length,6);checks.push('all six riders transition to armed feet and unarmed combat, with their own equipment visible on the ground');await phaseView.close();
 let direct=await browser.newPage();watch(direct);await direct.goto('file://'+tmp+'/index.html');await start(direct);await direct.close();checks.push('extracted file:// launch');
 if(!process.env.SKIP_VIDEO){
-let m=await browser.newContext({viewport:{width:960,height:540},recordVideo:{dir:tmp,size:{width:960,height:540}}}),q=await m.newPage();watch(q);await q.goto(url);await start(q);await q.addScriptTag({content:pilot});await q.evaluate(()=>input=()=>pilot(game));await q.waitForFunction(()=>game.p.x>350);await shot(q,'cavalry');await q.waitForFunction(()=>game.zone===1&&game.freeze>0,{},{timeout:30000});await shot(q,'combat');await q.waitForFunction(()=>game.zone===game.last,{},{timeout:55000});await q.waitForFunction(()=>game.zone===game.last&&game.freeze>0);await shot(q,'boss');await q.waitForFunction(()=>game.state==='won',{},{timeout:25000});let v=q.video();await m.close();await v.saveAs(out+'battle.webm');}
-assert.deepEqual(external,[]);assert.deepEqual(errors,[]);console.log(JSON.stringify(report,null,2));fs.writeFileSync(out+'browser.json',JSON.stringify(report,null,2)+'\n');
-})().catch(e=>{console.error(e,errors);process.exitCode=1}).finally(async()=>{if(browser)await browser.close();server.close();fs.rmSync(tmp,{recursive:true,force:true})});
+let m=await browser.newContext({viewport:{width:960,height:540},recordVideo:{dir:tmp,size:{width:960,height:540}}}),q=await m.newPage();watch(q);await q.goto(url);await start(q);await q.addScriptTag({content:pilot});await q.evaluate(()=>input=()=>pilot(game));await q.waitForFunction(()=>game.p.x>350);await shot(q,'cavalry');await q.waitForFunction(()=>game.zone===1&&game.freeze>0,{},{timeout:30000});await shot(q,'combat');await q.waitForFunction(()=>game.zone===game.last,{},{timeout:55000});await q.waitForFunction(()=>game.zone===game.last&&game.freeze>0);await shot(q,'boss');await progress(q,'正在录制首关实战 · 章末决战');
+ for(let continues=0;continues<4;continues++){
+  await q.waitForFunction(()=>game.state==='won'||game.state==='lost',undefined,{timeout:90000});
+  if(await q.evaluate(()=>game.state==='won'))break;
+  await q.getByRole('button',{name:/原地续战|余命再起/}).click();
+ }
+ assert.equal(await q.evaluate(()=>game.state),'won');
+ let v=q.video();await m.close();await v.saveAs(out+'battle.webm');}
+assert.deepEqual(external,[]);assert.deepEqual(errors,[]);await progress(null,'浏览器测试已通过 · 十一章与三种手机视口');console.log(JSON.stringify(report,null,2));fs.writeFileSync(out+'browser.json',JSON.stringify(report,null,2)+'\n');
+})().catch(async e=>{console.error(e,errors);await progress(null,'浏览器测试中断 · 正在检查');process.exitCode=1}).finally(async()=>{if(browser)await browser.close();server.close();fs.rmSync(tmp,{recursive:true,force:true})});

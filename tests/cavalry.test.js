@@ -13,7 +13,10 @@ for(const dir of [-1,1])for(const saddle of [0,650])for(let h=0;h<6;h++){
   const a=p.attack;assert.equal(a.aim.back,true);assert.equal(a.aim.dir,-dir);assert.equal(a.aim.level,!!saddle);
   while(a.t<a.startup&&p.attack)K.tick(g,{x:-dir});
   const [horse,rider]=S.plan(p);assert.equal(p.face,dir);assert.equal(horse.joint,undefined);
-  assert.equal(rider.joint.turn,-1);assert.equal(rider.joint.pitch===0,!!saddle);
+  if(rider.id==='hero-cuts'){
+   const pose=F[rider.id][rider.i];assert.ok(pose.contact[0]<pose.grip[0]);
+   if(pose.propLength)assert.equal(pose.propLength,K.gear[h].length);
+  }else {assert.equal(rider.joint.turn,-1);assert.equal(rider.joint.pitch===0,!!saddle);}
   assert.ok(!K.touches(p,{x:p.x+dir*60,y:p.y,mount:saddle},a));
   for(let n=0;n<70&&e.hp===100;n++)K.tick(g);
   assert.ok(e.hp<100);assert.equal(p.face,dir);

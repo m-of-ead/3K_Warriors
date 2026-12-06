@@ -252,7 +252,15 @@
   },
   "zhang_jiao": {
     "encounter": "A raised open hand calls the storm, opposite hand supports an upright bronze-ring staff; expose both shoulder–elbow–wrist chains.",
-    "poses": "Twelve original full-body drawings on a four-column by three-row transparent sheet. Eight foot and four seated, all share the scale, staff, face, fitted sleeves and yellow armor wrap. The near boot is visible on horseback."
+    "poses": "Twelve original full-body drawings on a four-column by three-row transparent sheet. Eight foot and four seated, all share the scale, staff, face, fitted sleeves and yellow armor wrap. The near boot is visible on horseback.",
+    "ascended": {
+      "masters": [
+        "art/zhang-jiao-ascended.webp",
+        "art/zhang-jiao-ascended-poses.webp"
+      ],
+      "brief": "Silver hair and beard, dark gold eyes, cloud-and-thunder crown with red ribbons, dark green robe with Taiping talismans. Blue-white lightning from exposed fingertips. Hover, project short lightning, summon a storm, dive.",
+      "packing": "tools/ascended_art.py"
+    }
   },
   "officer_forms": {
     "sources": [
@@ -265,6 +273,29 @@
     "packing": [
       "tools/campaign_art.py",
       "tools/officer_forms.py"
+    ]
+  },
+  "mounted_strikes": {
+    "sources": [
+      "art/chapter-arms.webp",
+      "art/cheng-yuanzhi-riding.webp",
+      "art/xiahou-yuan-riding.webp",
+      "art/wen-pin-shield.webp",
+      "art/liu-xun-poses.webp",
+      "art/guan-saddle-strikes.webp",
+      "art/huang-saddle-strikes.webp",
+      "art/ma-saddle-strikes.webp",
+      "art/zhang-saddle-strikes.webp",
+      "art/zhao-wei-saddle-strikes.webp",
+      "art/hero-rear-strikes.webp"
+    ],
+    "brief": "Paint Cheng Yuanzhi and Xiahou Yuan from helmet to stirrup throughout the mounted saber swing. Keep the far leg behind the horse. Show the front of Wen Pin’s shield to the opponent, his sword in the opposite hand. Carry the spear in front of Li Dian and Liu Xun with the butt visible and the shaft continuous.",
+    "packing": [
+      "tools/saddle_art.py",
+      "tools/cavalry_art.py",
+      "tools/officer_forms.py",
+      "tools/campaign_art.py",
+      "tools/hero_saddle_art.py"
     ]
   }
 }
