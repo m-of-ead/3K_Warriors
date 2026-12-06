@@ -75,3 +75,6 @@
 ## 复现
 
 用 `python3 tools/inspect_pose.py guan horse rider` 输出手工标点预览。原始标点在 `tools/landmarks.py`。运行 `python3 tools/art.py`、`python3 tools/role-report.py`、`node tools/spec.cjs`、`python3 tools/build.py`。运行 `node --test tests/*.test.js` 与 `node tests/browser.cjs`。安装 ffmpeg 后可执行 `node tests/motion.cjs` 生成新旧对照，支持通过 FFMPEG 指定可执行文件，需要旧提交 c2972b1 的 Git 历史。
+
+## 历史人物与装备参考库
+[人物卡、服装甲胄、兵器、马匹及史料](../../references/historical-reference/README.md)。独立历史研究与原创建议，引用 ID 可跨人物复用；此处实际游戏校阅和实现不被覆盖。
