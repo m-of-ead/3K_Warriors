@@ -17,12 +17,17 @@ def sha(data):
 
 def inventory():
     paths = set(Path('art').glob('*.webp')) | set(Path('art').glob('*.json'))
+    paths.update(Path('art/prologue').glob('*.webp'))
     paths.update(f for f in Path('assets').iterdir() if f.suffix in ('.png','.webp','.m4a'))
     paths.add(Path('src/audio.js'))
     return {p.as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
 
 def recipe(path):
     name = Path(path).stem
+    if path.startswith('art/prologue/') or name=='overture':
+        return 'docs/narrative/prologue/storyboard.md / tools/prologue_art.py'
+    if name=='ch01-voice':
+        return 'docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py'
     if name.startswith('ch01-') or name in ('overture','chapter-cast','camp-ground'):
         return 'docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py'
     if name.endswith('-march') or path.startswith('assets/') and name in ('guard','archer','elite','levy','retainer','en'):

@@ -93,15 +93,21 @@ def voiced_line(speaker,line,limit):
 def render(model,encoder):
     timings=json.loads(subprocess.check_output(['node','-e',
         "console.log(JSON.stringify(require('./src/director').sequences))"],text=True))
-    if sum(row[1] for row in timings['opening'])!=OPENING_SECONDS:raise ValueError('Opening mix timing changed')
+    # Keep the existing battlefield and epilogue stems on their original cue clock.
+    # The new overture is mixed separately and joined at the first camp downbeat.
+    from prologue_score import speech, render as title_score, DURATION
+    battlefield = [row for row in timings['opening'] if row[0].startswith('C')]
+    cut = OPENING_SECONDS - sum(row[1] for row in battlefield)
+    if sum(row[1] for row in timings['opening'] if row[0].startswith('P')) != DURATION:
+        raise ValueError('Painted prologue and soundtrack timing differ')
     if sum(row[1] for row in timings['ending'])!=ENDING_SECONDS:raise ValueError('Ending mix timing changed')
     music=score()
     voices=np.zeros_like(music)
     duck=np.ones_like(music)
     vits=sherpa.OfflineTtsVitsModelConfig(model=str(model/'model.int8.onnx'),tokens=str(model/'tokens.txt'),lexicon=str(model/'lexicon.txt'))
     speaker=sherpa.OfflineTts(sherpa.OfflineTtsConfig(model=sherpa.OfflineTtsModelConfig(vits=vits,num_threads=2)))
-    at=0
-    for cue,seconds,_,line,_ in timings['opening']+timings['ending']:
+    at=cut
+    for cue,seconds,_,line,_ in battlefield+timings['ending']:
         if line and cue not in ('E01','C04','C05'):
             sound=voiced_line(speaker,line,seconds-.35)
             start=round((at+.17)*RATE);end=start+len(sound)
@@ -120,7 +126,13 @@ def render(model,encoder):
         wav=Path(tmp)/'mix.wav'
         with wave.open(str(wav),'wb') as f:
             f.setparams((1,2,RATE,0,'NONE','not compressed'));f.writeframes((mix*32767).astype('<i2').tobytes())
-        subprocess.run([encoder,'-loglevel','error','-y','-i',str(wav),'-c:a','aac','-b:a','56k',
+        folder=Path(tmp)
+        speech(model,folder)
+        title_score(Path('/Library/Application Support/GarageBand/Instrument Library/Sampler/Sampler Files'),folder,encoder)
+        layout='aresample=32000,aformat=channel_layouts=stereo'
+        filters=f'[0:a]volume=-0.8dB,{layout}[p];[1:a]atrim=start={cut},asetpts=PTS-STARTPTS,{layout}[c];[p][c]concat=n=2:v=0:a=1[out]'
+        subprocess.run([encoder,'-v','error','-y','-i',str(folder/'mix.wav'),'-i',str(wav),
+                        '-filter_complex',filters,'-map','[out]','-c:a','aac','-b:a','72k',
                         '-movflags','+faststart','assets/ch01-voice.m4a'],check=True)
 
 if __name__=='__main__':

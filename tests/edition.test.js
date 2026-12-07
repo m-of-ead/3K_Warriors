@@ -20,7 +20,7 @@ test('every hero plays six complete forward paintings at one scale in either pla
 test('the whole village departs independently before either party can enter combat',()=>{
  const solo=K.create(0,12,0,{opening:true}),duo=K.create(0,12,0,{opening:true,secondHero:2});
  const seen=new Map(),u={a:true,x:1,b:true};
- for(let t=0;t<1900&&solo.opening;t++){
+ for(let t=0;t<60*40&&solo.opening;t++){
   const {people}=solo.opening;
   assert.deepEqual(solo.opening,duo.opening);
   assert.equal(solo.t,0);assert.equal(duo.t,0);assert.equal(solo.score,0);

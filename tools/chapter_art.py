@@ -1,10 +1,11 @@
-"""Pack the four painted comic plates and registered, whole-body actors."""
+"""Pack the painted prologue and registered, whole-body actors."""
 import json
 import subprocess
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 from image_util import parts
+from prologue_art import build as build_prologue
 
 ART=Path('art')
 OUT=Path('assets')
@@ -14,11 +15,7 @@ def source(name):
     return Image.open(ART/('ch01-'+name+'.webp'))
 
 def build():
-    panels=Image.new('RGB',(2080,1040))
-    for i in range(4):
-        im=ImageOps.fit(source('scroll'+str(i+1)),(1040,520),Image.Resampling.LANCZOS)
-        panels.paste(im,(i%2*1040,i//2*520))
-    panels.save(OUT/'overture.webp',quality=74,method=6)
+    build_prologue()
     grounds=Image.new('RGB',(960,960))
     for row,name in enumerate(('camp','after-field')):
         grounds.paste(ImageOps.fit(source(name),(960,480),Image.Resampling.LANCZOS),(0,row*480))

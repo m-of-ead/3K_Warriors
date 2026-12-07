@@ -47,3 +47,9 @@
 [导演复看及实测响度](chapter-01-production.md) · [前后对照](evidence/direction-review.jpg) · [可玩包及 SHA-256](../../dist/inventory.json) · [开场有声短片](evidence/opening-zhang.mp4) · [关羽全章](evidence/chapter-01.mp4)
 
 公开试玩已部署为 f4c47ae，源代码及实录提交为 e0f2f60。重新打开线上游戏，从点将进入“汉末，井绳垂到底”，交还控制后可走位。浏览器读取的 128 个文件与已实玩的 ZIP 逐项 SHA-256 一致。两段直播放映文件均返回 MP4 文件头。[线上试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one/) · [31 秒有声开场](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one-review.mp4) · [关羽全章录像](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one-film.mp4)
+
+### 甲子片头 · 五镜重制
+
+第一章前 18 秒已替换为五幅原创原画与新编管弦主题。讲席张角沿用营帐定妆，军中执旗、击鼓由信众承担。已从打包版点将并游玩到战报。导演候选待独立艺术评审、原声表演与真机外放评听。[实录与原声](prologue/mix.md) · [讲席及队伍细部](prologue/command-detail.jpg)
+
+美术已按现行游戏原画建立[六将统一母版](../roles/casting/README.md)。关张先行复核，随后补全四将。六张五视图均带统一厘米尺。黄忠的静止背具及骑姿已重绘。第一章征募镜的右手经原尺寸与[双人游戏实录](prologue/prologue.mp4)复核。

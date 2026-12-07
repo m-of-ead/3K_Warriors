@@ -78,3 +78,5 @@
 
 ## 历史人物与装备参考库
 [人物卡、服装甲胄、兵器、马匹及史料](../../references/historical-reference/README.md)。独立历史研究与原创建议，引用 ID 可跨人物复用；此处实际游戏校阅和实现不被覆盖。
+
+六将的正面、背面、独立左右侧、四分之三、高清面部、表情、装备和骑乘原画收录在[角色母版](casting/README.md)。[身高总表](casting/standing.jpg)按游戏尺度排列。[步姿对照](casting/runtime-comparison.jpg)提供实际贴图的待机和第一步。

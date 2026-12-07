@@ -1,34 +1,30 @@
 // First chapter artwork is loaded only on the Zhuo battlefield.
 const FirstChapter = (() => {
   function drawComic(c,art,scene,shot) {
-    const index=scene.index,u=scene.local/shot.length;
-    const atlas=art['overture'],w=atlas.width/2,h=atlas.height/2;
-    function plate(i,t) {
-      const ox=(i%2)*w,oy=Math.floor(i/2)*h;
-      // Dolly the entire painted frame as a rigid plane. Faces and straight
-      // architecture share the same scale, even during a transition.
-      const shots=[
-        [1.035,1.095,.67,.42], [1.075,1.025,.34,.45],
-        [1.085,1.085,.31+.40*t,.46], [1.075,1.025,.48,.42]
-      ];
-      const [from,to,fx,fy]=shots[i],zoom=from+(to-from)*Director.ease(t);
-      const scale=960/w*zoom,width=w*scale,height=h*scale;
-      c.drawImage(atlas,ox,oy,w,h,(960-width)*fx,(480-height)*fy,width,height);
+    const atlas=art.overture;
+    const t=scene.local/60;
+    const index=scene.index===0?0:scene.index===1?(t<2.13?1:2):scene.index+1;
+    function cel(x,y,w,h,dx,dy) {
+      c.drawImage(atlas,1920+x,480+y,w,h,dx,dy,w,h);
     }
-    plate(index,u);
-    if(index&&scene.local<17) {
-      const edge=960*Director.ease(scene.local/17);
-      c.save();c.beginPath();c.moveTo(edge+45,0);c.lineTo(960,0);c.lineTo(960,480);
-      c.lineTo(edge-45,480);c.closePath();c.clip();plate(index-1,1);c.restore();
-      c.strokeStyle='#281914';c.lineWidth=5;c.beginPath();c.moveTo(edge+45,0);c.lineTo(edge-45,480);c.stroke();
+    c.drawImage(atlas,index%3*960,Math.floor(index/3)*480,960,480,0,0,960,480);
+    if(index===0) {
+      const stops=[[483,373,.14],[519,353,.31],[551,372,.57]];
+      stops.forEach(([x,y,contact],i)=>{
+        const elapsed=t-contact;
+        if(elapsed<-.13)return;
+        const lift=elapsed<0?65*(1-((elapsed+.13)/.13)**2):
+          elapsed<.11?4*Math.sin(Math.PI*elapsed/.11):0;
+        cel(350+i*30,185,28,18,x-14,y-9-lift);
+      });
+      if(t<.11){c.fillStyle='rgba(22,14,10,'+(1-t/.11)+')';c.fillRect(0,0,960,480);}
+    } else if(index===1) {
+      c.save();c.translate(232,126);c.rotate(.013*Math.sin(2.5*t));
+      cel(0,180,246,128,-232,-108);c.restore();
+    } else if(index===4) {
+      const progress=Director.ease(scene.local/shot.length);
+      cel(0,0,730,178,-7*progress,-2*progress);
     }
-    // Low dust over the road. Screen-space particles sit in front of the ink.
-    c.fillStyle=index===2?'#29221b':'#ebc996';
-    for(let j=0;j<17;j++){
-      const x=(j*137+scene.t*(.16+j%3*.13))%1030-30;
-      c.globalAlpha=.14+(j%3)*.03;c.beginPath();c.ellipse(x,340+(j*51)%105+4*Math.sin((scene.t+j)/26),3+j%3,1,0,0,Math.PI*2);c.fill();
-    }
-    c.globalAlpha=1;
   }
   function caption(c,drawText,shot) {
     const shade=c.createLinearGradient(0,370,0,480);
