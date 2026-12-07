@@ -44,3 +44,7 @@
 关羽居前，张飞与赵云护两翼，魏延、黄忠和马超列次排。观察时从每件兵器的刃尖沿轴追到手指，再辨认其柄尾。手机竖屏完整展示画幅，文字排在画下。[六将主视觉](qa/six-generals.jpg) · [手机构图](qa/six-generals-phone.jpg)
 
 十一章分别使用具名对手的脸谱，章回主图、血条头像与人物五官共用母版，战装按出征姿态配置。脸型和表情的创作依据见[敌将档案](roles/chapter-commanders.md)。
+
+
+## 角色身份的固定参考与四视图
+[Character Casting Bible](roles/casting/README.md) 是六将跨场景的视觉身份基准，实际母版快照和单人参考图板可供图像生成直接引用。新正交视图必须遵守 [一致性协议](roles/casting/CONSISTENCY-PROTOCOL.md) 并经审查；现有头像与右向立姿不是完整正/背/左右视图。角色比例仍以当前校阅为准，不能因绘制新角度改玩法。

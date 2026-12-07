@@ -78,3 +78,7 @@
 
 ## 历史人物与装备参考库
 [人物卡、服装甲胄、兵器、马匹及史料](../../references/historical-reference/README.md)。独立历史研究与原创建议，引用 ID 可跨人物复用；此处实际游戏校阅和实现不被覆盖。
+
+
+## Character Casting Bible
+[六将独立角色视觉参考图册](casting/README.md)：现有真实全身、高清脸部原画、同尺、动作和骑姿；固定 CAST ID、版本和原图哈希，四视图缺口明确标注。新场景必须实际参考母版并审查一致性。

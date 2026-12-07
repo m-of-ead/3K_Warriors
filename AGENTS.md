@@ -34,3 +34,7 @@
 
 ### 考古图版 v1.1 与动态漫画序幕
 新增 [真实考古图版](references/historical-reference/visual-atlas/archaeology-v1.1.md) 和 [首章镜头图像矩阵](references/historical-reference/visual-atlas/chapter-01.md)。优先实际看图，使用VR ID与具体观察；目录线索/图片不可下载状态须明示。用户已确认历史序幕用现有美术风格的动态漫画与旁白/音乐/音效，不做写实3D视频。实时战场演出顺序不变。
+
+
+## Casting Bible（角色生成前必读）
+[六将角色设定图库](docs/roles/casting/README.md) 与 [一致性协议](docs/roles/casting/CONSISTENCY-PROTOCOL.md) 为现有角色的统一视觉身份基准。每次生成动态漫画、关卡插画、头像、动作和新角色视图都必须实际读取 CAST ID/revision、真实面部与身体原图、同尺/装备资料，并登记输入及审阅。六张设定板和原图快照已入库；独立全身/头部正背左右四视图仍待绘制，严禁镜像或现有动作图冒充定稿。优先关羽/张飞，第一章同人跨镜头验证后推广其他四将；用户认可新图及人工验收前不得覆盖母版或改运行资产。详见 [四视图台账](docs/roles/casting/TURNAROUND-STATUS.md)。
