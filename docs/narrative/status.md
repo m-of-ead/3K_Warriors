@@ -45,3 +45,5 @@
 本轮录取关羽全章约 126 秒、张飞开场及双人开场各约 31 秒，均有声轨，运行中未记录脚本异常。首章已重做音乐及旁白、营帐信众、两军衣装、刘备骑乘与下马、村口战后构图。已在 Chrome 和 iPhone 模拟器走过十七回。374 项逻辑检查通过。首次游玩的阵营辨识及真机扬声器评听待独立验收。
 
 [导演复看及实测响度](chapter-01-production.md) · [前后对照](evidence/direction-review.jpg) · [可玩包及 SHA-256](../../dist/inventory.json) · [开场有声短片](evidence/opening-zhang.mp4) · [关羽全章](evidence/chapter-01.mp4)
+
+公开试玩已部署为 f4c47ae，源代码及实录提交为 e0f2f60。重新打开线上游戏，从点将进入“汉末，井绳垂到底”，交还控制后可走位。浏览器读取的 128 个文件与已实玩的 ZIP 逐项 SHA-256 一致。两段直播放映文件均返回 MP4 文件头。[线上试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one/) · [31 秒有声开场](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one-review.mp4) · [关羽全章录像](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one-film.mp4)
