@@ -1,23 +1,24 @@
 # Narrative Development Status · 进度与证据台账
 
-更新：2026-12-07。状态：**目标与设计已确认并建档，实施尚未核验。**
+更新：2026-12-07。状态：**第一章候选版可玩，已录取从正常点将到战报的全程。独立评审待进行。**
 上级：[长期目标](../../DEVELOPMENT-OBJECTIVE.md)；[首章导演脚本](chapter-01-yellow-turban.md)；[阶段计划](execution-plan.md)。
 
 现有可玩十一章为保留基线，读取 [chronicle.md](../chronicle.md) 与当前分支实际实现。建档时 main 已确认在 2fa75eaf7b845d80364f46c6e0afb811c13091be；历史研究分支基于 09f2503330a549e282e3a326398f49dc3c1d4f32 的资料库。这里的SHA是读取的历史基线，不代表最新开发提交或本次叙事实现。
 
 | 阶段 | 当前真实状态 | 下一项证据 |
 |---|---|---|
-| 01 Audit | 待执行 | 现有可玩基线、实际流程、资产清单、测试与性能 |
-| 02 Director | 待执行 | 实时演出与状态交接 |
-| 03 Assets | 待执行 | 原创角色、阵营、群演、动画及授权 |
-| 04 Opening | 待执行 | 三种选将完整开场实录 |
-| 05 Integration | 待执行 | 第一章全程可玩、邓茂与程远志、战后衔接 |
-| 06 Refinement | 待执行 | 画面、声音、导演反馈与修改 |
-| 07 Acceptance | 待执行 | 独立评审、回归、设备与包 |
-| 08 Expansion | 未到门槛 | 第一章验收后正式关卡矩阵 |
+| 01 Audit | 可玩基线复核 | 当前开发版有十七回，兼容旧存档；历史十一回记录保留 |
+| 02 Director | 已接入实战 | 同一时钟管理镜头、跳过、对话和控制交接 |
+| 03 Assets | 首章主要人物及连环画可评审 | [六人面貌](evidence/faces.jpg)及[图像来源和修订](chapter-01-production.md) |
+| 04 Opening | 三种点将已实录 | [关羽](evidence/chapter-01.mp4)、[张飞](evidence/opening-zhang.mp4)、[双人](evidence/opening-duo.mp4) |
+| 05 Integration | 全章可玩待评 | 邓茂、程远志、隐藏战、战后与[战报](evidence/chapter-report.jpg) |
+| 06 Refinement | 已完成一轮视觉修订 | [征召群像对照](evidence/muster-before-after.jpg)、[游戏镜头](evidence/shot-review.jpg) |
+| 07 Acceptance | 进行中 | Chrome、iPhone 模拟器已验证；独立玩家、真机、蓝牙手柄及权利评审待补 |
+| 08 Expansion | 未到门槛 | 第一章独立验收后继续正式关卡矩阵 |
 
 ### 当前下一步
-执行 Phase01 并在无阻塞情况下继续 Phase02。先核对当前分支、已有演出与资产，优先复用而非全部重做。尚无针对本目标的运行测试、录像、独立评审或可玩新包；不能把本文件提交当作实现成果。
+
+以相同候选包在真实手机扬声器上评听旁白、用正常游玩距离辨认骑将及双方士卒，并请独立玩家复述募兵、救民、迎战与战后的因果。记录可以复现的时间点和设备，再修订遮挡、表演与声画节奏。[制作与实玩记录](chapter-01-production.md)
 
 ### 每次开发记录（追加，不覆盖旧证据）
 | 日期/执行者 | 阶段 | 状态 | 分支/SHA | 可玩产物/摘要 | 实际验证及链接 | 缺陷/限制 | 下一步 |
@@ -29,3 +30,5 @@
 已在研究分支登记19条来源与图权确认的直链图像及17条待核来源，建立视觉图册、首章镜头映射、图权清单及下载/解码校验脚本。[Visual Atlas](../../references/historical-reference/visual-atlas/README.md)。**图片二进制尚未入库**：当前运行环境 DNS/下载受限；需在联网环境执行 materialize.py 与 --verify 后提交实际文件。Phase03仍待实施，不把图册索引当美术或离线素材验收。
 
 2026-12-07 · 图谱本地化完成。原清单 19 项及新增东汉陶井均已逐件下载。20 张均通过 Pillow 解码、尺寸检查与 SHA-256 离线复验。已目视浏览整套图像；陶井与陶粮仓用于 P01 的村落轮廓。[校验清单](../../references/historical-reference/visual-atlas/manifest.json) · [图谱](../../references/historical-reference/visual-atlas/LOCAL-GALLERY.md)。
+
+2026-12-07 · 首章开发候选包 c99afd6a6900。四镜连环画、九名乡民、三种点将、邓茂与程远志、战后收束接入游戏。373 项逻辑测试通过。Chrome 与 iPhone 模拟器十七回回归通过。真实键盘走位与整章实录见上表。

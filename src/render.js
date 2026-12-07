@@ -8,11 +8,14 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
   if(equipment)names.push(StageArt.bare(who));
   if(partner===0&&(stage<3||equipment))names.push('guan-detail');
  }
+ if(s.panel!=null)names.push('annal-battles');
+ if(s.trait==='bridge'||s.fields)names.push('kin');
+ if(s.fields)names.push(...s.fields,'village-props','gate-officers');
  if(s.officer)names.push(s.officer,StageArt.sheet(StageArt.seat(s.officer)),'officer-faces');
- if(StageArt.hasOfficerForm(s.portrait))names.push('officer-forms');
+ if(s.trait==='mercy'||StageArt.hasOfficerForm(s.portrait))names.push('officer-forms');
  if(s.opener)names.push('admiral',StageArt.sheet(StageArt.seat('admiral')));
- if(stage===Chronicle.first)names.push('ritualist','ritualist-seat','ascended');
- names.push('hero-cuts');
+ if(stage===Chronicle.first)names.push('ritualist','ritualist-seat','ascended','overture','chapter-cast','camp-ground','dao','command-seats',StageArt.seat('guan'),StageArt.seat('zhang'));
+ names.push('hero-cuts','strokes');
  if(s.battleScene==='scene-zhuo')names.push('village-props');
  if(equipment)names.push('armaments',StageArt.bare(id));
  if(!hero&&(stage<3||equipment))names.push('guan-detail');
@@ -50,7 +53,20 @@ function actor(g,o){
  }
  if(p){c.strokeStyle=o.slot===2?'#86dcf8bd':'#ffe5a17d';c.lineWidth=1.5;c.beginPath();c.ellipse(x,o.y,33,6,0,0,Math.PI*2);c.stroke();}
  if(p&&o.inv&&Math.floor(g.t/5)%2)c.globalAlpha=.94;
- StageArt.paint(c,art,parts,x,y,o.face,o.portrait);
+ if(o.title==='邓茂'){
+  const phase=a&&(a.t<a.startup?'wind':a.t<a.startup+a.active?'hit':'recover');
+  if(o.mount&&o.hp){
+   StageArt.paint(c,art,[parts[0]],x,y,o.face);
+   const seat=Poses.frames.horse[parts[0].i].seat;
+   FirstChapter.cast(c,art,phase==='hit'?'deng-ride-hit':'deng-ride',x+seat[0]*o.face,y+seat[1],1,o.face);
+  }else{
+   const key=!o.hp?'fallen':o.stun?'hurt':phase==='wind'?'raise':phase==='hit'?'strike':phase?'recover':o.walk?'step'+(Math.floor((o.stride||0)/18)%3):'guard';
+   FirstChapter.cast(c,art,'deng-'+key,x,y,1,o.face);
+  }
+ }else if(o.title==='程远志'&&!o.mount){
+  const key=!o.hp?'fallen':a?(a.t<a.startup?'wind':a.t<a.startup+a.active?'cut':'guard'):o.walk?'step'+(Math.floor((o.stride||0)/20)%2):'guard';
+  FirstChapter.cast(c,art,'cheng-'+key,x,y,1,o.face);
+ }else StageArt.paint(c,art,parts,x,y,o.face,o.portrait,o.title);
  if(o.phase===3&&a?.mode==='palm'){
   const [hx,hy]=meta.grip;
   const handX=x+o.face*hx,handY=y+hy;
@@ -64,13 +80,95 @@ function actor(g,o){
  if(p&&g.t<o.paralyzedUntil){
   electricLine(x-14,y-96,x+12,y-49,g.t);text('麻痹',x,y+faceY-12,14,'#bcecff','center');
  }
- if(StageArt.aiming(o)&&top.id!=='hero-cuts'&&a.t<=a.startup){let v=StageArt.nock(o);drawArrow(v.x-g.cam,v.y,v.dir,v.length,v.slope);}
+ if(StageArt.aiming(o)&&top.id!=='hero-cuts'&&top.id!=='strokes'&&a.t<=a.startup){let v=StageArt.nock(o);drawArrow(v.x-g.cam,v.y,v.dir,v.length,v.slope);}
  if(o.command&&Duel.exposed(o))text('隙',x,y+faceY,14,gold,'center');
  c.restore();
  if(p&&(g.t<120||g.p2))text((o.slot||1)+'P ▾',x,y+faceY,13,o.slot===2?'#96e6ff':gold,'center');
  if(!p&&o.hp&&o.hp<o.max){rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');}
 }
-function prop(g,o){let x=StageArt.project(o.x,g.cam);if(x< -140||x>1100)return;
+function villageImage(m,x,y){
+ c.drawImage(art['village-props'],...m.crop,x,y,m.crop[2]/m.density,m.crop[3]/m.density);
+}
+function passerby(o){
+ const {x,y,scale,m,cart,origin}=o;
+ c.save();c.translate(x,y);c.scale(-scale,scale);
+ shadow(0,0,35,4);
+ if(cart){
+  const {angle,spin,radius}=cart,bed=Village.clips.cart[0];
+  const wheelX=m.hand[0]-origin+cart.offset;
+  shadow(wheelX,0,45,5);
+  c.save();c.translate(wheelX,-radius);
+  c.save();c.rotate(angle);villageImage(bed,-bed.axle[0],-bed.axle[1]);c.restore();
+  c.rotate(spin);villageImage(Village.clips.wheel[0],-radius,-radius);c.restore();
+ }
+ villageImage(m,-origin,-m.crop[3]/m.density);
+ c.restore();
+}
+// Render cast members through the same registered horse and foot poses used
+// by the combat simulation. Background fighters never enter the target list.
+function extra(g,id,x,y,face,t,opts={}){
+ const o={id,x,y,face,hp:100,z:0,walk:0,stride:0,...opts};
+ const screen=x-g.cam,scale=opts.scale||1;
+ if(screen<-230||screen>1190)return;
+ c.save();c.translate(screen,y);c.scale(scale,scale);shadow(0,0,o.mount?78:33,5);
+ if(id==='liu'){
+  const f=o.walk?[1,2,4,3,2,5][Math.floor(t/9)%6]:0;
+  StageArt.paint(c,art,StageArt.mounted(f),0,0,face);
+  const [sx,sy]=Poses.frames.horse[f].seat;FirstChapter.cast(c,art,opts.point?'liu-point':'liu-rest',sx*face,sy,1,face);
+ }else StageArt.paint(c,art,StageArt.plan(o),0,0,face,o.portrait);
+ c.restore();
+}
+function skirmish(g,t,combat=false){
+ const start=combat?480:1010;
+ for(let j=0;j<2;j++){
+  const x=start+j*209,phase=(t+j*39)%103,y=(combat?296:345)+j*8;
+  const act=n=>({type:'normal',t:n,startup:15,active:9,recovery:16});
+  extra(g,'guard',x+Math.min(12,phase*.5),y,1,t,{scale:combat?.77:.97,attack:phase<40?act(phase):null,stun:phase>=66&&phase<78?6:0});
+  extra(g,'levy',x+75+Math.max(0,12-Math.abs(phase-27)),y+2,-1,t,{scale:combat?.78:.96,attack:phase>=46&&phase<86?act(phase-46):null,stun:phase>=18&&phase<30?6:0});
+ }
+}
+function brothers(g,t,id){
+ const p=Director.ease(t/120),depart=id==='C05',progress=depart?Director.ease(t/120):0;
+ const entry=id==='C04'?-90*(1-p):0;
+ extra(g,'liu',-270+entry,312,1,t,{walk:entry<-.5,point:t>48||depart,scale:.88});
+ const cast=[...new Set(['guan','zhang',...K.party(g).map(q=>q.id)])];
+ for(const [index,name] of cast.entries()){
+  const selected=K.party(g).find(q=>q.id===name),home=-67+index*132,ground=346+index*22;
+  const x=selected?home+(selected.x-home)*progress:home-42*progress;
+  const y=selected?ground+(selected.y-ground)*progress:ground;
+  extra(g,name,x+entry,y,1,t,{mount:650,walk:entry<-.5||depart&&selected?3:0,stride:t*3,scale:(.89+index*.035)*(1-progress)+progress});
+ }
+}
+function departure(g,s){
+ const scene=g.opening,shot=Director.cue(scene,K.party(g)),t=scene.local,id=shot.id;
+ if(id[0]==='P'){
+  FirstChapter.drawComic(c,art,scene,shot);
+  FirstChapter.stamp(c,text,id,'汉末纪事　·　'+'一二三四'[scene.index]);
+ }else if(id==='C01'){
+  FirstChapter.camp(c,art,t);FirstChapter.stamp(c,text,id,'异地　·　黄巾军帐');
+ }else if(id==='B05'){
+  for(const o of [...g.enemies,...K.party(g)].sort((a,b)=>a.y-b.y))actor(g,o);
+ }else if(scene.kind==='ending'){
+  const left=g.cam;
+  extra(g,'guard',left+724+Math.min(t,120)*.45,310,1,t,{scale:.76,walk:1,stride:t*2});
+  extra(g,'liu',left+130+Math.min(scene.t,155)*.57,333,1,t,{walk:scene.t<155,scale:.87,point:id==='E02'});
+  for(const [j,o] of K.party(g).entries())extra(g,o.id,left+515+j*115,373+j*20,-1,t,{...o,x:left+515+j*115,y:373+j*20,walk:0,face:-1,attack:null});
+  const absent=['guan','zhang'].find(h=>!K.party(g).some(p=>p.id===h));
+  if(absent)extra(g,absent,left+358,347,1,t,{mount:650,scale:.90});
+  const m=Village.clips.elder[0];passerby({x:830,y:378,scale:.83,m,origin:m.face[0]});
+ }else{
+  if(id==='C02'||id==='C03'){
+   skirmish(g,scene.t);extra(g,'yan',1490,392,-1,t,{title:'程远志',mount:650,portrait:0});
+  }
+  if(id==='C03'||id==='C04')for(const o of [...scene.people].sort((a,b)=>a.y-b.y))passerby({...o,x:o.x+270-g.cam*.36});
+  if(id==='C04'||id==='C05')brothers(g,t,id);
+  if(id==='C05')for(const e of g.enemies){c.save();c.translate(100*(1-Director.ease(t/119)),0);actor(g,e);c.restore();}
+  village(g,'near');
+ }
+ FirstChapter.caption(c,text,shot);
+}
+function prop(g,o){
+let x=StageArt.project(o.x,g.cam);if(x< -140||x>1100)return;
  if(o.id==='horse'){shadow(x,o.y,94,10);StageArt.paint(c,art,StageArt.mounted(0),x,o.y,o.face||1);
  if(Math.abs(g.p.x-o.x)<75&&!g.p.mount)text(g.p.equipment&&(!g.p.armed||g.p.hp<=g.p.max*K.equipmentRules.unseat)?'伤重难骑':'A · 上马',x,o.y-165,12,gold,'center');return;}
  if(o.id==='torch'){shadow(x,o.y,18,4);rect(x-4,o.y-45,8,45,'#542916');flame(x,o.y-38,34,g.t);if(g.zone===g.last)text('伏火',x,o.y-85,14,gold,'center');return;}
@@ -110,9 +208,17 @@ function tile(g,id,plane,y,w,h){
 }
 // The middle layer follows the village route. The close bank passes below the fighters.
 function village(g,plane){
- const middle=[[0,100,284,150],[1,690,286,120],[2,1150,285,195],[1,1670,284,123],[0,2110,281,142]];
- const edge=[[3,135,499,132],[4,824,505,178],[5,1360,511,215],[3,2020,502,150]];
- const layout=plane==='near'?edge:middle, stride=2500;
+ if(plane==='mid'){
+  const {x,y,scale}=Village.store,m=Village.clips.store[0],w=m.crop[2]/m.density;
+  if(x-g.cam-w*scale/2<960&&x-g.cam+w*scale/2>0){
+   c.save();c.translate(x-g.cam,y);c.scale(scale,scale);
+   shadow(0,-2,w*.42,9);
+   villageImage(m,-w/2,-m.crop[3]/m.density);
+   c.restore();
+  }
+  return;
+ }
+ const layout=[[0,135,499,132],[1,824,505,178],[2,1360,511,215],[0,2020,502,150]],stride=2500;
  const cycle=Math.floor(g.cam*StageArt.rate[plane]/stride);
  for(let j=cycle-1;j<=cycle+1;j++)for(const [i,world,y,w] of layout){
   const x=StageArt.project(world+j*stride,g.cam,plane);
@@ -136,7 +242,7 @@ function field(g){
   tile(g,'ground-zhuo','ground',252,1160,236);
   village(g,'mid');return;
  }
- const stage=K.stages[g.stage],scene=stage.battleScene||'scene'+g.stage;
+ const stage=K.stages[g.stage],scene=stage.fields?.[g.zone]||stage.battleScene||'scene'+g.stage;
  landscape(g,scene);
  rect(-8,-6,980,492,['rgba(194,161,123,.10)','rgba(145,164,180,.11)','rgba(157,111,88,.10)'][stage.biome]);
  // Architecture is painted into the scroll at its own depth. Overlay only
@@ -181,7 +287,12 @@ function draw(g){
  c.setTransform(w/960,0,0,w/960,0,0);
  let s=K.stages[g.stage],p=g.p,h=K.heroes[g.hero];c.save();
  if(g.shake>.5&&!reduced)c.translate(Math.sin(g.t*2.2)*g.shake,Math.cos(g.t)*g.shake*.5);
- field(g);
+ if(!g.opening||!['P01','P02','P03','P04','C01'].includes(Director.cue(g.opening,K.party(g)).id))field(g);
+ if(g.opening){departure(g,s);c.restore();return;}
+ if(g.stage===Chronicle.first&&g.zone===0){
+  if(!g.frontRouted){skirmish(g,g.t,true);extra(g,'yan',850,306,-1,g.t,{title:'程远志',mount:650,portrait:0,scale:.74});}
+  else if(g.t-g.frontRouted<150){const t=g.t-g.frontRouted;extra(g,'yan',850+t*3.8,306,1,t,{title:'程远志',mount:650,portrait:0,walk:4,stride:t*5,scale:.74});}
+ }
  if(g.fire?.t)for(let j=0;j<28;j++)flame(g.fire.x-g.cam-211+j*16,385+14*Math.sin(j*4),60+29*Math.cos(j*7),g.t);
  for(const e of g.enemies)if(e.storm){
   const x=e.storm.x-g.cam,y=e.storm.y;
@@ -190,9 +301,24 @@ function draw(g){
   text('落雷处',x,y+5,15,'#ebfaff','center');c.restore();
  }
  for(const bolt of g.bolts)lightning(g,bolt);
- for(let r of g.hazards){let x=r.x-g.cam;shadow(x,r.y,34,7);text('!',x,r.y,20);text('◆',x,r.y-Math.max(r.t,0)*8,39,'#625043');}
+ for(let r of g.hazards){let x=r.x-g.cam;shadow(x,r.y,34,7);text('!',x,r.y,20);if(r.ember)flame(x,r.y,Math.max(8,36-r.t/2),g.t);else text('◆',x,r.y-Math.max(r.t,0)*8,39,'#625043');}
 
- for(let o of [...g.items,...g.enemies,...K.party(g)].sort((a,b)=>a.y-b.y))if(o.hp===undefined)prop(g,o);else if(o.hp||o===p||o.dead)actor(g,o);
+ if(g.cradle){const x=g.cradle.x-g.cam;shadow(x,370,35,6);c.drawImage(art.kin,580,0,210,250,x-43,268,86,102);text('接应阿斗',x,255,15,gold,'center');}
+ if(g.gate&&g.zone<5){
+  const w=g.gate,xx=w.x-g.cam,d=w.x-w.start,sc=.71,m=Village.clips.porter[Math.floor(d/(27*sc))%6];
+  c.save();c.translate(xx,w.y);c.scale(sc,sc);shadow(0,0,65,6);
+  // The shafts follow the hands. The wheel axle stays on the road.
+  c.save();c.scale(-1,1);c.rotate((m.hand[1]+63)/171);
+  c.drawImage(art.kin,0,0,560,296,-99,-187,280,148);c.restore();
+  c.save();c.translate(0,-40);c.rotate(d/(40*sc));villageImage(Village.clips.wheel[0],-40,-40);c.restore();
+  villageImage(m,-174-m.hand[0],-m.crop[3]/m.density);c.restore();
+  if(!w.passed&&w.risk>0)text(w.risk>=90?'后车受阻':'护住后车',xx,165,14,gold,'center');
+ }
+ if(g.gate&&!g.gate.passed)text('护行　'+(g.escorted||0)+' / 5',850,102,14,gold,'right');
+ if(g.rearguard)text('守桥　'+Math.ceil(g.rearguard/60),850,102,14,gold,'right');
+ if(s.trait==='gallop'&&g.zone>=2){rect(0,0,960,480,'#281b533e');for(let x of [65,882]){rect(x,220,4,75,'#392714');flame(x+2,217,28,g.t);}}
+ const people=[...g.items,...g.enemies,...K.party(g)];
+ for(let o of people.sort((a,b)=>a.y-b.y))if(o.hp===undefined)prop(g,o);else if(o.hp||o===p||o.dead)actor(g,o);
  for(let q of g.shots){
   let x=q.x-g.cam,y=q.y-q.height;
   if(q.kind==='arrow'){drawArrow(x,y,q.dir,q.length,q.slope);continue;}
@@ -210,7 +336,7 @@ function draw(g){
  text(h.name,24,34,23);text('1P   /   '+h.en,85,31,12,gold);text(p.hp+' / '+p.max,248,33,11,cream,'right');
  rect(24,44,226,11,'#b59d71');rect(25,45,224,9,'#332822');rect(26,46,222*p.hp/p.max,7,'#d54d33');
  rect(24,61,140,5,'#3c3430');rect(24,61,140*(p.classic?1:p.qi/100),5,gold);text(p.classic?h.signature:p.qi>=50?'绝技就绪':'蓄气',175,67,10,gold);
- text('CHAPTER   '+String(s.number).padStart(2,'0')+'    /    '+s.name,480,29,14,gold,'center');text(s.zones[g.zone]+'   ·   '+(g.zone+1)+' / '+s.zones.length,480,54,18,cream,'center');
+ text('CHAPTER   '+String(s.index!=null?s.index+1:s.number).padStart(2,'0')+'    /    '+s.name,480,29,14,gold,'center');text(s.zones[g.zone]+'   ·   '+(g.zone+1)+' / '+s.zones.length,480,54,18,cream,'center');
  if(g.p2){
   const two=g.p2,who=K.heroes[two.hero],blue='#8fdcf6';
   text('2P　'+who.name,652,32,20,blue);text(two.hp+' / '+two.max,870,32,12,cream,'right');
@@ -222,7 +348,14 @@ function draw(g){
  if(p.story){let extra=p.id==='ma'?'　马势 '+Math.round(p.drive||0):p.id==='huang'&&p.drawTicks>=26?'　满弓':'';text((p.armed?K.gear[g.hero].name:'徒手')+'　余命 '+g.reserves+'　气 '+Math.floor(p.qi)+extra,24,83,12,gold);}
  let bosses=g.enemies.filter(e=>e.command&&e.hp);
  bosses.forEach((boss,i)=>{let y=(g.p2?80:67)+25*i;
-  if(Number.isInteger(boss.portrait)&&art['officer-faces']){
+  if(boss.gateFace!=null&&art['gate-officers']){
+   const n=boss.gateFace;
+   c.drawImage(art['gate-officers'],n%3*160,Math.floor(n/3)*160,160,160,337,y-1,23,23);
+  }else if(boss.panel!=null&&art['annal-battles']){
+   const im=art['annal-battles'],w=im.width/2,h=im.height/4,j=boss.panel;
+   const [cx,cy]=[[.665,.205],[.665,.18],[.633,.206],[.596,.23],[.685,.219],[.685,.20],[.616,.185],[.61,.204]][j];
+   c.drawImage(im,(j%2+cx)*w-h*.17,(Math.floor(j/2)+cy-.17)*h,h*.34,h*.34,332,y-1,31,31);
+  }else if(boss.portrait>=0&&art['officer-faces']){
    const j=boss.thunder&&boss.phase===3?13:boss.portrait;
    rect(331,y-2,33,33,'#d4a330');
    c.drawImage(art['officer-faces'],j%4*128,Math.floor(j/4)*192,128,128,332,y-1,31,31);
@@ -231,10 +364,10 @@ function draw(g){
  if(g.combo>=2){text(g.combo,26,127,38);text('连 击',29,148,13,gold);}
  if(!g.locked&&g.state==='fight'){rect(800,122,135,36,'#181712db');text('继续行军  →',816,146,18,gold);}
  if(g.moment&&g.moment.until>g.t){banner(g.moment.title,g.moment.line,107);}
- else if(s.scene&&g.zone===0&&g.t<180){
+ else if(s.scene&&g.zone===0&&g.t<180&&!g.shownOpening){
   c.globalAlpha=Math.min(1,(180-g.t)/24);banner(s.date+'　·　'+s.name,s.intro,107);c.globalAlpha=1;
- }else if(s.scene&&g.notice>30){const msg=bosses.length?(bosses[0].convoy?'魏延 · 粮队就在关后！':(bosses[0].title||s.chief)+'　「'+(bosses[0].escape?'解缆！诸军向乌林。':s.line)+'」'):g.relief?'敌方增援从两侧接近':g.zone===0?s.place+'　·　'+s.zones[0]:g.zone===2?s.events[0]:g.zone===g.last-1?s.events[1]:s.zones[g.zone]+'　·　前队接敌';
-  c.globalAlpha=Math.min(1,(g.notice-30)/20);const w=Math.min(850,msg.length*16+48);rect(480-w/2,107,w,31,'#181710df');text(msg,480,128,15,cream,'center');c.globalAlpha=1;
+ }else if(s.scene&&g.notice>30){const msg=bosses.length?(bosses[0].convoy?'魏延 · 粮队就在关后！':bosses[0].title&&bosses[0].title!==s.chief&&!bosses[0].escape?s.zones[g.zone]+' · '+bosses.map(e=>e.title).join('、')+'出阵':(bosses[0].title||s.chief)+'　「'+(bosses[0].escape?'解缆！诸军向乌林。':s.line)+'」'):g.relief?'敌方增援从两侧接近':g.zone===0?s.place+'　·　'+s.zones[0]:g.zone===2?s.events[0]:g.zone===g.last-1?s.events[1]:s.zones[g.zone]+'　·　前队接敌';
+  c.globalAlpha=Math.min(1,(g.notice-30)/20);const w=Math.min(850,msg.length*16+48);const center=bosses.length?Math.min(480,w/2+18):480;rect(center-w/2,99,w,31,'#181710df');text(msg,center,120,15,cream,'center');c.globalAlpha=1;
  }else if(!s.scene&&g.notice>30){c.globalAlpha=Math.min(1,(g.notice-30)/18);rect(393,119,174,35,'#241912db');text(bosses.length?'主将 · '+bosses.map(b=>b.title||Route.names[b.id]).join(' / '):g.relief?'援军 · 夹击':'第 '+'一二三四五六七八九'[g.zone]+' 阵  /  迎敌',480,143,17,cream,'center');c.globalAlpha=1;}
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;

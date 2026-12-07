@@ -221,7 +221,7 @@
       "select-expression-1.webp": "Paired calm and rallying portraits of Huang Zhong, Ma Chao and Wei Yan using existing portrait references."
     },
     "packing": "tools/village_cavalry_art.py",
-    "reference_catalog": "references/weapons/ac-long-weapons/README.md"
+    "reference_catalog": "Ancient Chinese Long Weapons, White Crane Supplies Co. (visual study supplied by project owner, originals held privately)"
   },
   "horse_and_scroll_revision": {
     "sources": {
@@ -298,5 +298,50 @@
       "tools/campaign_art.py",
       "tools/hero_saddle_art.py"
     ]
+  },
+  "mounted_and_village": {
+    "tool": "Built-in image generation with existing project rider paintings as visual identity references, transparent background",
+    "direction": "Whole seated figure including waist, thigh, near knee and boot. Consistent helmet, face and clothing within a set. Full movement from lifted posture through downward contact to recovery. No horse in rider sheet.",
+    "masters": {
+      "guan, zhang, zhao, ma, wei, huang": "Six separate <id>-downstroke.webp sheets, six poses each.",
+      "c0-downstroke.webp": "yan, yuan, pin",
+      "c1-downstroke.webp": "dao, li, chun",
+      "c2-downstroke.webp": "jie, xun, dun",
+      "c3-downstroke.webp": "ren, liao, admiral",
+      "c4-downstroke.webp": "boss, warden, huangxu",
+      "village-escort.webp": "Original grain cart and porter, round granary. Textual historical cue from Met 13.100.11. See docs/edition.md."
+    },
+    "registration": "tools/stroke_marks.py annotates each silhouette. tools/stroke_art.py fixes one scale per rider and registers the existing prop artwork. tools/escort_art.py packs the grain-field props.",
+    "release": "Internal review. Authorship documentation and permission for free distribution subject to final review."
+  },
+  "han_campaign_and_departure": {
+    "tool": "Built-in image generation. Original ink and mineral-colour illustrations for JILING.",
+    "battlePosters": [
+      "Create original illustration atlas, landscape 3:2, four equal landscape paintings in a precise borderless 2x2 grid. Each quadrant independent immersive poster: one enemy commander on RIGHT CENTER, face looking LEFT toward viewer's left, half body, head centered at 62% x 30% y of that panel, visible complete head and both anatomically coherent hands. Small figures and intense battlefield scene behind. Original woodblock ink outlines and rich handpainted mineral pigments on warm textured parchment, gritty historical Chinese lianhuanhua late Eastern Han, match all four in finish. No text letters numbers frame labels. Distinct strong adult men. In reading order: Lu Bu a powerfully built young clean-shaven commander, two long red pheasant plumes, halberd, on red horse under dusty Hulao pass / Yan Liang broad square chin black sideburns iron scales, armored cavalry at Yellow River ivory standards, saber low / Yan Yan mature steely grizzled short moustache in dark red scales holding shield forward, bamboo fortress at river, no horse / Zhang He narrow sharp eyes angular face slim whiskers purple scarf silver armor leading an ambush in steep forest ravine, long spear held behind arm. No gore.",
+      "Create original illustration atlas, landscape 3:2, four equal landscape paintings in a precise borderless 2x2 grid. Each quadrant independent immersive poster: one enemy commander on RIGHT CENTER, face looking LEFT toward viewer's left, half body, head centered at 62% x 30% y of that panel, visible complete head and both anatomically coherent hands. Small figures and intense battlefield scene behind. Original woodblock ink outlines and rich handpainted mineral pigments on warm textured parchment, gritty historical Chinese lianhuanhua late Eastern Han, match all four in finish. No text letters numbers frame labels. Distinct strong adult men. In reading order: Cai Yang round muscular veteran braided beard, armored rider raising saber before ancient city earth walls with refugees wagon retreating behind / Ma Chao young handsome clean shaven bronze helmet teal plume white fur mantle lance at mountain pass dusk / Huang Zhong strong white long beard, white topknot brass lamellar archer raising a bow at Changsha city gate / Hua Xiong broad imposing black beard armored warrior in black bronze helmet red mantle invades allied army camp. No gore."
+    ],
+    "kin": "Original late Han Chinese ink and mineral color game sprites. One wide sheet, two isolated objects spaced apart on perfectly flat chromakey #00ff00 background, no shadows, no green pigments. Left two thirds: exact side elevation of an elegant wooden passenger cart facing right, red silk canopy, two adult women seated safely inside, wheel REMOVED (empty dark undercarriage, single axle), short shafts projecting to right, NO driver or horse. Right third: exhausted kneeling adult Chinese noblewoman protecting a small swaddled infant in her arms, ochre robe, black hair bun, head to feet fully visible, looking left. Clear strong ink edges, muted warm earth hues, hand drawn lianhuanhua, no text. Large green margin between two sprites.",
+    "departure": "Three six-column sheets of whole-body poses with individually clothed villagers, plus a storehouse, carriage bed and wheel. Whole-body walk, no split waist. Grip and wheel register independently in tools/escort_art.py.",
+    "recipes": [
+      "tools/annal_art.py",
+      "tools/escort_art.py",
+      "tools/stroke_art.py",
+      "tools/hero_saddle_art.py"
+    ],
+    "rights": "Review candidate. No external scanned illustrations or commercial sprites included.",
+    "gateFaces": "Original historical Chinese lianhuanhua ink and hand painted muted mineral colors. Landscape atlas in exact 3 columns 2 rows six equal SQUARE panels, edge to edge no gutters. Each an armored Eastern Han male officer's head and shoulders in three quarter facing LEFT against plain ink wash parchment. Face complete, helmet top and beard fully visible, centered precisely, enlarged enough to show face clearly. Six VERY distinct vigorous adult faces, age 28-50. Top left Kong Xiu square broad face wide brows chin stubble iron segmented helm and ochre cloth. Top middle Han Fu hawk nose widow peak thin moustache navy cloth cap iron collar. Top right Meng Tan clean shaven broad cheekbones high topknot brick red scarf, fierce. Bottom left Bian Xi heavy curly beard, prominent nose, dark amber tied bandana. Bottom middle Wang Zhi long angular face, short pointed moustache, small bronze helm, scar left cheek and maroon scale armour. Bottom right Qin Qi hefty rugged cheek wide cleft chin, long straight sideburns, iron helmet and emerald collar. No weapon or hands or captions or symbols or text. Consistent engraving line weights. No fantasy decoration."
+  },
+  "infantry_march": {
+    "sources": [
+      "guard",
+      "archer",
+      "elite",
+      "levy",
+      "retainer",
+      "en"
+    ],
+    "reference": "Three original walking and standing crops of each corresponding project soldier. Each character has an independent eight-cel painted walk. Elite forward knee swings were redrawn in a second two-cel pass.",
+    "direction": "Same adult face, armour, tunic, footwear, hand and weapon throughout. Side view facing right. Fixed-scale 4 × 2 transparent sheet. Alternating heel strike, weight acceptance, passing and forward knee swing. No cast shadow.",
+    "registration": "tools/infantry_art.py records the skull, belt and load-bearing sole. Combat and walk share 1.5 atlas pixels per game unit. Crop bounds include weapons and do not define stature."
   }
 }
