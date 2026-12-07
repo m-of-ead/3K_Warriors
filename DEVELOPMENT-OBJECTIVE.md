@@ -67,3 +67,7 @@ Martial Clash: Three Kingdoms | 脊令 JILING · 游艺新生
 
 ## 8. Character Casting Bible 与视觉身份连续性（长期约束）
 [六将角色设定图库](docs/roles/casting/README.md) 已建立六张实际含原画的设定板，锁定当前项目面部、身体、衣甲、武器、动作、骑姿快照。每次新的场景/动态漫画/实战资产必须使用同一 CAST ID、revision 与真实图像输入，禁止从独立文本生成不同角色。第一章先完成关羽、张飞的实际全身及头部中性四视图与独立视觉审查，再完成赵云、黄忠、马超、魏延；现有图为斜侧立姿和两表情头像，不冒称完整正交四视。按 [一致性协议](docs/roles/casting/CONSISTENCY-PROTOCOL.md) 与 [待办台账](docs/roles/casting/TURNAROUND-STATUS.md) 实施。只有通过实际图像审查的新母版才可提升版本。旧版和历史依据保留，禁止自动更改既有游戏数值、角色或画风。
+
+
+## 9. 场景及道具复原参考（长期积累）
+[Historical Scene & Prop Reference Library](references/historical-reference/scene-props/README.md) 保存建筑与道具的真实文物依据、候选复原图及使用限制；新增场景前按 ENV/PROP ID 阅读图像、核对史料并记录设计决策。复原候选与正式美术资产分离，未知内容不得冒充考古实证。当前已归档东汉陶楼与汉代虎符两张实际 WebP 预览，完整高清生成原件和馆藏原图下载仍待补。后续按建筑/城镇/营寨/生活与军用器物持续扩充，保持原游戏画风与统一空间尺度。

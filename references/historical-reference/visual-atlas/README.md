@@ -206,3 +206,7 @@ python3 references/historical-reference/visual-atlas/materialize.py --verify
 ## 2026-12-07 增量考古图版 v1.1
 
 **[打开真实考古图版扩充](archaeology-v1.1.md)**。新增 8 张已打开且标记公共领域的Met照片、27张直接核查的原机构/考古图像（仅链接、图权待核）、27条具体文物/图版定位。原本19条开放许可登记保留，总计27条可执行下载的记录；本轮新增的54条非自动下载记录在 index.json 的 archaeology_references，不能误加入自动下载。图片二进制未入库：运行环境DNS不可用；在可联网的Codex环境执行已有 materialize.py 与 --verify。照片、复原、摹本和目录线索分别标记，不将文字目录算为图片。
+
+
+## 场景与道具复原图（A/E 分开）
+[场景与道具参考库](../scene-props/README.md) 提供基于已核查 Met 实物的原创复原图：东汉陶楼（62567，51.127.2a–f）及汉代鎏金青铜虎符（61524，18.43.7）。两张实际 WebP 预览已保存，原图保留精确链接未下载。复原图 E 不纳入考古实证 A 的照片计数。

@@ -38,3 +38,7 @@
 
 ## Casting Bible（角色生成前必读）
 [六将角色设定图库](docs/roles/casting/README.md) 与 [一致性协议](docs/roles/casting/CONSISTENCY-PROTOCOL.md) 为现有角色的统一视觉身份基准。每次生成动态漫画、关卡插画、头像、动作和新角色视图都必须实际读取 CAST ID/revision、真实面部与身体原图、同尺/装备资料，并登记输入及审阅。六张设定板和原图快照已入库；独立全身/头部正背左右四视图仍待绘制，严禁镜像或现有动作图冒充定稿。优先关羽/张飞，第一章同人跨镜头验证后推广其他四将；用户认可新图及人工验收前不得覆盖母版或改运行资产。详见 [四视图台账](docs/roles/casting/TURNAROUND-STATUS.md)。
+
+
+## 场景道具考据与复原（场景美术前必读）
+[Historical Scene & Prop Library](references/historical-reference/scene-props/README.md) 及 [index.json](references/historical-reference/scene-props/index.json) 提供具有出处的建筑、道具与候选复原图。新增场景/动态漫画/道具前实际读取相应原物图、复原图及 ENV/PROP ID，区分 A 级实物与 E 级艺术推演；明器不等于实建测绘，具体结构、色彩、规模与地望未知时标注。先按现有游戏视觉风格转译并审核，禁止自动替换运行资产。
