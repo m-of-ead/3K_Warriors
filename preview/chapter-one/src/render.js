@@ -18,7 +18,7 @@ const FirstChapter = (() => {
     // All camera axes share ONE optical scale. Each moving object has its own plane.
     const views=[
       [1.035,1.19,500,354], [1.23,1.10,525,147], [1.29,1.026,765,155],
-      [1.23,1.032,330,185], [1.47,1.07,75,218]
+      [1.23,1.032,330,392], [1.47,1.07,75,218]
     ];
     const [from,to,cx,cy]=views[index];
     const u=index===1?Director.ease(t/2.13):index===2?Director.ease((t-2.13)/(shot.length/60-2.13)):progress;
