@@ -7,7 +7,7 @@ Keep the existing MIT notice with the software. New contributions require
 recorded permission and a separate release decision.
 
 Chapter I development art: original illustrated plates and registered cast.
-Original scored opening and epilogue, with Mandarin narration rendered locally with the MeloTTS Chinese model (MIT),
+Original scored opening and epilogue, with Mandarin narration rendered locally with the Kokoro v1.1-zh model (Apache-2.0),
 via sherpa-onnx. Model and museum reference photos remain production inputs.
 Shot references and production details: docs/narrative/chapter-01-production.md.
 

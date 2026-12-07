@@ -814,7 +814,7 @@
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
     },
     "art/prologue/muster.webp": {
-      "sha256": "6eac82e0d4ee2dbcb54305b070e97f49a3592ad31ee8f8bcc0adf6cddec516df",
+      "sha256": "347b31282f1c6542b61c3128f8f825441f5d964264f7595e158a2f0db4f78452",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
@@ -1312,7 +1312,7 @@
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
     },
     "assets/ch01-voice.m4a": {
-      "sha256": "87799b2fc3e5eb17fdea2d1847ed49fcce26cae21f342124dea17999bfcfecc7",
+      "sha256": "fa31b6bb05ea3d92926ad09345197bc526961dafde5c5a22d7727f2887c376d2",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py"
@@ -1696,7 +1696,7 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/overture.webp": {
-      "sha256": "1965896c24ae767094aa4f304c61d59097e18a18e72920be3fb149b3c0f0266c",
+      "sha256": "3e8277e386a7cf3d12eccd659c254dde688ce21a7d45a403cac55d8fd229e26f",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"

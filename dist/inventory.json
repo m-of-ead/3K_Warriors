@@ -1,11 +1,11 @@
 {
-  "sha256": "37581b46414654686f32f20138db474c23e39853dc65aa6f5d611facc27afccc",
-  "compressed": 20508205,
-  "expanded": 20860935,
+  "sha256": "08512370666063ee3b00726d2d8402eab9715fde898c79b1f38189cdfdffe6e3",
+  "compressed": 20602667,
+  "expanded": 20962193,
   "files": {
     "ASSETS.txt": {
-      "size": 1506,
-      "sha256": "5f70b58f6599f8a59427826f8c0250563193015482afaf0f56f79c51cedb8407"
+      "size": 1512,
+      "sha256": "66356a04423a22d05a1d14fd1f9fee2ec8dc80aa0b197389999c529e490dbeaa"
     },
     "assets/admiral.webp": {
       "size": 277174,
@@ -40,8 +40,8 @@
       "sha256": "fb3ca786dd6abffa79415ea8f1488cc3a2b00d9ca428481479ebc924c6d1292f"
     },
     "assets/ch01-voice.m4a": {
-      "size": 356636,
-      "sha256": "87799b2fc3e5eb17fdea2d1847ed49fcce26cae21f342124dea17999bfcfecc7"
+      "size": 378274,
+      "sha256": "fa31b6bb05ea3d92926ad09345197bc526961dafde5c5a22d7727f2887c376d2"
     },
     "assets/chapter-battles.webp": {
       "size": 490178,
@@ -268,8 +268,8 @@
       "sha256": "c5048d048207147c0acaf0d4447ea71cfcc262d0a5ff511c0831b381ff90471c"
     },
     "assets/overture.webp": {
-      "size": 493262,
-      "sha256": "1965896c24ae767094aa4f304c61d59097e18a18e72920be3fb149b3c0f0266c"
+      "size": 569270,
+      "sha256": "3e8277e386a7cf3d12eccd659c254dde688ce21a7d45a403cac55d8fd229e26f"
     },
     "assets/pin.webp": {
       "size": 184412,
@@ -496,16 +496,16 @@
       "sha256": "91a1bcf81192604d64dff07299a134fb9b57af1ed62bda10d4b8c68983310029"
     },
     "src/render.js": {
-      "size": 39326,
-      "sha256": "90d9f1ee6f09e9dce894f4ec7b1adb1fdc8a4119f279d1549979d8e6e0a2cff5"
+      "size": 42249,
+      "sha256": "cbce459e2023ed7c3bbe9668a811d60178a98de1ebbb21445daac2614044d105"
     },
     "src/style.css": {
       "size": 32212,
       "sha256": "eceb9b48e200ce5a169d4a247a765830798dda9f91979de7e0eb24e1f4c369c1"
     },
     "src/edition.js": {
-      "size": 10635,
-      "sha256": "03c0334a6705c971e5f17d1fa34afe359088a61d5a301128d1658a495a323bd5"
+      "size": 11318,
+      "sha256": "657f7fc6a9e6b2b1dde045af07057651f495b1fceba368f122e16090b78b0fc7"
     },
     "LICENSE.txt": {
       "size": 1081,
@@ -513,7 +513,7 @@
     },
     "sw.js": {
       "size": 3680,
-      "sha256": "07022b3d224273e9e192ff065efeaac8d64e9d7c92e65f9c07195ab29707a138"
+      "sha256": "4760907519bc0ce4ff1338a8d5d9ace2f6c4b03462b4a0807566c7e8f91c5f6a"
     }
   }
 }

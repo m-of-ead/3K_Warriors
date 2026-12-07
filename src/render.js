@@ -191,6 +191,7 @@ function departure(g,s){
  const scene=g.opening,shot=Director.cue(scene,K.party(g)),t=scene.local,id=shot.id;
  if(id[0]==='P'){
   FirstChapter.drawComic(c,art,scene,shot);
+  FirstChapter.comicCaption(c,text,scene);return;
 
  }else if(id==='C01'){
   FirstChapter.camp(c,art,t);FirstChapter.stamp(c,text,id,'异地　·　黄巾军帐');

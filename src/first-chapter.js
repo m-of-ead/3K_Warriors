@@ -4,27 +4,85 @@ const FirstChapter = (() => {
     const atlas=art.overture;
     const t=scene.local/60;
     const index=scene.index===0?0:scene.index===1?(t<2.13?1:2):scene.index+1;
+    const progress=Director.ease(scene.local/shot.length);
+    const wind=scene.t/60;
     function cel(x,y,w,h,dx,dy) {
       c.drawImage(atlas,1920+x,480+y,w,h,dx,dy,w,h);
     }
+    function layer(x,y,w,h,dx,dy) {
+      c.drawImage(atlas,x,960+y,w,h,dx,dy,w,h);
+    }
+    // Push into the kernels; follow the knot up to its owner; widen to the gate.
+    // All camera axes share ONE optical scale. Each moving object has its own plane.
+    const views=[
+      [1.035,1.19,500,354], [1.23,1.10,525,147], [1.29,1.026,765,155],
+      [1.23,1.032,330,185], [1.47,1.07,75,218]
+    ];
+    const [from,to,cx,cy]=views[index];
+    const u=index===1?Director.ease(t/2.13):index===2?Director.ease((t-2.13)/(shot.length/60-2.13)):progress;
+    const zoom=from+(to-from)*u;
+    c.save();
+    // Start the last shot on refugees at the verge. Pan along the three mounts
+    // before revealing the rider looking back at them. Keep the horizon level.
+    const focusX=index===4?cx+625*Director.ease(t/4.35):cx;
+    c.translate(focusX,cy);c.scale(zoom,zoom);c.translate(-focusX,-cy);
     c.drawImage(atlas,index%3*960,Math.floor(index/3)*480,960,480,0,0,960,480);
     if(index===0) {
-      const stops=[[483,373,.14],[519,353,.31],[551,372,.57]];
+      const stops=[[483,373,.14],[519,353,.38],[551,372,.78]];
       stops.forEach(([x,y,contact],i)=>{
         const elapsed=t-contact;
-        if(elapsed<-.13)return;
-        const lift=elapsed<0?65*(1-((elapsed+.13)/.13)**2):
-          elapsed<.11?4*Math.sin(Math.PI*elapsed/.11):0;
+        if(elapsed<-.14)return;
+        const lift=elapsed<0?72*(1-((elapsed+.14)/.14)**2):
+          elapsed<.14?6*Math.sin(Math.PI*elapsed/.14):0;
         cel(350+i*30,185,28,18,x-14,y-9-lift);
       });
-      if(t<.11){c.fillStyle='rgba(22,14,10,'+(1-t/.11)+')';c.fillRect(0,0,960,480);}
+      if(t<.13){c.fillStyle='rgba(22,14,10,'+(1-t/.13)+')';c.fillRect(0,0,960,480);}
     } else if(index===1) {
-      c.save();c.translate(232,126);c.rotate(.013*Math.sin(2.5*t));
+      c.save();c.translate(232,126);
+      c.rotate(.035*Math.sin(3.4*t)-.027*Math.sin(1.8*t));
       cel(0,180,246,128,-232,-108);c.restore();
+    } else if(index===2) {
+      // Vertical ribbons keep the flag fixed to its staff as a wave runs to the tip.
+      for(let x=0;x<266;x+=4){
+        const span=Math.min(4,266-x);
+        const dy=(x/266)*(6*Math.sin(wind*3.8-x*.025)+2*Math.sin(wind*5-x*.012));
+        layer(1920+x,0,span,110,178+x,dy);
+      }
+      const phase=(wind-6.75)/.75;
+      const strike=Math.max(0,Math.cos(2*Math.PI*phase))**5;
+      c.save();c.translate(104,322);c.rotate(-.10+.28*strike);
+      layer(2190,0,58,71,-46,-62);c.restore();
+    } else if(index===3) {
+      // Foreground timber, poster and the reader stay registered with each other.
+      layer(960,0,960,480,-5.5*(1-u),1.5*(1-u));
     } else if(index===4) {
-      const progress=Director.ease(scene.local/shot.length);
-      cel(0,0,730,178,-7*progress,-2*progress);
+      const stride=wind*2*Math.PI/.75;
+      // Whole horse and rider move together in the foreground. The bough passes
+      // in the opposite direction while the refugees remain on the road behind.
+      const dx=-5+15*u,dy=-2.1*(1-Math.cos(stride));
+      layer(0,0,700,433,260+dx,47+dy);
+      for(let x=0;x<192;x+=4){
+        const sag=3.8*Math.sin(Math.PI*x/192)*Math.sin(stride-.45);
+        layer(2250+x,0,4,34,762+x+dx,303+dy+sag);
+      }
+      cel(0,0,730,178,-18*u,-3*u);
     }
+    c.restore();
+  }
+  function comicCaption(c,drawText,scene) {
+    const t=scene.t/60;
+    const lines=Director.titleCaptions;
+    let line='';
+    for(const [at,text] of lines)if(t>=at)line=text;
+    if(!line)return;
+    // A single location inscription opens the sequence; the subsequent shots
+    // share a subtitle track, including the voice that anticipates the gate.
+    const width=Math.min(554,line.length*25+76);
+    const shade=c.createLinearGradient(0,0,width,0);
+    shade.addColorStop(0,'#21170deb');shade.addColorStop(.84,'#21170de6');shade.addColorStop(1,'#21170d00');
+    c.fillStyle=shade;c.fillRect(0,409,width,53);
+    drawText(line,24,444,24,'#fff2d5');
+    if(t<3.8){c.fillStyle='#22180ed9';c.fillRect(26,24,182,34);drawText('光和七年　·　汉末',39,47,16,'#eed19d');}
   }
   function caption(c,drawText,shot) {
     const shade=c.createLinearGradient(0,370,0,480);
@@ -71,5 +129,5 @@ const FirstChapter = (() => {
     }
     c.restore();
   }
-  return {drawComic,caption,stamp,cast,camp,backdrop,uniform};
+  return {drawComic,comicCaption,caption,stamp,cast,camp,backdrop,uniform};
 })();

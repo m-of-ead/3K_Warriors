@@ -1,13 +1,10 @@
 """Produce a synchronized original score and Mandarin narration for the first chapter."""
 import argparse
-import json
 from pathlib import Path
 import subprocess
 import tempfile
-import wave
 
 import numpy as np
-import sherpa_onnx as sherpa
 
 RATE = 24000
 OPENING_SECONDS = 30.5
@@ -74,67 +71,58 @@ def score():
     return music
 
 
-def voiced_line(speaker,line,limit):
-    def speak(speed):
-        a=speaker.generate(line,sid=0,speed=speed)
-        data=np.asarray(a.samples)
-        loud=np.flatnonzero(np.abs(data)>.008)
-        if not len(loud):raise ValueError(line)
-        data=data[max(0,loud[0]-round(a.sample_rate*.035)):loud[-1]+round(a.sample_rate*.07)]
-        return np.interp(np.arange(round(len(data)*RATE/a.sample_rate))*a.sample_rate/RATE,
-                         np.arange(len(data)),data)
-    s=speak(.94)
-    if len(s)>limit*RATE:s=speak(.94*len(s)/(RATE*(limit-.10)))
-    if len(s)>limit*RATE:raise ValueError('Line exceeds its cue: '+line)
-    rms=np.sqrt(np.mean(s*s))
-    return s*min(4,.170/max(.001,rms))
+def render(model,encoder,stems):
+    from prologue_score import (voice_engine, speak, script, render as title_score,
+                                TITLE_END, RING_OUT, RATE as mix_rate, write)
+    cues,voices=script()
+    illustrated=[row for row in cues['opening'] if row[0].startswith('P')]
+    live=[row for row in cues['opening'] if row[0].startswith('C')]
+    previous_cut=OPENING_SECONDS-sum(row[1] for row in live)
+    if sum(row[1] for row in illustrated)!=TITLE_END:raise ValueError('Title cut differs from score')
+    if sum(row[1] for row in cues['ending'])!=ENDING_SECONDS:raise ValueError('Ending duration changed')
+    engine=voice_engine(model)
+    title_score(stems,encoder,engine,illustrated,voices)
 
-
-def render(model,encoder):
-    timings=json.loads(subprocess.check_output(['node','-e',
-        "console.log(JSON.stringify(require('./src/director').sequences))"],text=True))
-    # Keep the existing battlefield and epilogue stems on their original cue clock.
-    # The new overture is mixed separately and joined at the first camp downbeat.
-    from prologue_score import speech, render as title_score, DURATION
-    battlefield = [row for row in timings['opening'] if row[0].startswith('C')]
-    cut = OPENING_SECONDS - sum(row[1] for row in battlefield)
-    if sum(row[1] for row in timings['opening'] if row[0].startswith('P')) != DURATION:
-        raise ValueError('Painted prologue and soundtrack timing differ')
-    if sum(row[1] for row in timings['ending'])!=ENDING_SECONDS:raise ValueError('Ending mix timing changed')
-    music=score()
-    voices=np.zeros_like(music)
-    duck=np.ones_like(music)
-    vits=sherpa.OfflineTtsVitsModelConfig(model=str(model/'model.int8.onnx'),tokens=str(model/'tokens.txt'),lexicon=str(model/'lexicon.txt'))
-    speaker=sherpa.OfflineTts(sherpa.OfflineTtsConfig(model=sherpa.OfflineTtsModelConfig(vits=vits,num_threads=2)))
-    at=cut
-    for cue,seconds,_,line,_ in battlefield+timings['ending']:
-        if line and cue not in ('E01','C04','C05'):
-            sound=voiced_line(speaker,line,seconds-.35)
-            start=round((at+.17)*RATE);end=start+len(sound)
-            voices[start:end]=sound
-            # Timbre and bass remain audible beneath words; phrases breathe in the gaps.
-            fade=round(.12*RATE);tail=round(.18*RATE)
-            duck[start-fade:start]=np.linspace(1,.63,fade);duck[start:end]=.63
-            duck[end:end+tail]=np.linspace(.63,1,len(duck[end:end+tail]))
-            print(cue,round(len(sound)/RATE,2),line,flush=True)
+    def resample(data,rate):
+        return np.interp(np.arange(round(len(data)*mix_rate/rate))*rate/mix_rate,np.arange(len(data)),data)
+    field=resample(score()[round(previous_cut*RATE):],RATE)
+    field*=.48
+    t=np.arange(len(field))/mix_rate
+    field*=np.interp(t,[0,.65,RING_OUT],[0,.09,1])
+    total=round(TITLE_END*mix_rate)+len(field)
+    track=np.zeros((total,2))
+    title=np.frombuffer((stems/'mix.wav').read_bytes()[44:],'<i2').reshape(-1,2)/32768.
+    track[:len(title)]+=title
+    start=round(TITLE_END*mix_rate)
+    track[start:]+=field[:,None]
+    actors={'C01':(101,.94,-.12),'C02':(59,1.02,.05),'C03':(65,1.08,.07),
+            'E01':(59,1.06,.08),'E02':(72,1.10,.08)}
+    at=TITLE_END
+    for cue,seconds,_,line,_ in live+cues['ending']:
+        if cue in actors:
+            sid,speed,delay=actors[cue]
+            samples,rate=speak(engine,line,sid,speed)
+            limit=seconds-delay-.035
+            if len(samples)/rate>limit:
+                samples,rate=speak(engine,line,sid,speed*(len(samples)/rate/limit)*1.02)
+            if len(samples)/rate>limit:raise ValueError('Take too long: '+cue)
+            take=resample(samples,rate)
+            take*=.152/max(.001,np.sqrt(np.mean(take*take)))
+            n=round((at+delay)*mix_rate)
+            track[n:n+len(take)]+=take[:,None]*.71
         at+=seconds
-    bed=music*.67*duck
-    mix=np.tanh(1.22*(voices+bed))
-    mix*=.93/np.max(np.abs(mix))
-    print('Voice / music RMS dB during lines',round(20*np.log10(np.linalg.norm(voices)/np.linalg.norm(bed[duck==.63])),1),flush=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        wav=Path(tmp)/'mix.wav'
-        with wave.open(str(wav),'wb') as f:
-            f.setparams((1,2,RATE,0,'NONE','not compressed'));f.writeframes((mix*32767).astype('<i2').tobytes())
-        folder=Path(tmp)
-        speech(model,folder)
-        title_score(Path('/Library/Application Support/GarageBand/Instrument Library/Sampler/Sampler Files'),folder,encoder)
-        layout='aresample=32000,aformat=channel_layouts=stereo'
-        filters=f'[0:a]volume=-0.8dB,{layout}[p];[1:a]atrim=start={cut},asetpts=PTS-STARTPTS,{layout}[c];[p][c]concat=n=2:v=0:a=1[out]'
-        subprocess.run([encoder,'-v','error','-y','-i',str(folder/'mix.wav'),'-i',str(wav),
-                        '-filter_complex',filters,'-map','[out]','-c:a','aac','-b:a','72k',
-                        '-movflags','+faststart','assets/ch01-voice.m4a'],check=True)
+    write(stems/'chapter.wav',track*min(1,.93/np.max(abs(track))))
+    for wav,out,bitrate in [('chapter','assets/ch01-voice.m4a','72k'),
+                            ('score','docs/narrative/prologue/score.m4a','112k')]:
+        subprocess.run([encoder,'-v','error','-y','-i',str(stems/(wav+'.wav')),
+                        '-c:a','aac','-b:a',bitrate,'-movflags','+faststart',out],check=True)
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('model',type=Path);parser.add_argument('--ffmpeg',default='ffmpeg')
-    arg=parser.parse_args();render(arg.model,arg.ffmpeg)
+    parser=argparse.ArgumentParser()
+    parser.add_argument('model',type=Path,help='Kokoro v1.1-zh multilingual int8 directory')
+    parser.add_argument('--ffmpeg',default='ffmpeg')
+    parser.add_argument('--stems',type=Path)
+    args=parser.parse_args()
+    with tempfile.TemporaryDirectory() as tmp:
+        dest=args.stems or Path(tmp);dest.mkdir(parents=True,exist_ok=True)
+        render(args.model,args.ffmpeg,dest)

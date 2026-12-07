@@ -13,3 +13,5 @@
 [黄巾预告可播放版本](https://www.bilibili.com/video/BV1jW411S796/) · [岳飞篇公开战役实录](https://www.bilibili.com/video/BV19cLE6EEBV/) · [Atomhawk Animation Breakdown](https://vimeo.com/915575298)
 
 《刺客信条编年史：中国》的制作方记载了沿用游戏角色、转绘及用墨迹衔接镜头的做法。本作据此将实时营中张角作为讲席张角的定妆依据。该片 Vimeo 播放受限。《对马岛之魂》指定视频遇到登录验证。《功夫熊猫 2》页面可取有时间的台词，约 17 秒烟火带来欢喜，34 秒沈王爷看出另一种用途，48 秒预言改变方向。后二者均未取得可连续观看并评听的完整片段。[Engine House](https://www.engine-house.co.uk/portfolio/assassins-creed-chronicles) · [Mythic Tales](https://www.youtube.com/watch?v=jJW61gntPzs) · [《功夫熊猫 2》开场](https://www.dailymotion.com/video/xaa24w4)
+
+补看另一份《黄天荡》实录的前 60 秒。约 15 秒由案前谋划铺开，约 29 秒从火光与骑影转到动作近景，44 秒前后由挥举的手臂过到倒下的一方，59 秒重新交代沿路军队。另一《应天府》实录先见牛与旅人，再见举刃的青年和集结者。首章据此把末镜的观察顺序改成先见逃民，再循骑队到回望的刘备。两个公开播放器均在约一分钟停住。岳飞四段原片及拆解的完整观看仍待补。[黄天荡实录](https://www.bilibili.com/video/BV1f8dKBHE82/?p=3) · [应天府实录](https://www.bilibili.com/video/BV1NSREBPEuG/?p=1)

@@ -4,12 +4,12 @@ test('five paintings across four narration cues lead into five live cues; all th
  for(const [hero,secondHero] of [[0,null],[2,null],[0,2]]){
   const g=K.create(hero,12,0,{opening:true,secondHero}),seen=new Map();
   let ticks=0;
-  for(;g.opening&&ticks<2000;ticks++){
+  for(;g.opening&&ticks<2200;ticks++){
    const c=D.cue(g.opening,K.party(g));
    if(!seen.has(c.id))seen.set(c.id,c.line);
    K.tick(g,{x:1,a:true},{a:true});
   }
-  assert.equal(ticks,1920);assert.equal(g.t,0);assert.equal(g.enemies.length,2);
+  assert.equal(ticks,2055);assert.equal(g.t,0);assert.equal(g.enemies.length,2);
   assert.deepEqual([...seen.keys()],['P01','P02','P03','P04','C01','C02','C03','C04','C05']);
   assert.match(seen.get('C04'),secondHero===2?/云长、翼德/:hero===2?/翼德开路/:/云长破阵/);
   assert.equal(g.cam,0);assert.equal(g.p.hp,g.p.max);
