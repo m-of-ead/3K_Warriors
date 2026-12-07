@@ -1,3 +1,3 @@
-# Local reference images
+# 本地参考图片
 
-No downloaded binary images are present at the time of the v1 atlas index commit. Run ../materialize.py from a network-enabled environment, then verify and commit only successful files and their manifest. The directory is for research, not runtime assets. See [credits](../CREDITS.md).
+20 件已核验。逐件信息见[图册](../LOCAL-GALLERY.md)、[署名](../CREDITS.md)及[校验清单](../manifest.json)。本目录仅供研究。

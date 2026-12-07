@@ -27,3 +27,5 @@
 
 ### 视觉图像研究补充（2026-12-07）
 已在研究分支登记19条来源与图权确认的直链图像及17条待核来源，建立视觉图册、首章镜头映射、图权清单及下载/解码校验脚本。[Visual Atlas](../../references/historical-reference/visual-atlas/README.md)。**图片二进制尚未入库**：当前运行环境 DNS/下载受限；需在联网环境执行 materialize.py 与 --verify 后提交实际文件。Phase03仍待实施，不把图册索引当美术或离线素材验收。
+
+2026-12-07 · 图谱本地化完成。原清单 19 项及新增东汉陶井均已逐件下载。20 张均通过 Pillow 解码、尺寸检查与 SHA-256 离线复验。已目视浏览整套图像；陶井与陶粮仓用于 P01 的村落轮廓。[校验清单](../../references/historical-reference/visual-atlas/manifest.json) · [图谱](../../references/historical-reference/visual-atlas/LOCAL-GALLERY.md)。

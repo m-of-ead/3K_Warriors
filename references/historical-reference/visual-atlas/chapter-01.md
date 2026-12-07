@@ -5,7 +5,7 @@
 
 | Cue | 参考图像ID | 需要观察的内容 | 设计约束 |
 |---|---|---|---|
-| P01 天下将乱 | VR-granary-tower, VR-ram-pen, VR-woman-figure, VR-standing-musician, VR-dahuting-mural | 农业、衣装、民间生活 | 画原创北方村落及难民；墓葬明器不是实建比例 |
+| P01 天下将乱 | VR-wellhead-bucket, VR-granary-tower, VR-ram-pen, VR-woman-figure, VR-standing-musician, VR-dahuting-mural | 农业、衣装、民间生活 | 画原创北方村落及难民；墓葬明器不是实建比例 |
 | P02 黄巾起事 | VR-dahuting-mural, VR-standing-musician, VR-woman-figure | 群像、衣服层次、发饰 | 黄巾头巾根据后汉书，黄旗、阵列、布色为E |
 | P03 汉军征召 | VR-horse-rider-green, VR-horse-cavalry-painted, VR-leitai-procession, VR-archer-figure, VR-han-iron-weapons, VR-iron-ji, VR-crossbow-trigger-pair | 骑兵、兵器外观、队列剪影 | 汉军装备统一性为E；曹操高陵甲图待合法原件，不以高句丽比较甲片代替 |
 | P04 义兵集结 | VR-horse-rider-green, VR-horse-cavalry-painted, VR-han-iron-weapons, VR-standing-musician | 窄袖、腰线、马具、铁器质感 | 刘关张人物母版保持一致；乡勇较杂，非蜀军 |
