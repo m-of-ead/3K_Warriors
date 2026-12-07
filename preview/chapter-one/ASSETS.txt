@@ -1,0 +1,24 @@
+Martial Clash: Three Kingdoms | JILING
+Internal review build. The notice below accompanied revision 2fa75ea.
+It remains in effect for the material covered by that revision.
+The new campaign, downstroke and village artwork, revised assemblages and JILING identity
+are under review. No additional public asset or trademark grant is made here.
+Keep the existing MIT notice with the software. New contributions require
+recorded permission and a separate release decision.
+
+Chapter I development art: original illustrated plates and registered cast.
+Mandarin narration rendered locally with the MeloTTS Chinese model (MIT),
+via sherpa-onnx. Model and museum reference photos remain production inputs.
+Shot references and production details: docs/narrative/chapter-01-production.md.
+
+--- Prior asset notice (verbatim) ---
+3K Warriors original project artwork and synthesized audio
+SPDX-License-Identifier: CC0-1.0
+To the extent possible under law, the contributors waive their copyright
+and related rights in the project-created artwork in art/ and assets/ and
+the synthesized audio output under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Code and documentation are MIT licensed. Visual artwork uses AI generation
+and local atlas preparation. No exclusive rights or third-party trademark
+rights are asserted. See art/prompts.json for provenance. No commercial
+arcade data or external music is bundled. Independent development build.
