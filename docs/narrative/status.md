@@ -32,3 +32,9 @@
 2026-12-07 · 图谱本地化完成。原清单 19 项及新增东汉陶井均已逐件下载。20 张均通过 Pillow 解码、尺寸检查与 SHA-256 离线复验。已目视浏览整套图像；陶井与陶粮仓用于 P01 的村落轮廓。[校验清单](../../references/historical-reference/visual-atlas/manifest.json) · [图谱](../../references/historical-reference/visual-atlas/LOCAL-GALLERY.md)。
 
 2026-12-07 · 首章开发候选包 c99afd6a6900。四镜连环画、九名乡民、三种点将、邓茂与程远志、战后收束接入游戏。373 项逻辑测试通过。Chrome 与 iPhone 模拟器十七回回归通过。真实键盘走位与整章实录见上表。
+
+### 本轮线上试玩
+
+[点将试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one/) · [GitHub 开发评审 #3](https://github.com/m-of-ead/martial-clash-three-kingdoms/pull/3) · [历史图谱 #2](https://github.com/m-of-ead/martial-clash-three-kingdoms/pull/2)。
+
+远端代码版本 8a7e85d 与本地实玩源码树一致。GitHub Pages 部署 de5aab3 的独立目录含 128 个文件，全部对应实测 ZIP。联网 Chrome 从点将进入首幅序幕，跳过后关羽可向前移动。126 个预缓存文件的 SHA-256 在浏览器中核对一致，另外直接读取了 LICENSE.txt 与 sw.js 核对摘要。逐个命令行下载部分大图时遇到超时，网络条件不同时首访等待仍需在真机验证。
