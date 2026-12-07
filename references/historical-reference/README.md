@@ -33,3 +33,6 @@ P0六将先完成原文逐条对读、图版与姿态模板；P1当前章回和�
 
 ## Historical Scene & Prop Reference Library · 场景道具复原
 [真实文物与候选复原图](scene-props/README.md) · [结构化索引](scene-props/index.json)。新增东汉陶楼明器 ENV-HAN-62567、汉代鎏金青铜虎符 PROP-HAN-61524，包含实际本地复原 WebP、原馆藏照片链接、出处、时代、观察与推测边界、场景用途。原始馆藏照片尚未下载；复原图不作考古实证，不自动替换现有游戏美术。
+
+
+[馆藏形制复原候选库](scene-props/museum-catalog.md)：按场景、建筑和道具整理多家博物馆的实际物证；优先东汉至三国本期，跨时期标注。开放原图追加视觉图册，研究候选不等于已完成复原。

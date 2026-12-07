@@ -42,3 +42,7 @@
 
 ## 场景道具考据与复原（场景美术前必读）
 [Historical Scene & Prop Library](references/historical-reference/scene-props/README.md) 及 [index.json](references/historical-reference/scene-props/index.json) 提供具有出处的建筑、道具与候选复原图。新增场景/动态漫画/道具前实际读取相应原物图、复原图及 ENV/PROP ID，区分 A 级实物与 E 级艺术推演；明器不等于实建测绘，具体结构、色彩、规模与地望未知时标注。先按现有游戏视觉风格转译并审核，禁止自动替换运行资产。
+
+
+### 博物馆形制复原候选
+场景/道具研究先查 [Museum Reconstruction Catalog](references/historical-reference/scene-props/museum-catalog.md) 和机器可读索引；按MR ID、年代、馆藏、图像许可、地域和观察限制工作。候选未生成复原图时不得标已完成。新增Met开放图片经旧materialize.py校验后再提交实图；不自动下载未知许可图。

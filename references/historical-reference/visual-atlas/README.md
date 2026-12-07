@@ -210,3 +210,7 @@ python3 references/historical-reference/visual-atlas/materialize.py --verify
 
 ## 场景与道具复原图（A/E 分开）
 [场景与道具参考库](../scene-props/README.md) 提供基于已核查 Met 实物的原创复原图：东汉陶楼（62567，51.127.2a–f）及汉代鎏金青铜虎符（61524，18.43.7）。两张实际 WebP 预览已保存，原图保留精确链接未下载。复原图 E 不纳入考古实证 A 的照片计数。
+
+
+## 2026-12-07 场景与道具考古扩充 v1.2
+[博物馆形制复原候选图册](../scene-props/museum-catalog.md) 增补46条馆藏/专题定位；其中12张Met官方CC0原图（多角度分别计图）已逐张打开并追加到 index.json 的 records，可由既有 materialize.py 下载。下载与解码尚未执行，未入库二进制；其他博物馆图片仅提供核查入口，禁止自动复制授权待核素材。
