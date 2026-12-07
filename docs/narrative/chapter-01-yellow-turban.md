@@ -93,3 +93,6 @@ P01–P04结束后，开始以下五个镜头。张角营地可独立转场；C0
 - 无无因黑屏、重复加载、死锁、重复刷出NPC、友军误伤/误判或游戏状态重置。跳过任何允许的演出段、暂停恢复、切后台、重试、双人复活及自由挑战状态一致。
 - 对照现有构建记录加载、帧时间、输入体验；实测报告并标注设备或模拟器，未经独立视觉评审不能标为样板验收通过。
 - 详细执行与测试：[execution-plan.md](execution-plan.md)，真实进度：[status.md](status.md)。
+
+## 7. 实物视觉参考
+Phase 03 前先读 [Visual Atlas](../../references/historical-reference/visual-atlas/README.md) 和 [首章镜头视觉参考板](../../references/historical-reference/visual-atlas/chapter-01.md)。所有 P/C/B/E cue 均关联具体 VR 图像，必须在实际看图基础上设计，记录引用和史实/原创边界。可合法复制的原图优先本地化后提交仓库；原图未下载时不标离线入库。黄巾、汉军、义兵服装区别以历史资料与原创角色设计为依据，不将后世文学版画或其他地域铁甲当东汉末年军服。

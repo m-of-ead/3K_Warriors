@@ -27,3 +27,6 @@
 
 ## 历史年表、地图与关卡叙事
 新增关卡前先读 [刘备集团成长叙事](references/historical-reference/world/campaign.md)、[全史年表](references/historical-reference/world/timeline.md) 与 [地点库](references/historical-reference/world/places.md)。史实和文学分层；现有11章保留，M节点为提案，角色出场、地名、时代装备按年表核验。
+
+## 图像参考库（角色、兵器、甲胄、马匹、场景设计前必读）
+[Historical Visual Atlas](references/historical-reference/visual-atlas/README.md) 有实际原始图像的可浏览链接、VR ID、图权与适用角色/镜头；[首章图像矩阵](references/historical-reference/visual-atlas/chapter-01.md) 指定每段导演参考。优先执行 `python3 references/historical-reference/visual-atlas/materialize.py` 并 `--verify`，将合法可复制的实图、manifest、LOCAL-GALLERY 提交；若网络失败明确标记，不以链接索引冒充已下载图片。只用已确认授权图片，未知许可仅链接，CC BY-SA 单独保留署名/许可；D 类后世形象不可作汉末实证。正式艺术设计须登记所用 VR ID 和具体观察，不直接照搬图片进游戏。

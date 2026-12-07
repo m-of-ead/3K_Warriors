@@ -23,3 +23,6 @@ P0六将先完成原文逐条对读、图版与姿态模板；P1当前章回和�
 [历史世界观总入口](world/README.md) · [184–280年表](world/timeline.md) · [刘备集团成长叙事与关卡提案](world/campaign.md) · [地图集](world/maps/README.md) · [地名库](world/places.md)。刘备集团是主线；真实战役为历史锚点，经典文学为明确标注的可玩插章。当前11章与运行资产保持不变。
 
 全史年表现有77条历史／文学事件、71个地点、35个候选叙事节点；人物索引新增 `world_event_ids` 和 `campaign_candidate_ids`，六名核心武将档案追加反向索引。地图采用公共领域 Natural Earth 现代物理底图，仅用于地理参照。
+
+## Historical Visual Atlas · 实物与绘画图片库
+[图册与原始图片](visual-atlas/README.md) · [机器可读索引](visual-atlas/index.json) · [第一章镜头参考](visual-atlas/chapter-01.md) · [待核图像](visual-atlas/pending.md) · [图权署名](visual-atlas/CREDITS.md)。19张已核查来源与许可的原始图像使用直链预览，具体本地文件需通过 `materialize.py` 下载及校验；本次受网络限制未实际保存二进制。17条其他研究来源保持待核。图像参考与原创游戏资产分离，逐件登记证据与使用限制。

@@ -1,0 +1,795 @@
+{
+  "schema": "historical-visual-atlas-v1",
+  "updated": "2026-12-07",
+  "status": "remote gallery verified; local binary download blocked by network; no image bytes committed by this update",
+  "records": [
+    {
+      "id": "VR-horse-cavalry-painted",
+      "title": "汉代彩绘陶骑兵俑",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "1994.605.110a,b",
+      "object_id": 44410,
+      "date": "汉，前206–220",
+      "category": "horses",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/44410",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021244/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 1994.605.110a,b",
+      "purpose": "马身云气装饰、骑手衣装与座姿；木腿不存，不能量马腿长。",
+      "component_ids": [
+        "H01",
+        "H02",
+        "H03",
+        "T01",
+        "T02",
+        "CA02"
+      ],
+      "character_ids": [
+        "CHR-guan-yu",
+        "CHR-zhang-fei",
+        "CHR-zhao-yun",
+        "CHR-ma-chao"
+      ],
+      "chapter01_cues": [
+        "P03",
+        "P04",
+        "C02",
+        "C04",
+        "C05"
+      ],
+      "local_path": "images/horses/horse-cavalry-painted.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-horse-rider-green",
+      "title": "东汉绿釉陶骑马俑",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "16.149.2",
+      "object_id": 62843,
+      "date": "1–2世纪",
+      "category": "horses",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/62843",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62843/2469890/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 16.149.2",
+      "purpose": "骑兵剪影、头部装束、马具与手的位置；釉色不是马毛色，俑比例非实测。",
+      "component_ids": [
+        "H01",
+        "H02",
+        "H03",
+        "T01",
+        "T02",
+        "CA02",
+        "CA03"
+      ],
+      "character_ids": [
+        "CHR-guan-yu",
+        "CHR-zhang-fei",
+        "CHR-zhao-yun",
+        "CHR-ma-chao"
+      ],
+      "chapter01_cues": [
+        "P03",
+        "P04",
+        "C02",
+        "C04",
+        "C05"
+      ],
+      "local_path": "images/horses/horse-rider-green.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-crossbow-trigger-pair",
+      "title": "汉铜弩机",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "13.220.44.1a–f",
+      "object_id": 61049,
+      "date": "汉，前206–220",
+      "category": "weapons",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/61049",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/61049/2272736/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 13.220.44.1a–f",
+      "purpose": "器物金属质感与外观参考；照片的展架不是兵器部件；不复原完整弩或内部结构。",
+      "component_ids": [
+        "W06"
+      ],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P03",
+        "C02"
+      ],
+      "local_path": "images/weapons/crossbow-trigger-pair.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-granary-tower",
+      "title": "东汉陶粮仓模型",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "13.100.11",
+      "object_id": 52010,
+      "date": "1–3世纪初",
+      "category": "environment",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/52010",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/52010/71827/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 13.100.11",
+      "purpose": "仓体与屋顶轮廓、农业背景；明器不是实建比例或184年涿郡特定粮仓。",
+      "component_ids": [],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P01",
+        "B01",
+        "B04"
+      ],
+      "local_path": "images/environment/granary-tower.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-woman-figure",
+      "title": "东汉女俑",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "56.61.2",
+      "object_id": 52552,
+      "date": "1–2世纪",
+      "category": "civilian",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/52552",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/52552/82622/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 56.61.2",
+      "purpose": "发髻、交叠衣襟、长衣摆与袖形；不能以此证明难民的全部身份、布色或奔跑姿势。",
+      "component_ids": [
+        "CA01",
+        "CA03",
+        "CA06"
+      ],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P01",
+        "C03"
+      ],
+      "local_path": "images/civilian/woman-figure.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-kneeling-attendant",
+      "title": "汉代跪姿侍从俑",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "36.12.9",
+      "object_id": 62958,
+      "date": "1–2世纪",
+      "category": "civilian",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/62958",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62958/79426/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 36.12.9",
+      "purpose": "俯伏姿态及衣褶参考；不是张角或太平道仪式图。",
+      "component_ids": [
+        "CA01",
+        "CA03"
+      ],
+      "character_ids": [
+        "CHR-zhang-jiao"
+      ],
+      "chapter01_cues": [
+        "C01"
+      ],
+      "local_path": "images/civilian/kneeling-attendant.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-archer-figure",
+      "title": "汉代弓手俑",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "36.12.13",
+      "object_id": 62962,
+      "date": "1–2世纪",
+      "category": "military",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/62962",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62962/79432/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 36.12.13",
+      "purpose": "持射姿态与衣装轮廓；弓不存，不能从图推弓形与长度。",
+      "component_ids": [
+        "W05",
+        "CA02",
+        "CA03"
+      ],
+      "character_ids": [
+        "CHR-huang-zhong",
+        "CHR-taishi-ci"
+      ],
+      "chapter01_cues": [
+        "P03",
+        "C02"
+      ],
+      "local_path": "images/military/archer-figure.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-standing-musician",
+      "title": "汉代立姿乐俑",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "36.12.6",
+      "object_id": 62955,
+      "date": "1–2世纪",
+      "category": "civilian",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/62955",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62955/79422/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 36.12.6",
+      "purpose": "冠帽、袖形、束腰与衣长；乐俑并非士兵。",
+      "component_ids": [
+        "CA01",
+        "CA02",
+        "CA03"
+      ],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P01",
+        "P03",
+        "C03"
+      ],
+      "local_path": "images/civilian/standing-musician.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-seated-lamp",
+      "title": "东汉人形烛台",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "1994.605.94",
+      "object_id": 44394,
+      "date": "1–2世纪",
+      "category": "environment",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/44394",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44394/126289/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 1994.605.94",
+      "purpose": "生活器具、蹲坐人物轮廓；灯具造型并非真实张角法器。",
+      "component_ids": [
+        "CA01"
+      ],
+      "character_ids": [
+        "CHR-zhang-jiao"
+      ],
+      "chapter01_cues": [
+        "C01"
+      ],
+      "local_path": "images/environment/seated-lamp.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-ram-pen",
+      "title": "东汉陶羊圈模型",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "2000.662.5",
+      "object_id": 49522,
+      "date": "1–3世纪初",
+      "category": "environment",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/49522",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49522/174421/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 2000.662.5",
+      "purpose": "家畜、圈栏、农村生活与空间布局；不是写实战场比例。",
+      "component_ids": [],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P01",
+        "C03",
+        "B01"
+      ],
+      "local_path": "images/environment/ram-pen.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-crossbow-trigger",
+      "title": "汉铜弩机（另一件）",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "13.220.43a–f",
+      "object_id": 61048,
+      "date": "汉，前206–220",
+      "category": "weapons",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/61048",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/61048/2272726/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 13.220.43a–f",
+      "purpose": "青铜器外观与岁月质感；不作为可操作制造或机械图。",
+      "component_ids": [
+        "W06"
+      ],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P03",
+        "C02"
+      ],
+      "local_path": "images/weapons/crossbow-trigger.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-jade-pommel",
+      "title": "西汉玉剑首",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "43.94.1",
+      "object_id": 42948,
+      "date": "前2世纪",
+      "category": "weapons",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/42948",
+      "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/42948/2500718/main-image",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; 43.94.1",
+      "purpose": "前代剑饰、玉材与纹样；非汉末特定武将武器，非整剑。",
+      "component_ids": [
+        "W04",
+        "CA05"
+      ],
+      "character_ids": [
+        "CHR-liu-bei",
+        "CHR-zhao-yun"
+      ],
+      "chapter01_cues": [
+        "P04",
+        "C04"
+      ],
+      "local_path": "images/weapons/jade-pommel.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "VR-iron-lamellar",
+      "title": "铁甲片（跨地域比较）",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Han_Iron_Lamellar_Plates.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Han_Iron_Lamellar_Plates.jpg/960px-Han_Iron_Lamellar_Plates.jpg",
+      "credit": "Gary Lee Todd / Wikimedia Commons",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "File description / Licensing on source page; individually checked 2026-12-07",
+      "date": "吉林高句丽相关，原页面未给确切年代；不得当作曹操高陵铁甲",
+      "category": "armor",
+      "evidence": "C",
+      "purpose": "观察甲片轮廓与叠接视觉；资料题名虽称Han，描述实际为高句丽，作为跨地域比较，不能用于汉末直接定型。",
+      "component_ids": [
+        "A01",
+        "A03",
+        "A06"
+      ],
+      "character_ids": [
+        "CHR-guan-yu",
+        "CHR-zhang-fei"
+      ],
+      "chapter01_cues": [
+        "P03",
+        "C02",
+        "C04"
+      ],
+      "collection": "军事博物馆展陈（据照片说明）",
+      "accession": null,
+      "local_path": "images/armor/iron-lamellar.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
+      "local_status": "not-downloaded",
+      "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    },
+    {
+      "id": "VR-dahuting-mural",
+      "title": "打虎亭汉墓壁画",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dahuting_Eastern_Han_Tombs_Mural_-_1.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Dahuting_Eastern_Han_Tombs_Mural_-_1.jpg/960px-Dahuting_Eastern_Han_Tombs_Mural_-_1.jpg",
+      "credit": "Gary Todd / Wikimedia Commons",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "File description / Licensing on source page; individually checked 2026-12-07",
+      "date": "东汉晚期（墓葬）",
+      "category": "murals",
+      "evidence": "A",
+      "purpose": "人物群像、室内生活与线描；不要将现代防护网当古代设施。",
+      "component_ids": [
+        "CA01",
+        "CA02",
+        "CA03"
+      ],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P01",
+        "C01",
+        "C03"
+      ],
+      "collection": "河南新密打虎亭汉墓",
+      "accession": null,
+      "local_path": "images/murals/dahuting-mural.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
+      "local_status": "not-downloaded",
+      "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    },
+    {
+      "id": "VR-dahuting-door",
+      "title": "打虎亭汉墓门部画像",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dahuting_Eastern_Han_Tombs_Door_Mural.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Dahuting_Eastern_Han_Tombs_Door_Mural.jpg/500px-Dahuting_Eastern_Han_Tombs_Door_Mural.jpg",
+      "credit": "Gary Todd / Wikimedia Commons",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "File description / Licensing on source page; individually checked 2026-12-07",
+      "date": "东汉晚期（墓葬）",
+      "category": "murals",
+      "evidence": "A",
+      "purpose": "门部装饰与云气、兽纹构成；墓葬装饰非一般民宅门饰，现代保护设施排除。",
+      "component_ids": [
+        "CA05"
+      ],
+      "character_ids": [
+        "CHR-zhang-jiao"
+      ],
+      "chapter01_cues": [
+        "C01"
+      ],
+      "collection": "河南新密打虎亭汉墓",
+      "accession": null,
+      "local_path": "images/murals/dahuting-door.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
+      "local_status": "not-downloaded",
+      "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    },
+    {
+      "id": "VR-han-iron-weapons",
+      "title": "汉铁兵器展陈",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Han_iron_weapons_01.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Han_iron_weapons_01.jpg/960px-Han_iron_weapons_01.jpg",
+      "credit": "Gary Lee Todd / Wikimedia Commons",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "File description / Licensing on source page; individually checked 2026-12-07",
+      "date": "汉（逐件年代及藏品号待核）",
+      "category": "weapons",
+      "evidence": "A/C",
+      "purpose": "照片中直刃、环首及长兵外形；按各物展签复核，勿认定为任何武将本人武器。",
+      "component_ids": [
+        "W01",
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "character_ids": [
+        "CHR-guan-yu",
+        "CHR-zhang-fei",
+        "CHR-zhao-yun",
+        "CHR-ma-chao",
+        "CHR-wei-yan"
+      ],
+      "chapter01_cues": [
+        "P03",
+        "P04",
+        "C02",
+        "C04",
+        "C05",
+        "B03",
+        "B05"
+      ],
+      "collection": "摄影者馆藏展陈照片，机构/藏品号待核",
+      "accession": null,
+      "local_path": "images/weapons/han-iron-weapons.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
+      "local_status": "not-downloaded",
+      "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    },
+    {
+      "id": "VR-iron-ji",
+      "title": "汉铁戟",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Han_Iron_Halberd.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Han_Iron_Halberd.jpg/960px-Han_Iron_Halberd.jpg",
+      "credit": "Gary Lee Todd / Wikimedia Commons",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "File description / Licensing on source page; individually checked 2026-12-07",
+      "date": "西汉—东汉（照片展签）",
+      "category": "weapons",
+      "evidence": "A",
+      "purpose": "观察中轴与侧枝造型及腐蚀状态；缺柄，不按图推整兵尺度。",
+      "component_ids": [
+        "W03"
+      ],
+      "character_ids": [
+        "CHR-lu-bu",
+        "CHR-zhang-liao"
+      ],
+      "chapter01_cues": [
+        "P03",
+        "C02"
+      ],
+      "collection": "展陈，具体馆藏号待核",
+      "accession": null,
+      "local_path": "images/weapons/iron-ji.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
+      "local_status": "not-downloaded",
+      "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    },
+    {
+      "id": "VR-zhu-ran-lacquer",
+      "title": "朱然墓宫闱宴乐图漆案",
+      "source_page": "https://commons.wikimedia.org/wiki/File:%E5%AE%AB%E9%97%B1%E5%AE%B4%E4%B9%90%E5%9B%BE%E6%BC%86%E6%A1%88.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/%E5%AE%AB%E9%97%B1%E5%AE%B4%E4%B9%90%E5%9B%BE%E6%BC%86%E6%A1%88.jpg/960px-%E5%AE%AB%E9%97%B1%E5%AE%B4%E4%B9%90%E5%9B%BE%E6%BC%86%E6%A1%88.jpg",
+      "credit": "Remixia / Wikimedia Commons",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "File description / Licensing on source page; individually checked 2026-12-07",
+      "date": "东吴，249年前后",
+      "category": "murals",
+      "evidence": "A",
+      "purpose": "贵族人物、宴乐、漆面边饰及室内视觉；反光与破损不能当原始配色。",
+      "component_ids": [
+        "CA01",
+        "CA03",
+        "CA05"
+      ],
+      "character_ids": [],
+      "chapter01_cues": [
+        "C01"
+      ],
+      "collection": "安徽马鞍山朱然墓，1984出土；馆藏号待核",
+      "accession": null,
+      "local_path": "images/murals/zhu-ran-lacquer.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
+      "local_status": "not-downloaded",
+      "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    },
+    {
+      "id": "VR-leitai-procession",
+      "title": "雷台汉墓青铜车马仪仗",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Gansu_Museum_2007_260.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gansu_Museum_2007_260.jpg/960px-Gansu_Museum_2007_260.jpg",
+      "credit": "G41rn8 / Wikimedia Commons",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "File description / Licensing on source page; individually checked 2026-12-07",
+      "date": "东汉（具体墓葬年代有讨论）",
+      "category": "horses",
+      "evidence": "A/C",
+      "purpose": "马队、车驾与武士剪影；展厅排列为现代陈列，不证明古代真实战阵或骑兵数量。",
+      "component_ids": [
+        "H01",
+        "H02",
+        "H03",
+        "T01",
+        "T02",
+        "W02",
+        "CA02"
+      ],
+      "character_ids": [
+        "CHR-ma-chao",
+        "CHR-zhao-yun",
+        "CHR-cao-chun"
+      ],
+      "chapter01_cues": [
+        "P03",
+        "P04",
+        "C02",
+        "C04"
+      ],
+      "collection": "武威雷台汉墓，甘肃省博物馆",
+      "accession": null,
+      "local_path": "images/horses/leitai-procession.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
+      "local_status": "not-downloaded",
+      "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    }
+  ],
+  "pending": [
+    {
+      "id": "PENDING-01",
+      "title": "曹操高陵铁甲及环首刀",
+      "source_page": "https://huacheng.gz-cmc.com/pages/2023/04/27/e984f5d252b841888cbaa9a95d630a3a.html",
+      "evidence": "A/C",
+      "note": "220前后；本项目重要的晚汉甲片实物，现代照片权利待核。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-02",
+      "title": "东京国立博物馆2019三国志展品目录",
+      "source_page": "https://www.tnm.jp/modules/r_exhibition/index.php?controller=item&id=5999&lang=ja",
+      "evidence": "A",
+      "note": "优先39–50、66–67；铁矛、戟、剑、环首刀、钩镶、弩机、武士俑和带钩；展品图逐件授权待核。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-03",
+      "title": "九州国立博物馆三国志特展",
+      "source_page": "https://www.kyuhaku.jp/zh/exhibition/exhibition_s56.html",
+      "evidence": "A/D",
+      "note": "同期实物与后世画作需按年代分别登记。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-04",
+      "title": "中国丝绸博物馆汉魏印象",
+      "source_page": "https://www.chinasilkmuseum.com/zz/info_17.aspx?itemid=30762",
+      "evidence": "A/C",
+      "note": "织锦、衣装、纹样及服饰复原；单件年代与图权待核。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-05",
+      "title": "良渚博物院朱然墓贵族生活图漆盘",
+      "source_page": "https://www.lzmuseum.cn/LiangBoXinWen/2024884371885.html",
+      "evidence": "A",
+      "note": "图权未核；贵族生活、衣装与纹样。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-06",
+      "title": "丁奉家族墓单镫图",
+      "source_page": "https://news.cri.cn/20250111/d613631b-4c23-6ccd-8def-9b9a63018145.html",
+      "evidence": "A/C",
+      "note": "271年前后；单侧辅助上马镫，不能用于184–219成熟双镫。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-07",
+      "title": "亚洲艺术博物馆汉画像砖",
+      "source_page": "https://searchcollection.asianart.org/objects/5129/tomb-brick",
+      "evidence": "A",
+      "note": "馆藏照片授权/年代再核。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-08",
+      "title": "全相平话三国志原始影像",
+      "source_page": "https://www.digital.archives.go.jp/pickup/127/129",
+      "evidence": "D",
+      "note": "元至治1321–1323；图像叙事，非同时代军服，扫描授权待核。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-09",
+      "title": "国家图书馆《三国演义》插图萃编",
+      "source_page": "https://www.nlcpress.com/ProductView.aspx?Id=11826",
+      "evidence": "D",
+      "note": "珍稀古版画；现代出版图版权待核。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-10",
+      "title": "李卓吾评本：三英战吕布版画",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Three_Kingdoms_Li_Zhuowu_edition_%E2%80%93_two_illustrations.jpg",
+      "evidence": "D",
+      "note": "明代古籍版画，早稻田大学；Commons标PD，但提示美国版权标签缺失，先仅链接，待核数字影像使用条件。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-11",
+      "title": "清代关羽周仓古籍绣像",
+      "source_page": "https://commons.wikimedia.org/wiki/File:GuanYu-ZhouCang.jpg",
+      "evidence": "D",
+      "note": "后世人物形象；PD-Art适用地域和扫描来源待核。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-12",
+      "title": "清代张飞绣像",
+      "source_page": "https://commons.wikimedia.org/wiki/File:ZhangFei.jpg",
+      "evidence": "D",
+      "note": "后世文学辨识；页面版权标签存在提示，先仅链接。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-13",
+      "title": "桃园结义图（松村吴春）",
+      "source_page": "https://www.clevelandart.org/art/1987.35",
+      "evidence": "D",
+      "note": "约1780，日本江户；CMA开放馆藏，后续下载图像后逐件记录；只参考人物关系、构图，不作为汉末服装证据。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-14",
+      "title": "葛饰北斋 关羽图",
+      "source_page": "https://www.metmuseum.org/art/collection/search/45813",
+      "evidence": "D",
+      "note": "19世纪，日本江户，Met Public Domain，尚未提取直接图像地址。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-15",
+      "title": "明清三国古籍插图分类",
+      "source_page": "https://commons.wikimedia.org/wiki/Category:Romance_of_the_Three_Kingdoms_illustrations",
+      "evidence": "D",
+      "note": "按六将及战役逐件筛选、核对每图授权；不整批默认可用。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-16",
+      "title": "汉代甲胄图像分类",
+      "source_page": "https://commons.wikimedia.org/wiki/Category:Han_dynasty_armor",
+      "evidence": "A/C",
+      "note": "区分西汉复原、汉末实物、其他地域；逐件核图权。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    },
+    {
+      "id": "PENDING-17",
+      "title": "和林格尔汉墓壁画图录",
+      "source_page": "https://www.kyuhaku.jp/zh/exhibition/exhibition_s56.html",
+      "evidence": "A",
+      "note": "该链接为旁支展览入口非和林格尔图录，原图集1978年文物出版社；重点补馆藏高清图版，不以此链接冒充图册。",
+      "rights_status": "link-only/pending-review",
+      "local_status": "not-downloaded"
+    }
+  ]
+}
