@@ -1,6 +1,6 @@
 {
-  "sha256": "08512370666063ee3b00726d2d8402eab9715fde898c79b1f38189cdfdffe6e3",
-  "compressed": 20602667,
+  "sha256": "3be4fc8a834d3c79ea131e9dbf40e97ff2e927e82f9f2607eb0f77591472c26e",
+  "compressed": 20602668,
   "expanded": 20962193,
   "files": {
     "ASSETS.txt": {
@@ -497,7 +497,7 @@
     },
     "src/render.js": {
       "size": 42249,
-      "sha256": "cbce459e2023ed7c3bbe9668a811d60178a98de1ebbb21445daac2614044d105"
+      "sha256": "2a17597c9b4c3c5d66d0eb07a0876f1f0a302171b76d0267e6ba9ec0d231ac8f"
     },
     "src/style.css": {
       "size": 32212,
@@ -513,7 +513,7 @@
     },
     "sw.js": {
       "size": 3680,
-      "sha256": "4760907519bc0ce4ff1338a8d5d9ace2f6c4b03462b4a0807566c7e8f91c5f6a"
+      "sha256": "7da6e1d027b9bd2d826edbd4acdcdb20cb2a04934acb519fa6cfcff434532272"
     }
   }
 }

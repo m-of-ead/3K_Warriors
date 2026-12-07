@@ -34,3 +34,15 @@ test('the rising cuts from the headcloth to the gate on the drum and holds the c
    for(const [,x,y,w,h,dx,dy,dw,dh] of draws){assert.equal(w,dw);assert.equal(h,dh);}
  }
 });
+
+test('the muster shot keeps the two civilians’ shoe soles inside the frame throughout the camera move',()=>{
+ const source=require('node:fs').readFileSync(require.resolve('../src/first-chapter'),'utf8');
+ const painter=require('node:vm').runInNewContext(source+';FirstChapter',{Director:D});
+ for(let local=0;local<240;local+=6){
+  let y=0,scale=1,sole;
+  const c=new Proxy({translate:(_,dy)=>{y+=scale*dy},scale:(_,sy)=>{scale*=sy},
+    drawImage:()=>{if(sole===undefined)sole=y+scale*455}},{get:(o,k)=>o[k]||(()=>{})});
+  painter.drawComic(c,{overture:{}},{index:2,t:570+local,local},{length:240});
+  assert.ok(sole<=472,'leave ground below the lowest shoe');
+ }
+});
