@@ -1,5 +1,9 @@
 # 项目交接
 
+## 长期开发目标（进入开发前必读）
+
+先读 [Development Objective](DEVELOPMENT-OBJECTIVE.md) 与 [叙事导演工作区](docs/narrative/README.md)，从 [进度台账](docs/narrative/status.md) 识别实际未完成事项。第一章黄巾初战的 [V3 导演脚本](docs/narrative/chapter-01-yellow-turban.md) 是当前优先叙事质量样板：[Phase 01–08](docs/narrative/execution-plan.md) 依次实施与验收，阶段内持续推进且保留真实证据。正式战斗关卡必须关联六将经历并有具名敌将；历史与文学分开。不可仅交文档或占位演出即判完成；不可覆盖并行开发。原有可玩基线、历史考据及 A–F 验收继续适用。
+
 项目目标见用户《Warriors of the Three Kingdoms》简报。指定远端 m-of-ead/3K_Warriors。开发版始终保留可玩入口与静态包。正式完成须逐项满足 [A–F](docs/qa/README.md)。默认入口为十一章历史主线，详见[战役与装备](docs/chronicle.md)。chronicle.v1 保存招募与通关进度，chronicle-entry.v1 保存本次章节起点。九关原型与三章别传只供旧档续玩，分别使用 journey 和 save。优先读 [原版规范](docs/original-game-specification.md)、[美术规范](docs/modern-art-direction.md) 和 [人物研究](docs/roles/profiles.md)。新历史战役简报以及用户关于专属兵器、角色比例、受击掉装和保留战场画风的修订优先。
 
 ## 角色标定
