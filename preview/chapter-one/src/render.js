@@ -1,4 +1,4 @@
-const ChapterCast={"master-rest":{"crop":[0,0,431,437],"width":246.09,"height":249.6,"anchor":[123.05,249.6]},"master-awake":{"crop":[435,0,437,437],"width":249.6,"height":249.6,"anchor":[124.8,249.6]},"votary-low":{"crop":[876,0,428,227],"width":244.53,"height":129.48,"anchor":[122.27,129.48]},"votary-high":{"crop":[0,441,316,380],"width":180.57,"height":217.23,"anchor":[90.28,217.23]},"liu-rest":{"crop":[320,441,243,315],"width":138.65,"height":180.25,"anchor":[65.17,122.57]},"liu-point":{"crop":[567,441,294,314],"width":168.15,"height":179.36,"anchor":[67.26,121.96]},"deng-ride":{"crop":[865,441,290,297],"width":165.9,"height":169.68,"anchor":[61.38,110.29]},"deng-ride-hit":{"crop":[1159,441,352,277],"width":201.39,"height":158.13,"anchor":[48.33,104.37]},"deng-guard":{"crop":[0,825,341,269],"width":194.62,"height":153.92,"anchor":[89.53,153.92]},"deng-raise":{"crop":[345,825,341,287],"width":194.99,"height":163.91,"anchor":[89.7,163.91]},"deng-strike":{"crop":[690,825,350,220],"width":200.17,"height":125.43,"anchor":[92.08,125.43]},"deng-step0":{"crop":[1044,825,289,265],"width":165.34,"height":151.47,"anchor":[77.71,151.47]},"deng-step1":{"crop":[0,1116,294,254],"width":168.26,"height":145.27,"anchor":[79.08,145.27]},"deng-step2":{"crop":[298,1116,324,266],"width":185.42,"height":151.84,"anchor":[87.15,151.84]},"deng-hurt":{"crop":[626,1116,293,250],"width":167.53,"height":143.08,"anchor":[78.74,143.08]},"deng-fallen":{"crop":[923,1116,355,176],"width":202.94,"height":100.74,"anchor":[95.38,100.74]},"deng-recover":{"crop":[0,1386,295,224],"width":168.63,"height":128.12,"anchor":[79.26,128.12]},"cheng-guard":{"crop":[299,1386,224,278],"width":128.0,"height":159.0,"anchor":[55.04,159.0]},"cheng-step0":{"crop":[527,1386,226,277],"width":129.33,"height":158.33,"anchor":[55.61,158.33]},"cheng-step1":{"crop":[757,1386,243,274],"width":139.0,"height":156.67,"anchor":[59.77,156.67]},"cheng-wind":{"crop":[1004,1386,189,287],"width":108.0,"height":164.0,"anchor":[46.44,164.0]},"cheng-cut":{"crop":[1197,1386,326,257],"width":186.33,"height":146.67,"anchor":[80.12,146.67]},"cheng-fallen":{"crop":[0,1677,323,171],"width":184.33,"height":97.67,"anchor":[79.26,97.67]}};
+const ChapterCast={"master-rest":{"crop":[0,0,431,437],"width":246.09,"height":249.6,"anchor":[123.05,249.6]},"master-awake":{"crop":[435,0,437,437],"width":249.6,"height":249.6,"anchor":[124.8,249.6]},"liu-rest":{"crop":[876,0,194,269],"width":110.82,"height":153.62,"anchor":[57.63,98.32]},"liu-point":{"crop":[1074,0,254,269],"width":145.4,"height":153.62,"anchor":[58.16,98.32]},"liu-stand":{"crop":[1332,0,154,282],"width":88.18,"height":160.9,"anchor":[45.85,160.9]},"liu-address":{"crop":[0,441,207,281],"width":118.19,"height":160.71,"anchor":[42.55,160.71]},"yellow-spear-ready":{"crop":[211,441,255,264],"width":145.65,"height":151.0,"anchor":[55.35,151.0]},"yellow-spear-wind":{"crop":[470,441,261,264],"width":149.33,"height":151.0,"anchor":[53.76,151.0]},"yellow-spear-strike":{"crop":[735,441,362,238],"width":206.79,"height":135.96,"anchor":[59.97,135.96]},"yellow-shield-ready":{"crop":[1101,441,200,263],"width":114.42,"height":150.31,"anchor":[51.49,150.31]},"yellow-shield-wind":{"crop":[1305,441,200,297],"width":114.42,"height":169.6,"anchor":[45.77,169.6]},"yellow-shield-strike":{"crop":[0,742,352,255],"width":201.43,"height":145.57,"anchor":[60.43,145.57]},"yellow-wrap":{"crop":[356,742,111,66],"width":63.36,"height":37.76,"anchor":[58.48,11.82]},"villagers-aid":{"crop":[471,742,174,243],"width":99.39,"height":138.63,"anchor":[49.7,138.63]},"fallen-colours":{"crop":[649,742,222,54],"width":126.63,"height":31.02,"anchor":[56.98,31.02]},"deng-ride":{"crop":[875,742,290,297],"width":165.9,"height":169.68,"anchor":[61.38,110.29]},"deng-ride-hit":{"crop":[1169,742,352,277],"width":201.39,"height":158.13,"anchor":[48.33,104.37]},"deng-guard":{"crop":[0,1043,341,269],"width":194.62,"height":153.92,"anchor":[89.53,153.92]},"deng-raise":{"crop":[345,1043,341,287],"width":194.99,"height":163.91,"anchor":[89.7,163.91]},"deng-strike":{"crop":[690,1043,350,220],"width":200.17,"height":125.43,"anchor":[92.08,125.43]},"deng-step0":{"crop":[1044,1043,289,265],"width":165.34,"height":151.47,"anchor":[77.71,151.47]},"deng-step1":{"crop":[0,1334,294,254],"width":168.26,"height":145.27,"anchor":[79.08,145.27]},"deng-step2":{"crop":[298,1334,324,266],"width":185.42,"height":151.84,"anchor":[87.15,151.84]},"deng-hurt":{"crop":[626,1334,293,250],"width":167.53,"height":143.08,"anchor":[78.74,143.08]},"deng-fallen":{"crop":[923,1334,355,176],"width":202.94,"height":100.74,"anchor":[95.38,100.74]},"deng-recover":{"crop":[0,1604,295,224],"width":168.63,"height":128.12,"anchor":[79.26,128.12]},"cheng-guard":{"crop":[299,1604,224,278],"width":128.0,"height":159.0,"anchor":[55.04,159.0]},"cheng-step0":{"crop":[527,1604,226,277],"width":129.33,"height":158.33,"anchor":[55.61,158.33]},"cheng-step1":{"crop":[757,1604,243,274],"width":139.0,"height":156.67,"anchor":[59.77,156.67]},"cheng-wind":{"crop":[1004,1604,189,287],"width":108.0,"height":164.0,"anchor":[46.44,164.0]},"cheng-cut":{"crop":[1197,1604,326,257],"width":186.33,"height":146.67,"anchor":[80.12,146.67]},"cheng-fallen":{"crop":[0,1895,323,171],"width":184.33,"height":97.67,"anchor":[79.26,97.67]},"coat-levy-0":{"crop":[327,1895,85,98],"width":48.67,"height":56.0,"anchor":[21.62,125.34]},"coat-levy-1":{"crop":[416,1895,84,106],"width":48.0,"height":60.67,"anchor":[21.28,124.0]},"coat-levy-2":{"crop":[504,1895,93,110],"width":53.33,"height":62.67,"anchor":[23.75,122.67]},"coat-levy-3":{"crop":[601,1895,77,106],"width":44.0,"height":60.67,"anchor":[17.94,127.33]},"coat-levy-4":{"crop":[682,1895,96,94],"width":54.67,"height":54.0,"anchor":[24.29,112.16]},"coat-levy-5":{"crop":[782,1895,106,113],"width":60.67,"height":64.67,"anchor":[22.81,131.36]},"coat-levy-6":{"crop":[892,1895,96,99],"width":54.67,"height":56.67,"anchor":[24.67,113.96]},"coat-levy-7":{"crop":[992,1895,99,103],"width":56.67,"height":58.67,"anchor":[25.03,113.3]},"coat-levy-8":{"crop":[1095,1895,108,112],"width":62.0,"height":64.0,"anchor":[25.19,126.66]},"coat-levy-9":{"crop":[1207,1895,106,105],"width":60.67,"height":60.0,"anchor":[34.7,117.73]},"coat-levy-10":{"crop":[1317,1895,88,75],"width":50.0,"height":42.67,"anchor":[22.11,51.22]},"coat-levy-11":{"crop":[1409,1895,80,84],"width":46.0,"height":48.0,"anchor":[22.96,120.51]},"coat-levy-12":{"crop":[0,2070,85,116],"width":48.67,"height":66.0,"anchor":[16.98,130.0]},"coat-levy-13":{"crop":[89,2070,90,108],"width":51.33,"height":62.0,"anchor":[23.66,124.67]},"coat-levy-14":{"crop":[183,2070,90,110],"width":51.33,"height":62.67,"anchor":[21.75,124.0]},"coat-levy-15":{"crop":[277,2070,84,110],"width":48.0,"height":62.67,"anchor":[20.33,129.34]},"coat-levy-16":{"crop":[365,2070,85,116],"width":48.67,"height":66.0,"anchor":[16.99,133.34]},"coat-guard-0":{"crop":[454,2070,83,105],"width":47.33,"height":60.0,"anchor":[24.12,127.42]},"coat-guard-1":{"crop":[541,2070,86,105],"width":49.33,"height":60.0,"anchor":[24.32,128.0]},"coat-guard-2":{"crop":[631,2070,90,105],"width":51.33,"height":60.0,"anchor":[24.8,125.34]},"coat-guard-3":{"crop":[725,2070,82,100],"width":46.67,"height":57.33,"anchor":[23.94,128.67]},"coat-guard-4":{"crop":[811,2070,99,108],"width":56.67,"height":62.0,"anchor":[24.25,118.09]},"coat-guard-5":{"crop":[914,2070,114,113],"width":65.33,"height":64.67,"anchor":[21.13,111.94]},"coat-guard-6":{"crop":[1032,2070,117,107],"width":66.67,"height":61.33,"anchor":[23.87,109.11]},"coat-guard-7":{"crop":[1153,2070,122,112],"width":70.0,"height":64.0,"anchor":[23.65,107.81]},"coat-guard-8":{"crop":[1279,2070,117,114],"width":66.67,"height":65.33,"anchor":[24.48,109.31]},"coat-guard-9":{"crop":[1400,2070,108,105],"width":62.0,"height":60.0,"anchor":[36.32,118.35]},"coat-guard-10":{"crop":[0,2190,89,70],"width":50.67,"height":40.0,"anchor":[19.88,40.0]},"coat-guard-11":{"crop":[93,2190,92,89],"width":52.67,"height":50.67,"anchor":[24.27,122.32]},"coat-guard-12":{"crop":[189,2190,76,107],"width":43.33,"height":61.33,"anchor":[18.13,132.0]},"coat-guard-13":{"crop":[269,2190,84,103],"width":48.0,"height":58.67,"anchor":[24.32,127.33]},"coat-guard-14":{"crop":[357,2190,88,105],"width":50.0,"height":60.0,"anchor":[23.47,126.0]},"coat-guard-15":{"crop":[449,2190,77,99],"width":44.0,"height":56.67,"anchor":[21.95,129.33]},"coat-guard-16":{"crop":[530,2190,76,106],"width":43.33,"height":60.67,"anchor":[18.79,131.33]},"coat-archer-0":{"crop":[610,2190,88,114],"width":50.0,"height":65.33,"anchor":[18.38,127.78]},"coat-archer-1":{"crop":[702,2190,77,106],"width":44.0,"height":60.67,"anchor":[19.69,124.67]},"coat-archer-2":{"crop":[783,2190,79,105],"width":45.33,"height":60.0,"anchor":[21.02,122.0]},"coat-archer-3":{"crop":[866,2190,76,106],"width":43.33,"height":60.67,"anchor":[19.23,126.0]},"coat-archer-4":{"crop":[946,2190,84,97],"width":48.0,"height":55.33,"anchor":[23.01,122.39]},"coat-archer-5":{"crop":[1034,2190,82,96],"width":46.67,"height":54.67,"anchor":[24.18,122.01]},"coat-archer-6":{"crop":[1120,2190,90,111],"width":51.33,"height":63.33,"anchor":[24.58,127.24]},"coat-archer-7":{"crop":[1214,2190,90,100],"width":51.33,"height":57.33,"anchor":[23.64,121.32]},"coat-archer-8":{"crop":[1308,2190,111,120],"width":63.33,"height":68.67,"anchor":[23.49,121.08]},"coat-archer-9":{"crop":[1423,2190,111,110],"width":63.33,"height":62.67,"anchor":[37.47,115.45]},"coat-archer-10":{"crop":[0,2314,97,80],"width":55.33,"height":46.0,"anchor":[22.38,59.88]},"coat-archer-11":{"crop":[101,2314,93,100],"width":53.33,"height":57.33,"anchor":[23.53,122.95]},"coat-archer-12":{"crop":[198,2314,83,106],"width":47.33,"height":60.67,"anchor":[23.44,127.33]},"coat-archer-13":{"crop":[285,2314,77,106],"width":44.0,"height":60.67,"anchor":[19.69,126.67]},"coat-archer-14":{"crop":[366,2314,82,106],"width":46.67,"height":60.67,"anchor":[22.56,124.67]},"coat-archer-15":{"crop":[452,2314,76,107],"width":43.33,"height":61.33,"anchor":[19.02,129.33]},"coat-archer-16":{"crop":[532,2314,83,104],"width":47.33,"height":59.33,"anchor":[23.65,127.34]},"coat-retainer-0":{"crop":[619,2314,97,107],"width":55.33,"height":61.33,"anchor":[24.3,128.22]},"coat-retainer-1":{"crop":[720,2314,98,110],"width":56.0,"height":62.67,"anchor":[24.29,128.0]},"coat-retainer-2":{"crop":[822,2314,99,112],"width":56.67,"height":64.0,"anchor":[24.28,127.34]},"coat-retainer-3":{"crop":[925,2314,96,110],"width":54.67,"height":62.67,"anchor":[23.96,129.34]},"coat-retainer-4":{"crop":[1025,2314,110,113],"width":62.67,"height":64.67,"anchor":[24.46,124.27]},"coat-retainer-5":{"crop":[1139,2314,102,110],"width":58.0,"height":62.67,"anchor":[20.19,126.65]},"coat-retainer-6":{"crop":[1245,2314,97,106],"width":55.33,"height":60.67,"anchor":[21.61,125.91]},"coat-retainer-7":{"crop":[1346,2314,91,94],"width":52.0,"height":54.0,"anchor":[23.79,116.96]},"coat-retainer-8":{"crop":[0,2431,100,100],"width":57.33,"height":57.33,"anchor":[24.71,119.45]},"coat-retainer-9":{"crop":[104,2431,105,114],"width":60.0,"height":65.33,"anchor":[34.72,127.48]},"coat-retainer-10":{"crop":[213,2431,100,84],"width":57.33,"height":48.0,"anchor":[27.05,51.68]},"coat-retainer-11":{"crop":[317,2431,84,98],"width":48.0,"height":56.0,"anchor":[24.12,127.3]},"coat-retainer-12":{"crop":[405,2431,94,106],"width":54.0,"height":60.67,"anchor":[23.29,131.33]},"coat-retainer-13":{"crop":[503,2431,100,110],"width":57.33,"height":62.67,"anchor":[24.78,128.66]},"coat-retainer-14":{"crop":[607,2431,99,110],"width":56.67,"height":62.67,"anchor":[24.28,128.67]},"coat-retainer-15":{"crop":[710,2431,98,107],"width":56.0,"height":61.33,"anchor":[24.63,130.0]},"coat-retainer-16":{"crop":[812,2431,96,106],"width":54.67,"height":60.67,"anchor":[23.96,131.33]}};
 
 // First chapter artwork is loaded only on the Zhuo battlefield.
 const FirstChapter = (() => {
@@ -7,15 +7,15 @@ const FirstChapter = (() => {
     const atlas=art['overture'],w=atlas.width/2,h=atlas.height/2;
     function plate(i,t) {
       const ox=(i%2)*w,oy=Math.floor(i/2)*h;
-      // Every row stays registered vertically. Near ground travels farther
-      // than the skyline, with continuous interpolation at the horizon.
-      const zoom=1.055+(.026*(i%2?1-t:t));
-      const height=480*zoom,cy=(480-height)*.45;
-      for(let y=0;y<h;y+=8) {
-        const band=Math.min(8,h-y),depth=y/h;
-        const cx=(960-960*zoom)*.5+(i%2?-1:1)*(t-.5)*(7+22*depth*depth);
-        c.drawImage(atlas,ox,oy+y,w,band,cx,cy+y/h*height,960*zoom,band/h*height+.65);
-      }
+      // Dolly the entire painted frame as a rigid plane. Faces and straight
+      // architecture share the same scale, even during a transition.
+      const shots=[
+        [1.035,1.095,.67,.42], [1.075,1.025,.34,.45],
+        [1.085,1.085,.31+.40*t,.46], [1.075,1.025,.48,.42]
+      ];
+      const [from,to,fx,fy]=shots[i],zoom=from+(to-from)*Director.ease(t);
+      const scale=960/w*zoom,width=w*scale,height=h*scale;
+      c.drawImage(atlas,ox,oy,w,h,(960-width)*fx,(480-height)*fy,width,height);
     }
     plate(index,u);
     if(index&&scene.local<17) {
@@ -50,22 +50,34 @@ const FirstChapter = (() => {
     c.save();c.translate(x,y);c.scale(face*scale,scale);
     c.drawImage(art['chapter-cast'],...m.crop,-m.anchor[0],-m.anchor[1],m.width,m.height);c.restore();
   }
+  function uniform(c,art,part,x,y,face) {
+    const coat='coat-'+part.id+'-'+part.i;
+    if(!ChapterCast[coat])return;
+    const m=Poses.frames[part.id][part.i],ox=x+face*(part.x+m.origin[0]),oy=y+part.y+m.origin[1];
+    cast(c,art,coat,ox,oy,1,face);
+    c.save();c.translate(ox,oy);c.scale(face,1);c.translate(...m.face);
+    c.rotate(Math.atan2(m.belt[1]-m.face[1],m.belt[0]-m.face[0])-Math.PI/2);
+    cast(c,art,'yellow-wrap',0,0,Math.max(.77,Math.min(1.14,(m.skull||21)/22)));
+    c.restore();
+  }
+  function backdrop(c,art,row) {
+    const image=art['camp-ground'],h=image.height/2;
+    c.drawImage(image,0,row*h,image.width,h,0,0,960,480);
+  }
   function camp(c,art,t) {
     const s=1.005+.025*Director.ease(t/180);
     c.save();c.translate(480,268);c.scale(s,s);c.translate(-480,-268);
-    c.drawImage(art['camp-ground'],0,0,960,480);
-    cast(c,art,'votary-low',211,335,.90);
-    cast(c,art,'votary-high',767,334,.92,-1);
-    cast(c,art,t<92?'master-rest':'master-awake',480,357,1.10);
+    backdrop(c,art,0);
+    cast(c,art,t<92?'master-rest':'master-awake',480,348,1.06);
     c.lineWidth=2;
     for(let i=0;i<3;i++){
       c.strokeStyle='rgba(226,213,176,'+(.18-i*.039)+')';c.beginPath();
-      for(let k=0;k<=32;k++){const y=352-k*3,x=357+i*4+Math.sin(k*.11+t*.014+i)*k*.25;c.lineTo(x,y);}
+      for(let k=0;k<=32;k++){const y=344-k*3,x=339+i*4+Math.sin(k*.11+t*.014+i)*k*.25;c.lineTo(x,y);}
       c.stroke();
     }
     c.restore();
   }
-  return {drawComic,caption,stamp,cast,camp};
+  return {drawComic,caption,stamp,cast,camp,backdrop,uniform};
 })();
 
 const Paint=(()=>{
@@ -84,7 +96,7 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
  if(s.officer)names.push(s.officer,StageArt.sheet(StageArt.seat(s.officer)),'officer-faces');
  if(s.trait==='mercy'||StageArt.hasOfficerForm(s.portrait))names.push('officer-forms');
  if(s.opener)names.push('admiral',StageArt.sheet(StageArt.seat('admiral')));
- if(stage===Chronicle.first)names.push('ritualist','ritualist-seat','ascended','overture','chapter-cast','camp-ground','dao','command-seats',StageArt.seat('guan'),StageArt.seat('zhang'));
+ if(stage===Chronicle.first)names.push('ritualist','ritualist-seat','ascended','overture','chapter-cast','camp-ground','guan','zhang','dao','command-seats',StageArt.seat('guan'),StageArt.seat('zhang'));
  names.push('hero-cuts','strokes');
  if(s.battleScene==='scene-zhuo')names.push('village-props');
  if(equipment)names.push('armaments',StageArt.bare(id));
@@ -136,7 +148,10 @@ function actor(g,o){
  }else if(o.title==='程远志'&&!o.mount){
   const key=!o.hp?'fallen':a?(a.t<a.startup?'wind':a.t<a.startup+a.active?'cut':'guard'):o.walk?'step'+(Math.floor((o.stride||0)/20)%2):'guard';
   FirstChapter.cast(c,art,'cheng-'+key,x,y,1,o.face);
- }else StageArt.paint(c,art,parts,x,y,o.face,o.portrait,o.title);
+ }else{
+  StageArt.paint(c,art,parts,x,y,o.face,o.portrait,o.title);
+  if(g.stage===Chronicle.first&&!p&&!o.title&&!o.mount)FirstChapter.uniform(c,art,parts[0],x,y,o.face);
+ }
  if(o.phase===3&&a?.mode==='palm'){
   const [hx,hy]=meta.grip;
   const handX=x+o.face*hx,handY=y+hy;
@@ -180,34 +195,79 @@ function extra(g,id,x,y,face,t,opts={}){
  const o={id,x,y,face,hp:100,z:0,walk:0,stride:0,...opts};
  const screen=x-g.cam,scale=opts.scale||1;
  if(screen<-230||screen>1190)return;
- c.save();c.translate(screen,y);c.scale(scale,scale);shadow(0,0,o.mount?78:33,5);
- if(id==='liu'){
-  const f=o.walk?[1,2,4,3,2,5][Math.floor(t/9)%6]:0;
-  StageArt.paint(c,art,StageArt.mounted(f),0,0,face);
-  const [sx,sy]=Poses.frames.horse[f].seat;FirstChapter.cast(c,art,opts.point?'liu-point':'liu-rest',sx*face,sy,1,face);
- }else StageArt.paint(c,art,StageArt.plan(o),0,0,face,o.portrait);
+ c.save();c.translate(screen,y);c.scale(scale,scale);
+ if(id==='liu'||o.mount&&o.hp){
+  // A slow procession keeps the contact hoof planted in every gait drawing.
+  const frame=o.walk?[1,2,3,4][Math.floor((o.stride||0)/16)%4]:0;
+  const horse=StageArt.mounted(frame)[0],floor=horse.y+horse.h;
+  shadow(0,1,91,7);shadow(-58*face,0,21,3);shadow(62*face,0,19,3);
+  const [sx,sy]=Poses.frames.horse[frame].seat;
+  if(id==='liu'){
+   StageArt.paint(c,art,[horse],0,-floor,face);
+   FirstChapter.cast(c,art,opts.point?'liu-point':'liu-rest',sx*face,sy-floor,1,face);
+  }else{
+   const planned=StageArt.plan(o),rider=planned[1];
+   const pos=Poses.frames.horse[planned[0].i].seat;
+   const seated={...rider,x:rider.x+sx-pos[0],y:rider.y+sy-pos[1]};
+   StageArt.paint(c,art,[horse,seated],0,-floor,face,o.portrait,o.title);
+  }
+ }else{
+  shadow(0,1,34,4);StageArt.paint(c,art,StageArt.plan(o),0,0,face,o.portrait,o.title);
+ }
  c.restore();
 }
+function rebel(x,y,t,kind,phase,scale){
+ const key=phase<13?'wind':phase<27?'strike':'ready';
+ c.save();c.translate(x,y);c.scale(scale,scale);shadow(0,0,38,5);
+ FirstChapter.cast(c,art,'yellow-'+kind+'-'+key,0,0,1,-1);c.restore();
+}
 function skirmish(g,t,combat=false){
- const start=combat?480:1010;
- for(let j=0;j<2;j++){
-  const x=start+j*209,phase=(t+j*39)%103,y=(combat?296:345)+j*8;
-  const act=n=>({type:'normal',t:n,startup:15,active:9,recovery:16});
-  extra(g,'guard',x+Math.min(12,phase*.5),y,1,t,{scale:combat?.77:.97,attack:phase<40?act(phase):null,stun:phase>=66&&phase<78?6:0});
-  extra(g,'levy',x+75+Math.max(0,12-Math.abs(phase-27)),y+2,-1,t,{scale:combat?.78:.96,attack:phase>=46&&phase<86?act(phase-46):null,stun:phase>=18&&phase<30?6:0});
+ // The Han front advances from the left. The yellow line faces back toward it.
+ const center=(combat?534:1630)-g.cam;
+ const ground=combat?313:373,scale=combat?.76:1;
+ function han(dx,dy,phase,unit,size){
+  const recoil=phase>48&&phase<68?8*Math.sin((phase-48)*Math.PI/20):0;
+  extra(g,unit,center+g.cam+(dx-recoil)*scale,ground+dy*scale,1,t,
+   {scale:scale*size,attack:phase<39?{type:'normal',t:phase,startup:13,active:9,recovery:17}:null,stun:recoil>3?5:0});
  }
+ function yellow(dx,dy,phase,kind,size){
+  const step=phase<32?14*Math.sin(phase*Math.PI/32):0;
+  rebel(center+(dx-step)*scale,ground+dy*scale,t,kind,phase,scale*size);
+ }
+ const rear=(t+43)%93,front=t%93;
+ han(-173,-30,rear,'levy',.80);yellow(163,-30,(rear+45)%93,'spear',.80);
+ han(-91,-12,(rear+19)%93,'guard',.89);yellow(75,-12,(rear+62)%93,'shield',.89);
+ han(-47,6,front,'guard',1);yellow(51,8,(front+46)%93,'spear',1);
 }
 function brothers(g,t,id){
- const p=Director.ease(t/120),depart=id==='C05',progress=depart?Director.ease(t/120):0;
- const entry=id==='C04'?-90*(1-p):0;
- extra(g,'liu',-270+entry,312,1,t,{walk:entry<-.5,point:t>48||depart,scale:.88});
- const cast=[...new Set(['guan','zhang',...K.party(g).map(q=>q.id)])];
+ const enter=id==='C04'?Director.ease(t/112):1;
+ const progress=id==='C05'?Director.ease(t/119):0;
+ const entry=-84*(1-enter),travel=84*enter;
+ // All three halt on the same stretch of road, with room to see the hooves.
+ extra(g,'liu',-303+entry,363,1,t,{walk:enter<.998,point:enter>.80,stride:travel,scale:.94});
+ const party=K.party(g),cast=[...new Set(['guan','zhang',...party.map(q=>q.id)])];
  for(const [index,name] of cast.entries()){
-  const selected=K.party(g).find(q=>q.id===name),home=-67+index*132,ground=346+index*22;
-  const x=selected?home+(selected.x-home)*progress:home-42*progress;
-  const y=selected?ground+(selected.y-ground)*progress:ground;
-  extra(g,name,x+entry,y,1,t,{mount:650,walk:entry<-.5||depart&&selected?3:0,stride:t*3,scale:(.89+index*.035)*(1-progress)+progress});
+  const selected=party.find(q=>q.id===name),home=[-35,195,335,445][index],ground=375+index*12;
+  const goal=selected?selected.x:home;
+  extra(g,name,home+entry+(goal-home)*progress,ground+(selected?selected.y-ground:0)*progress,1,t,
+   {mount:650,walk:enter<.998||progress>0&&progress<1&&!!selected,stride:travel+Math.abs(goal-home)*progress,scale:(.96+Math.min(index*.015,.04))*(1-progress)+progress});
  }
+}
+function aftermath(g,scene){
+ const party=K.party(g).filter(o=>o.hp>0),late=scene.index===1;
+ // First reveal the cost and the standard on the ground. Then come closer to Liu Bei.
+ const close=late?Director.ease(scene.local/88):0;
+ c.save();c.translate(280,355);c.scale(1+close*.13,1+close*.13);c.translate(-280,-355);
+ FirstChapter.backdrop(c,art,1);
+ FirstChapter.cast(c,art,'fallen-colours',115,356,.86);
+ // A villager supports a neighbour at the roadside until the troops clear a path.
+ shadow(541,324,42,4);FirstChapter.cast(c,art,'villagers-aid',541,324,.74);
+ const reserve=K.party(g).length===1?['guan','zhang'].find(h=>h!==party[0].id):null;
+ if(reserve)extra(g,reserve,g.cam+347,347,1,scene.t,{scale:.83,equipment:true,armed:true});
+ if(party[1])extra(g,party[1].id,g.cam+405,353,-1,scene.t,{...party[1],scale:.88,attack:null,walk:0,face:-1,z:0});
+ shadow(213,391,38,5);FirstChapter.cast(c,art,late&&scene.local>24?'liu-address':'liu-stand',213,391,1,1);
+ const lead=party[0];extra(g,lead.id,g.cam+732,389,-1,scene.t,{...lead,walk:0,attack:null,face:-1,z:0});
+ c.restore();
 }
 function departure(g,s){
  const scene=g.opening,shot=Director.cue(scene,K.party(g)),t=scene.local,id=shot.id;
@@ -219,16 +279,10 @@ function departure(g,s){
  }else if(id==='B05'){
   for(const o of [...g.enemies,...K.party(g)].sort((a,b)=>a.y-b.y))actor(g,o);
  }else if(scene.kind==='ending'){
-  const left=g.cam;
-  extra(g,'guard',left+724+Math.min(t,120)*.45,310,1,t,{scale:.76,walk:1,stride:t*2});
-  extra(g,'liu',left+130+Math.min(scene.t,155)*.57,333,1,t,{walk:scene.t<155,scale:.87,point:id==='E02'});
-  for(const [j,o] of K.party(g).entries())extra(g,o.id,left+515+j*115,373+j*20,-1,t,{...o,x:left+515+j*115,y:373+j*20,walk:0,face:-1,attack:null});
-  const absent=['guan','zhang'].find(h=>!K.party(g).some(p=>p.id===h));
-  if(absent)extra(g,absent,left+358,347,1,t,{mount:650,scale:.90});
-  const m=Village.clips.elder[0];passerby({x:830,y:378,scale:.83,m,origin:m.face[0]});
+  aftermath(g,scene);
  }else{
   if(id==='C02'||id==='C03'){
-   skirmish(g,scene.t);extra(g,'yan',1490,392,-1,t,{title:'程远志',mount:650,portrait:0});
+   skirmish(g,scene.t);extra(g,'yan',1980,390,-1,t,{title:'程远志',mount:650,portrait:0});
   }
   if(id==='C03'||id==='C04')for(const o of [...scene.people].sort((a,b)=>a.y-b.y))passerby({...o,x:o.x+270-g.cam*.36});
   if(id==='C04'||id==='C05')brothers(g,t,id);
@@ -357,7 +411,7 @@ function draw(g){
  c.setTransform(w/960,0,0,w/960,0,0);
  let s=K.stages[g.stage],p=g.p,h=K.heroes[g.hero];c.save();
  if(g.shake>.5&&!reduced)c.translate(Math.sin(g.t*2.2)*g.shake,Math.cos(g.t)*g.shake*.5);
- if(!g.opening||!['P01','P02','P03','P04','C01'].includes(Director.cue(g.opening,K.party(g)).id))field(g);
+ if(!g.opening||g.opening.kind!=='ending'&&!['P01','P02','P03','P04','C01'].includes(Director.cue(g.opening,K.party(g)).id))field(g);
  if(g.opening){departure(g,s);c.restore();return;}
  if(g.stage===Chronicle.first&&g.zone===0){
   if(!g.frontRouted){skirmish(g,g.t,true);extra(g,'yan',850,306,-1,g.t,{title:'程远志',mount:650,portrait:0,scale:.74});}

@@ -21,10 +21,10 @@ if (typeof module !== 'undefined') module.exports=Locale;
 const Director = (() => {
   const seconds = 60;
   const opening = [
-    ['P01', 4, '中平元年之前', '连年饥疫，田里收不上粮。', 'wind'],
-    ['P02', 4, '黄巾起事', '中平元年，张角起兵，四方响应。', 'drum'],
-    ['P03', 4, '州郡募兵', '朝廷下诏，州郡征兵讨黄巾。', 'muster'],
-    ['P04', 4.5, '涿郡举义', '刘备与关羽、张飞，率乡勇随军出征。', 'hooves'],
+    ['P01', 4, '中平元年之前', '汉末，井绳垂到底，汲不上半桶水。', 'wind'],
+    ['P02', 4, '黄巾起事', '中平元年，张角一呼，黄巾遍野。', 'drum'],
+    ['P03', 4, '州郡募兵', '一纸征书贴上城门，鼓声传到了涿郡。', 'muster'],
+    ['P04', 4.5, '涿郡举义', '刘备与关羽、张飞并辔。身后，便是乡亲。', 'hooves'],
     ['C01', 3, '太平道营中 · 张角', '苍天已死，黄天当立。', 'ritual'],
     ['C02', 3, '幽州 · 涿郡　程远志', '众将听令！一举击溃汉军！', 'clash'],
     ['C03', 3, '乡道 · 避兵', '带上孩子！往村西走！', 'flight'],
@@ -33,7 +33,7 @@ const Director = (() => {
   ];
   const challenge = [['B05', 3.5, '黄巾主将 · 程远志', '涿郡义兵，可敢与我一战！', 'challenge']];
   const ending = [
-    ['E01', 3, '涿郡 · 兵解', '黄旗倒了。扶伤者去村口！', 'homeward'],
+    ['E01', 3, '涿郡 · 战后', '黄旗倒了。扶伤者去村口！', 'homeward'],
     ['E02', 4, '刘备', '今日虽胜，天下之乱，恐怕才刚刚开始。', 'homeward']
   ];
   const sequences = {opening,challenge,ending};
@@ -57,8 +57,8 @@ const Director = (() => {
   }
   function ease(n) {n=Math.max(0,Math.min(1,n));return n*n*(3-2*n);}
   function camera(id,local) {
-    if(id==='C02')return 720;
-    if(id==='C03')return 720-550*ease(local/180);
+    if(id==='C02')return 1170;
+    if(id==='C03')return 1170-1000*ease(local/180);
     if(id==='C04')return 170-645*ease(local/112);
     if(id==='C05')return -475*(1-ease(local/119));
     return 0;
