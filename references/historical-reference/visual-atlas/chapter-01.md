@@ -18,3 +18,19 @@
 
 ## 角色及装备的应用
 六将需要从 [人物卡](../characters/README.md) 取得历史依据，按 [兵器](../weapons/README.md)、[服装甲胄](../clothing-armor/README.md)、[马匹](../horses/README.md) 的组件 ID 找到图像。关羽、张飞、马超、赵云长兵比例及游戏动作以现有同尺要求和人物卡为准；图像不证明个人专属兵器。魏延环首刀参考 VR-han-iron-weapons；黄忠弓姿 VR-archer-figure（缺弓），完整弓形另查实物及画像。时代、人物和许可缺证时标 U，不把后世著名英雄图当真人肖像。
+
+## v1.1 优先考古参照（替代泛化搜索图）
+
+[实际图版与来源](archaeology-v1.1.md)；新增图像具VR ID。权利待核的图只在原网站观看，不复制入库。每个Cue设计说明中记录真正看过的图及提取细节。
+
+| Cue | 优先实物或同期图像 | 应用 |
+|---|---|---|
+| P01 天下将乱 | VR-han-granary-urn、VR-han-well-bucket、VR-han-duck-pond、VR-gaoling-pottery-stove、VR-nmc-wangdeyuan-relief | 农村、井、仓、家畜、生活环境；绘原创连环画 |
+| P02/P03 起事与征召 | VR-heling-ningcheng、VR-heling-headquarters、VR-gaoling-armor-single、VR-gaoling-armor-clusters、VR-nmc-156-steel-dao、VR-tnm-40/41、VR-nmc-hantanpo-paper | 服装、群像、汉代兵卒、征召文书；和林格尔是摹本；定州兵器待匹配照片 |
+| P04 / C04 / C05 义兵英雄 | VR-kyushu-leitai-escort、VR-heling-wuhuan-procession、VR-gaoling-chariot-fittings、VR-silk-yiwang-robe、VR-silk-cloud-bird-brocade、VR-tnm-turquoise-dragon-buckle | 骑乘、腰带、衣装、边缘纹样；精英实物不得普及为全军制服 |
+| C01 张角盘坐 | VR-han-kneeling-front、VR-han-kneeling-oblique、VR-gaoling-figures-relief、VR-kyushu-zhuran-child-dish | 姿态、衣褶、器具纹样；坐姿和宗教陈设须原创，朱然漆盘为后期比较 |
+| C02 两军交战 | VR-gaoling-armor-clusters、VR-nmc-156-steel-dao、VR-gaoling-iron-sword、VR-kyushu-hook-shield、VR-qin-han-rider-tile | 武士时代轮廓及装备；钩镶是3世纪例，不能证明184年同款普及 |
+| C03 难民 | VR-han-kneeling-front、VR-kyushu-storyteller、VR-heling-headquarters、VR-han-well-bucket | 平民姿势与不同体型；原创奔逃动作 |
+| B04/B05 营地与Boss | VR-han-watchtower-oblique、VR-han-watchtower-front、VR-gaoling-armor-single、VR-tnm-42 | 原创营寨、楼形、武将衣甲；明器不是建筑测绘 |
+
+**Motion Comic（用户最新确认）：** 历史序幕用与现行游戏同画风的原创动态漫画/连环画，音乐、音效、中文旁白和简洁字幕；适量推拉/视差/局部动作，不制作写实3D视频。后续张角盘坐与两军交战等继续按已确认实时导演方案。历史图像作为设计依据，而非直接贴入最终开场。

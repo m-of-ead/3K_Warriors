@@ -30,3 +30,7 @@
 
 ## 图像参考库（角色、兵器、甲胄、马匹、场景设计前必读）
 [Historical Visual Atlas](references/historical-reference/visual-atlas/README.md) 有实际原始图像的可浏览链接、VR ID、图权与适用角色/镜头；[首章图像矩阵](references/historical-reference/visual-atlas/chapter-01.md) 指定每段导演参考。优先执行 `python3 references/historical-reference/visual-atlas/materialize.py` 并 `--verify`，将合法可复制的实图、manifest、LOCAL-GALLERY 提交；若网络失败明确标记，不以链接索引冒充已下载图片。只用已确认授权图片，未知许可仅链接，CC BY-SA 单独保留署名/许可；D 类后世形象不可作汉末实证。正式艺术设计须登记所用 VR ID 和具体观察，不直接照搬图片进游戏。
+
+
+### 考古图版 v1.1 与动态漫画序幕
+新增 [真实考古图版](references/historical-reference/visual-atlas/archaeology-v1.1.md) 和 [首章镜头图像矩阵](references/historical-reference/visual-atlas/chapter-01.md)。优先实际看图，使用VR ID与具体观察；目录线索/图片不可下载状态须明示。用户已确认历史序幕用现有美术风格的动态漫画与旁白/音乐/音效，不做写实3D视频。实时战场演出顺序不变。

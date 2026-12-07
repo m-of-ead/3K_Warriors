@@ -59,3 +59,7 @@ Martial Clash: Three Kingdoms | 脊令 JILING · 游艺新生
 ## 7. 历史视觉参考素材的长期积累
 
 [Historical Visual Atlas](references/historical-reference/visual-atlas/README.md) 为所有角色、阵营、甲胄、兵器、战马、场景及剧情镜头的独立真实图像库。每项图像记录 VR ID、年代、馆藏/出处、原始图像 URL、授权、署名、适用人物/组件/镜头及历史边界。优先把合法可再分发的图片真实下载并保存至 `visual-atlas/images/`，通过图像解码及 SHA-256 清单验证后提交；只链接不算离线素材入库。[首章 Visual Reference Board](references/historical-reference/visual-atlas/chapter-01.md) 是第一章 Phase 03 美术实施输入，先阅读实图、引用证据并形成原创设计，不将生成图当真实文物。当前初版19条经来源/图权核查的图像可联网浏览，二进制下载受当前环境网络限制，待在可联网开发环境执行本地化脚本；17条其余来源保留待核。
+
+
+### 7.1 真实考古图版扩展与序幕风格
+[考古视觉图版 v1.1](references/historical-reference/visual-atlas/archaeology-v1.1.md) 优先高陵甲胄、汉代铁刀、武威骑俑、晚汉织物与和林格尔壁画；按实物照片/同期图像/现代摹本/目录线索分层。合法图片本地化并校验，不虚报已下载。用户已确认开场历史序幕采用现有游戏美术语言下的 Motion Comic / 动态连环画（配旁白、音乐、音效与字幕），不需要写实3D渲染视频；实时开场与玩家选择的剧情顺序保持不变。
