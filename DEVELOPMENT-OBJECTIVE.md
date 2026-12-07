@@ -58,4 +58,4 @@ Martial Clash: Three Kingdoms | 脊令 JILING · 游艺新生
 
 ## 7. 历史视觉参考素材的长期积累
 
-[Historical Visual Atlas](references/historical-reference/visual-atlas/README.md) 为所有角色、阵营、甲胄、兵器、战马、场景及剧情镜头的独立真实图像库。每项图像记录 VR ID、年代、馆藏/出处、原始图像 URL、授权、署名、适用人物/组件/镜头及历史边界。优先把合法可再分发的图片真实下载并保存至 `visual-atlas/images/`，通过图像解码及 SHA-256 清单验证后提交；只链接不算离线素材入库。[首章 Visual Reference Board](references/historical-reference/visual-atlas/chapter-01.md) 是第一章 Phase 03 美术实施输入，先阅读实图、引用证据并形成原创设计，不将生成图当真实文物。当前初版19条经来源/图权核查的图像可联网浏览，二进制下载受当前环境网络限制，待在可联网开发环境执行本地化脚本；17条其余来源保留待核。
+[Historical Visual Atlas](references/historical-reference/visual-atlas/README.md) 为所有角色、阵营、甲胄、兵器、战马、场景及剧情镜头的独立真实图像库。每项图像记录 VR ID、年代、馆藏/出处、原始图像 URL、授权、署名、适用人物/组件/镜头及历史边界。优先把合法可再分发的图片真实下载并保存至 `visual-atlas/images/`，通过图像解码及 SHA-256 清单验证后提交；只链接不算离线素材入库。[首章 Visual Reference Board](references/historical-reference/visual-atlas/chapter-01.md) 是第一章 Phase 03 美术实施输入，先阅读实图、引用证据并形成原创设计，不将生成图当真实文物。20 张已入库图片及逐件许可见[离线图册](references/historical-reference/visual-atlas/LOCAL-GALLERY.md)；另有17条来源待核。

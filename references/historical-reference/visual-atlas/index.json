@@ -1,7 +1,7 @@
 {
   "schema": "historical-visual-atlas-v1",
   "updated": "2026-12-07",
-  "status": "remote gallery verified; local binary download blocked by network; no image bytes committed by this update",
+  "status": "20 local reference images decoded and SHA-256 verified; see manifest.json",
   "records": [
     {
       "id": "VR-horse-cavalry-painted",
@@ -43,7 +43,7 @@
       "local_path": "images/horses/horse-cavalry-painted.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-horse-rider-green",
@@ -86,7 +86,7 @@
       "local_path": "images/horses/horse-rider-green.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-crossbow-trigger-pair",
@@ -115,7 +115,7 @@
       "local_path": "images/weapons/crossbow-trigger-pair.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-granary-tower",
@@ -143,7 +143,7 @@
       "local_path": "images/environment/granary-tower.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-woman-figure",
@@ -174,7 +174,7 @@
       "local_path": "images/civilian/woman-figure.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-kneeling-attendant",
@@ -205,7 +205,7 @@
       "local_path": "images/civilian/kneeling-attendant.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-archer-figure",
@@ -239,7 +239,7 @@
       "local_path": "images/military/archer-figure.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-standing-musician",
@@ -271,7 +271,7 @@
       "local_path": "images/civilian/standing-musician.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-seated-lamp",
@@ -301,7 +301,7 @@
       "local_path": "images/environment/seated-lamp.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-ram-pen",
@@ -329,7 +329,7 @@
       "local_path": "images/environment/ram-pen.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-crossbow-trigger",
@@ -358,7 +358,7 @@
       "local_path": "images/weapons/crossbow-trigger.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-jade-pommel",
@@ -391,7 +391,7 @@
       "local_path": "images/weapons/jade-pommel.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "not-downloaded"
+      "local_status": "verified"
     },
     {
       "id": "VR-iron-lamellar",
@@ -425,7 +425,7 @@
       "local_path": "images/armor/iron-lamellar.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
-      "local_status": "not-downloaded",
+      "local_status": "verified",
       "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
     },
     {
@@ -457,7 +457,7 @@
       "local_path": "images/murals/dahuting-mural.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
-      "local_status": "not-downloaded",
+      "local_status": "verified",
       "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
     },
     {
@@ -487,7 +487,7 @@
       "local_path": "images/murals/dahuting-door.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
-      "local_status": "not-downloaded",
+      "local_status": "verified",
       "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
     },
     {
@@ -530,7 +530,7 @@
       "local_path": "images/weapons/han-iron-weapons.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
-      "local_status": "not-downloaded",
+      "local_status": "verified",
       "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
     },
     {
@@ -562,7 +562,7 @@
       "local_path": "images/weapons/iron-ji.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
-      "local_status": "not-downloaded",
+      "local_status": "verified",
       "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
     },
     {
@@ -592,7 +592,7 @@
       "local_path": "images/murals/zhu-ran-lacquer.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
-      "local_status": "not-downloaded",
+      "local_status": "verified",
       "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
     },
     {
@@ -633,8 +633,36 @@
       "local_path": "images/horses/leitai-procession.jpg",
       "rights_status": "approved-for-reference-download",
       "image_checked": "direct image viewed 2026-12-07; source page license confirmed",
-      "local_status": "not-downloaded",
+      "local_status": "verified",
       "derivative_note": "Use source-provided preview; no additional edits. Retain author, source, CC license; derivative licensing review before incorporating into game."
+    },
+    {
+      "id": "VR-wellhead-bucket",
+      "title": "东汉绿釉陶井与汲水桶",
+      "collection": "The Metropolitan Museum of Art, New York",
+      "accession": "2000.662.12a, b",
+      "object_id": 49532,
+      "date": "东汉（25–220）",
+      "category": "environment",
+      "evidence": "A",
+      "source_page": "https://www.metmuseum.org/art/collection/search/49532",
+      "image_url": "https://images.metmuseum.org/CRDImages/as/web-large/2000_662_12ab_L35951.JPG",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_evidence": "https://www.metmuseum.org/hubs/open-access",
+      "credit": "The Metropolitan Museum of Art, New York; Gift of Charlotte C. Weber, 2000; 2000.662.12a, b",
+      "purpose": "村井的井栏、支架与吊桶剪影用于荒村第一镜；明器不作实建尺寸或涿郡定址依据。",
+      "component_ids": [],
+      "character_ids": [],
+      "chapter01_cues": [
+        "P01",
+        "C03",
+        "E01"
+      ],
+      "local_path": "images/environment/wellhead-bucket.jpg",
+      "rights_status": "approved-for-reference-download",
+      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
+      "local_status": "verified"
     }
   ],
   "pending": [
