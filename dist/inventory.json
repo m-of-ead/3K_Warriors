@@ -1,11 +1,11 @@
 {
-  "sha256": "c99afd6a690030cf6bcfb2fbfa07a49f63e138baeb70912d1b0531e43a1165f6",
-  "compressed": 20488563,
-  "expanded": 20808024,
+  "sha256": "fccebfbf187b8b768e8726837dbb6fa3ac373bbff57c1517c6c58951d8220b02",
+  "compressed": 20608101,
+  "expanded": 20935393,
   "files": {
     "ASSETS.txt": {
-      "size": 1463,
-      "sha256": "bc76d89cfadfd494d98dc343c7f2738d06030b9cfc33de5d84019f7fe2541803"
+      "size": 1506,
+      "sha256": "5f70b58f6599f8a59427826f8c0250563193015482afaf0f56f79c51cedb8407"
     },
     "assets/admiral.webp": {
       "size": 277174,
@@ -24,8 +24,8 @@
       "sha256": "4b2846e676fc6a1b8ae662f2932cf294891ffc41edf3259fba66c2b786a4d8ff"
     },
     "assets/ascended.webp": {
-      "size": 93808,
-      "sha256": "64244198aa9a05e5c48be1bb068f01f6830e2d453e15483bb3dd4c0d5c792329"
+      "size": 67842,
+      "sha256": "da2875b038dfc54c9a570fe5dccd943807b0e1b44670b1e6fa5f4b164cbe0608"
     },
     "assets/banner.webp": {
       "size": 341400,
@@ -36,20 +36,20 @@
       "sha256": "adf11c19b9c64f9a51c1e8b0e0b9dba8842c279394cb3cd685c140c851c1ac23"
     },
     "assets/camp-ground.webp": {
-      "size": 101456,
-      "sha256": "3ca5a8f8bdb1664528c12f10417735d47b2e2262a9089e1e54fbf344ecd04507"
+      "size": 183256,
+      "sha256": "fb3ca786dd6abffa79415ea8f1488cc3a2b00d9ca428481479ebc924c6d1292f"
     },
     "assets/ch01-voice.m4a": {
-      "size": 69348,
-      "sha256": "8d46cd67d7a7000a35ca06f712235601797ff0c1d5ef12e50148319ceb950dfb"
+      "size": 272228,
+      "sha256": "8d165bc51fcdbc248cb359621a58effe02f0956dba11dd6cce83aee7a118da38"
     },
     "assets/chapter-battles.webp": {
       "size": 490178,
       "sha256": "a47d8cf503868743fe492d2edeb72e9bbc958ea8ec4dd1fdaa18d0233844dbc1"
     },
     "assets/chapter-cast.webp": {
-      "size": 551250,
-      "sha256": "09047a00066cee544b0bfd4244e24939c37f846e983f21b6f8756284ca994869"
+      "size": 851736,
+      "sha256": "692de82ec4ad9c695dbe4123bc21167fc96858598030336ba092d7a1d4298478"
     },
     "assets/chronicle-1.webp": {
       "size": 66580,
@@ -156,8 +156,8 @@
       "sha256": "5571f5c2ae7d4ab99f2752a8c804b4b718954a102b86e96672c5ff37e68774ce"
     },
     "assets/guan-detail.webp": {
-      "size": 227480,
-      "sha256": "dbf4d01aea0edc7907c8f1e5c3574fe929aecf2ba679ff84ddbcabd310fd493e"
+      "size": 167026,
+      "sha256": "985c7c4c72f2c52df2ac6a05870a66fbd7f1a5356cc3980e3f35535e740dfb34"
     },
     "assets/guan-foot.webp": {
       "size": 168260,
@@ -220,12 +220,12 @@
       "sha256": "20363d1f54e1aa02cd6deedfb1977fc9f343eca3ceec9f57b768db502f713fc3"
     },
     "assets/jie.webp": {
-      "size": 209986,
-      "sha256": "7e21384c096c28aa5e67800c3008e50bfe08d513fc74be2211e82a9ae7010fd8"
+      "size": 144754,
+      "sha256": "8253ae3969592abca598b58996d078450c8a655fd20afa9fc1412e871e58c7dd"
     },
     "assets/kin.webp": {
-      "size": 62148,
-      "sha256": "1fd26e05e41cadebb90bba112d98f09f65ff005ee26e0ab3fcdeed2efe89ac2f"
+      "size": 53524,
+      "sha256": "754021324f25fce499c1ad2ad6e2ed4edf1ad180441d40953f4df3bf4c591632"
     },
     "assets/levy.webp": {
       "size": 185292,
@@ -244,8 +244,8 @@
       "sha256": "5f5e92e3e5ca92bddc09820c518c7f899d196db45af66ab1684716ce3759ebc4"
     },
     "assets/ma-seat.webp": {
-      "size": 105126,
-      "sha256": "58d97c7eeb0215f139063b299b09adf34c54dbdfbd96653875dcb85e0a3c7ada"
+      "size": 76148,
+      "sha256": "1a71048d02ea81eb4ef7e85b516eef514d7e583d92d1909a065f81c5c69be5e8"
     },
     "assets/ma-sig.webp": {
       "size": 115662,
@@ -268,16 +268,16 @@
       "sha256": "c5048d048207147c0acaf0d4447ea71cfcc262d0a5ff511c0831b381ff90471c"
     },
     "assets/overture.webp": {
-      "size": 699582,
-      "sha256": "27b8d72452634ce08cb80e637471712cd1c0d2ddcfc912086d42db97f86c0b86"
+      "size": 651590,
+      "sha256": "1ef1fbec9271796132ef1e97d1c2c58a116340f53c7b59cbf5e9d6b69a8abedd"
     },
     "assets/pin.webp": {
       "size": 184412,
       "sha256": "ce00b864af0db1bbcd1a437776912918c9e0ce771e1a3daee87daf029c35cdcf"
     },
     "assets/props.webp": {
-      "size": 137124,
-      "sha256": "a555591b493153452450a545d6fdfc399084af56efd487d52e12580a6db48ae8"
+      "size": 107650,
+      "sha256": "2cc7c0e76b6887e0a9a5397dd023e679c02d282ca04892cc3de7c1f7cd829856"
     },
     "assets/ren.webp": {
       "size": 206058,
@@ -296,8 +296,8 @@
       "sha256": "f1740f750320ddb14b2512f2ebf3f946761558089ca5355fed9d870a5a840b51"
     },
     "assets/ritualist.webp": {
-      "size": 129606,
-      "sha256": "21a872eb8b89aadb46e858a6ed6c87900267af4cc803060718c11f2a2f815eab"
+      "size": 93170,
+      "sha256": "cb436e7b10585991bbaa3fd883a38621b8b447b50b8ed69d3635a7dcf71954f4"
     },
     "assets/scene-zhuo.webp": {
       "size": 242078,
@@ -352,12 +352,12 @@
       "sha256": "784ba6499695a86b175ca765097a1e31b2700ec9265470a2f206c52183035b63"
     },
     "assets/scenery-mid.webp": {
-      "size": 229456,
-      "sha256": "679950c69165b0270a0a7a741297a7d65b129dab6051ef06a9d59c199142477b"
+      "size": 162698,
+      "sha256": "32d22de5dfc1a646fabf08dcbd6b0ffdcd7da4dfccd16674f7b22425cfb8f906"
     },
     "assets/scenery-near.webp": {
-      "size": 153044,
-      "sha256": "cf53495699c6017391aa562ede53b871db99034aa3a25cc38042280a7176dabf"
+      "size": 108852,
+      "sha256": "aefaa21b6ec0a5342cfc7d72927fe0a83b549d401d148904560bb6eb7bd618a7"
     },
     "assets/select-expressions.webp": {
       "size": 361378,
@@ -420,8 +420,8 @@
       "sha256": "558794c67ff96215ab1372f16faec1511d33e98c910cb724b68bfaa3d4bc3784"
     },
     "assets/zhang-seat.webp": {
-      "size": 112406,
-      "sha256": "c12daf6491b2d6597c3a054dcfd2ee53604bfb17c5de70a506eb3921ea88a5c5"
+      "size": 85226,
+      "sha256": "b12eee357eef12902e6c4c4d4e6c99cf119027da071f7809efe3b35b5058cdfe"
     },
     "assets/zhang-sig.webp": {
       "size": 133862,
@@ -444,8 +444,8 @@
       "sha256": "2a449bcbf62e05a2f4c8922d2c86fd3dc26c9b638c2698fb7aed7d257575e2f6"
     },
     "assets/zhao-seat.webp": {
-      "size": 98744,
-      "sha256": "75f2ed85cf0aba761dec8e7a7d909e6dcbeba37d061cc6978a65dd126c5932c0"
+      "size": 71836,
+      "sha256": "f65a1c2607647a56886ff0ebedcb8ba1228eac6ce81a02547106a48b79484abe"
     },
     "assets/zhao-sig.webp": {
       "size": 115094,
@@ -472,8 +472,8 @@
       "sha256": "0b38d23b0e61bf901857b5889886d0cbd4a0b7e4eefd60ded8807d3ad10354d9"
     },
     "src/audio.js": {
-      "size": 4809,
-      "sha256": "d2325b36a044909cc24d0583edd7bc1d1e79a61306f8a79297fb0b8007aa8a2f"
+      "size": 5184,
+      "sha256": "df28ac12a160baef0f7113a4f59405fbc13824f7590673ac583856d18d608f1f"
     },
     "src/chronicle.js": {
       "size": 50436,
@@ -496,16 +496,16 @@
       "sha256": "91a1bcf81192604d64dff07299a134fb9b57af1ed62bda10d4b8c68983310029"
     },
     "src/render.js": {
-      "size": 29877,
-      "sha256": "11a3ae55f6879179773a3fe0d4796486efb24ee97f01e9ad1918d29555851366"
+      "size": 39823,
+      "sha256": "f60bcece7a4f028086557baf341d71aa11ad28327b876fea8ac18ed4a28f316b"
     },
     "src/style.css": {
       "size": 32212,
       "sha256": "eceb9b48e200ce5a169d4a247a765830798dda9f91979de7e0eb24e1f4c369c1"
     },
     "src/edition.js": {
-      "size": 10643,
-      "sha256": "28dbc6f8e65ccd7f5c84ba416c476ea6158c83cc346cf79ce214a1f4e7e50782"
+      "size": 10676,
+      "sha256": "49c59b912001a09ee021394d8afb6e210cfba5e8dc10ad0bcce8e6239a803d0f"
     },
     "LICENSE.txt": {
       "size": 1081,
@@ -513,7 +513,7 @@
     },
     "sw.js": {
       "size": 3680,
-      "sha256": "53aba6a0327ffd602898980125a91284d8a15b31168cfc5ec0c9beb91fd59bf6"
+      "sha256": "fbbbe3bd4a08f66039cbe8a7cbf22783b7095320843a3f35054da9bc8967c49e"
     }
   }
 }

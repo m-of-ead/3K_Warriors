@@ -21,3 +21,22 @@ test('skipping challenge and epilogue preserves encounter and settles just once'
  g.opening=D.start('ending');K.skipOpening(g);K.skipOpening(g);assert.equal(g.state,'won');
  assert.equal(g.events.filter(e=>e==='win').length,1);
 });
+
+test('each comic plate stays in proportion throughout the camera move and wipe',()=>{
+ const source=require('node:fs').readFileSync(require.resolve('../src/first-chapter'),'utf8');
+ const painter=require('node:vm').runInNewContext(source+';FirstChapter',{Director:D});
+ const art={overture:{width:2080,height:1040}};
+ for(let index=0;index<4;index++){
+  for(const local of [0,8,18,120,238]){
+   const draws=[];
+   const c=new Proxy({drawImage:(...args)=>draws.push(args)},{get:(o,k)=>o[k]||(()=>{})});
+   painter.drawComic(c,art,{index,local,t:240*index+local},{length:index===3?270:240});
+   assert.equal(draws.length,index>0&&local<17?2:1);
+   for(const [,x,y,w,h,dx,dy,dw,dh] of draws){
+    assert.equal(dw/w,dh/h);
+    assert.ok(dx<=0&&dy<=0&&dw+dx>=960&&dh+dy>=480);
+    assert.ok([0,1040].includes(x)&&[0,520].includes(y));
+   }
+  }
+ }
+});

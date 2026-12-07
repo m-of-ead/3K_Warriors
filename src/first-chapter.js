@@ -5,15 +5,15 @@ const FirstChapter = (() => {
     const atlas=art['overture'],w=atlas.width/2,h=atlas.height/2;
     function plate(i,t) {
       const ox=(i%2)*w,oy=Math.floor(i/2)*h;
-      // Every row stays registered vertically. Near ground travels farther
-      // than the skyline, with continuous interpolation at the horizon.
-      const zoom=1.055+(.026*(i%2?1-t:t));
-      const height=480*zoom,cy=(480-height)*.45;
-      for(let y=0;y<h;y+=8) {
-        const band=Math.min(8,h-y),depth=y/h;
-        const cx=(960-960*zoom)*.5+(i%2?-1:1)*(t-.5)*(7+22*depth*depth);
-        c.drawImage(atlas,ox,oy+y,w,band,cx,cy+y/h*height,960*zoom,band/h*height+.65);
-      }
+      // Dolly the entire painted frame as a rigid plane. Faces and straight
+      // architecture share the same scale, even during a transition.
+      const shots=[
+        [1.035,1.095,.67,.42], [1.075,1.025,.34,.45],
+        [1.085,1.085,.31+.40*t,.46], [1.075,1.025,.48,.42]
+      ];
+      const [from,to,fx,fy]=shots[i],zoom=from+(to-from)*Director.ease(t);
+      const scale=960/w*zoom,width=w*scale,height=h*scale;
+      c.drawImage(atlas,ox,oy,w,h,(960-width)*fx,(480-height)*fy,width,height);
     }
     plate(index,u);
     if(index&&scene.local<17) {
@@ -48,20 +48,32 @@ const FirstChapter = (() => {
     c.save();c.translate(x,y);c.scale(face*scale,scale);
     c.drawImage(art['chapter-cast'],...m.crop,-m.anchor[0],-m.anchor[1],m.width,m.height);c.restore();
   }
+  function uniform(c,art,part,x,y,face) {
+    const coat='coat-'+part.id+'-'+part.i;
+    if(!ChapterCast[coat])return;
+    const m=Poses.frames[part.id][part.i],ox=x+face*(part.x+m.origin[0]),oy=y+part.y+m.origin[1];
+    cast(c,art,coat,ox,oy,1,face);
+    c.save();c.translate(ox,oy);c.scale(face,1);c.translate(...m.face);
+    c.rotate(Math.atan2(m.belt[1]-m.face[1],m.belt[0]-m.face[0])-Math.PI/2);
+    cast(c,art,'yellow-wrap',0,0,Math.max(.77,Math.min(1.14,(m.skull||21)/22)));
+    c.restore();
+  }
+  function backdrop(c,art,row) {
+    const image=art['camp-ground'],h=image.height/2;
+    c.drawImage(image,0,row*h,image.width,h,0,0,960,480);
+  }
   function camp(c,art,t) {
     const s=1.005+.025*Director.ease(t/180);
     c.save();c.translate(480,268);c.scale(s,s);c.translate(-480,-268);
-    c.drawImage(art['camp-ground'],0,0,960,480);
-    cast(c,art,'votary-low',211,335,.90);
-    cast(c,art,'votary-high',767,334,.92,-1);
-    cast(c,art,t<92?'master-rest':'master-awake',480,357,1.10);
+    backdrop(c,art,0);
+    cast(c,art,t<92?'master-rest':'master-awake',480,348,1.06);
     c.lineWidth=2;
     for(let i=0;i<3;i++){
       c.strokeStyle='rgba(226,213,176,'+(.18-i*.039)+')';c.beginPath();
-      for(let k=0;k<=32;k++){const y=352-k*3,x=357+i*4+Math.sin(k*.11+t*.014+i)*k*.25;c.lineTo(x,y);}
+      for(let k=0;k<=32;k++){const y=344-k*3,x=339+i*4+Math.sin(k*.11+t*.014+i)*k*.25;c.lineTo(x,y);}
       c.stroke();
     }
     c.restore();
   }
-  return {drawComic,caption,stamp,cast,camp};
+  return {drawComic,caption,stamp,cast,camp,backdrop,uniform};
 })();

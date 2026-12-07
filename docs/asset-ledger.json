@@ -141,6 +141,12 @@
       "scope": "prior",
       "recipe": "art/prompts.json / project source record"
     },
+    "art/ch01-after-field.webp": {
+      "sha256": "507a901cb4122eb4d325f84153927cd6dd96e705871bdf65eb2a04f6167be746",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
+    },
     "art/ch01-axeman.webp": {
       "sha256": "9e0b8631bfcd2d0499178d6db65b0e17d6ff8f10e281558af755c05811ced16a",
       "priorBlob": null,
@@ -148,7 +154,7 @@
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
     },
     "art/ch01-camp.webp": {
-      "sha256": "c1a96babe2248481e8f2beedab276c9eb5f1be87a865d65e9354244041657c54",
+      "sha256": "592c97795999759d39abd64fca01459bd4ffde006d1b6f94832d9ec826399734",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
@@ -173,6 +179,24 @@
     },
     "art/ch01-heroesprites.webp": {
       "sha256": "c7572d4f64a992b7467366e89a7c934bf5b2f76495b2031ffdbf93f7dd7e0cf8",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
+    },
+    "art/ch01-liu-command.webp": {
+      "sha256": "7b2967cdfeba139bc75f070cb9e1360c0e6b741ad288eaad7d4e17470df3779a",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
+    },
+    "art/ch01-liu-foot.webp": {
+      "sha256": "564c92866046d038d2fda021d17e7b339f795010f719b616b31bfd2677ad5b2d",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
+    },
+    "art/ch01-relief.webp": {
+      "sha256": "eb531033ecf5203f47819db7b14d04e707ed3854c7b9ab0ba40b906667f4e1a5",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
@@ -203,6 +227,12 @@
     },
     "art/ch01-scroll4.webp": {
       "sha256": "faf2099c0f34b4f3eea99fa57f910f975b1c1b205d276b8154c95077be73f8eb",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
+    },
+    "art/ch01-yellow-line.webp": {
+      "sha256": "4516400fa71f1eef5e701ecc5be8500ba3fae825d73e3492e74cda7033bf7fd7",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
@@ -766,7 +796,7 @@
       "recipe": "art/prompts.json / project source record"
     },
     "art/prompts.json": {
-      "sha256": "e333783ffa6b860e2eaa1bb3d358344ac4d7438e95ea50590bf19684306e6381",
+      "sha256": "1db8c0a27516cd3e55503209f41e07132a679b07cdc7d0710563f4fb5bf2491f",
       "priorBlob": "99c7569284090f96f53d3b1798fe038766e2dd22",
       "scope": "revised",
       "recipe": "art/prompts.json / project source record"
@@ -1228,9 +1258,9 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/ascended.webp": {
-      "sha256": "64244198aa9a05e5c48be1bb068f01f6830e2d453e15483bb3dd4c0d5c792329",
+      "sha256": "da2875b038dfc54c9a570fe5dccd943807b0e1b44670b1e6fa5f4b164cbe0608",
       "priorBlob": "3d53bf597d7ec5525f3a9d4fbf503ea1ff637877",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/banner.webp": {
@@ -1246,13 +1276,13 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/camp-ground.webp": {
-      "sha256": "3ca5a8f8bdb1664528c12f10417735d47b2e2262a9089e1e54fbf344ecd04507",
+      "sha256": "fb3ca786dd6abffa79415ea8f1488cc3a2b00d9ca428481479ebc924c6d1292f",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
     },
     "assets/ch01-voice.m4a": {
-      "sha256": "8d46cd67d7a7000a35ca06f712235601797ff0c1d5ef12e50148319ceb950dfb",
+      "sha256": "8d165bc51fcdbc248cb359621a58effe02f0956dba11dd6cce83aee7a118da38",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
@@ -1264,7 +1294,7 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/chapter-cast.webp": {
-      "sha256": "09047a00066cee544b0bfd4244e24939c37f846e983f21b6f8756284ca994869",
+      "sha256": "692de82ec4ad9c695dbe4123bc21167fc96858598030336ba092d7a1d4298478",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
@@ -1438,9 +1468,9 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/guan-detail.webp": {
-      "sha256": "dbf4d01aea0edc7907c8f1e5c3574fe929aecf2ba679ff84ddbcabd310fd493e",
+      "sha256": "985c7c4c72f2c52df2ac6a05870a66fbd7f1a5356cc3980e3f35535e740dfb34",
       "priorBlob": "7dabd6c080699857c40ad0b842f6d1a3621dadc4",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/guan-foot-stand.webp": {
@@ -1546,13 +1576,13 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/jie.webp": {
-      "sha256": "7e21384c096c28aa5e67800c3008e50bfe08d513fc74be2211e82a9ae7010fd8",
+      "sha256": "8253ae3969592abca598b58996d078450c8a655fd20afa9fc1412e871e58c7dd",
       "priorBlob": "dac09f4751f8877d406c6e8dcc3638ad1a5714e6",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/kin.webp": {
-      "sha256": "1fd26e05e41cadebb90bba112d98f09f65ff005ee26e0ab3fcdeed2efe89ac2f",
+      "sha256": "754021324f25fce499c1ad2ad6e2ed4edf1ad180441d40953f4df3bf4c591632",
       "priorBlob": null,
       "scope": "new",
       "recipe": "tools/annal_art.py / art/prompts.json"
@@ -1588,9 +1618,9 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/ma-seat.webp": {
-      "sha256": "58d97c7eeb0215f139063b299b09adf34c54dbdfbd96653875dcb85e0a3c7ada",
+      "sha256": "1a71048d02ea81eb4ef7e85b516eef514d7e583d92d1909a065f81c5c69be5e8",
       "priorBlob": "0bbad5e3f494f987b99cf24bb38ebe0ef485303c",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/ma-sig.webp": {
@@ -1636,7 +1666,7 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/overture.webp": {
-      "sha256": "27b8d72452634ce08cb80e637471712cd1c0d2ddcfc912086d42db97f86c0b86",
+      "sha256": "1ef1fbec9271796132ef1e97d1c2c58a116340f53c7b59cbf5e9d6b69a8abedd",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
@@ -1654,9 +1684,9 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/props.webp": {
-      "sha256": "a555591b493153452450a545d6fdfc399084af56efd487d52e12580a6db48ae8",
+      "sha256": "2cc7c0e76b6887e0a9a5397dd023e679c02d282ca04892cc3de7c1f7cd829856",
       "priorBlob": "51aad7efa129986c80fa62a42e16eca80a63e7c5",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/ren.webp": {
@@ -1684,9 +1714,9 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/ritualist.webp": {
-      "sha256": "21a872eb8b89aadb46e858a6ed6c87900267af4cc803060718c11f2a2f815eab",
+      "sha256": "cb436e7b10585991bbaa3fd883a38621b8b447b50b8ed69d3635a7dcf71954f4",
       "priorBlob": "efa797217f7cea065fa0880f05dd9caf6ad422c7",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/scene-zhuo.webp": {
@@ -1768,15 +1798,15 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/scenery-mid.webp": {
-      "sha256": "679950c69165b0270a0a7a741297a7d65b129dab6051ef06a9d59c199142477b",
+      "sha256": "32d22de5dfc1a646fabf08dcbd6b0ffdcd7da4dfccd16674f7b22425cfb8f906",
       "priorBlob": "fa6e1a54abc4e606e23157a93146f37c43b7831d",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/scenery-near.webp": {
-      "sha256": "cf53495699c6017391aa562ede53b871db99034aa3a25cc38042280a7176dabf",
+      "sha256": "aefaa21b6ec0a5342cfc7d72927fe0a83b549d401d148904560bb6eb7bd618a7",
       "priorBlob": "1b59a665e95727f9e12ba7769359fe999dd57485",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/select-expressions.webp": {
@@ -1882,9 +1912,9 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/zhang-seat.webp": {
-      "sha256": "c12daf6491b2d6597c3a054dcfd2ee53604bfb17c5de70a506eb3921ea88a5c5",
+      "sha256": "b12eee357eef12902e6c4c4d4e6c99cf119027da071f7809efe3b35b5058cdfe",
       "priorBlob": "c4708edf3dd536bcb5b24fd652a12d4bb7662a51",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/zhang-sig.webp": {
@@ -1924,9 +1954,9 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/zhao-seat.webp": {
-      "sha256": "75f2ed85cf0aba761dec8e7a7d909e6dcbeba37d061cc6978a65dd126c5932c0",
+      "sha256": "f65a1c2607647a56886ff0ebedcb8ba1228eac6ce81a02547106a48b79484abe",
       "priorBlob": "67666073dadb602bc3d86753379cab964616dd94",
-      "scope": "prior",
+      "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/zhao-sig.webp": {
@@ -1948,7 +1978,7 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "src/audio.js": {
-      "sha256": "d2325b36a044909cc24d0583edd7bc1d1e79a61306f8a79297fb0b8007aa8a2f",
+      "sha256": "df28ac12a160baef0f7113a4f59405fbc13824f7590673ac583856d18d608f1f",
       "priorBlob": "dda39c56e15f9f760b88be6d7e353da3c477871c",
       "scope": "revised",
       "recipe": "src/audio.js / synthesis"

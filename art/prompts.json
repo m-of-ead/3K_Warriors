@@ -343,5 +343,13 @@
     "reference": "Three original walking and standing crops of each corresponding project soldier. Each character has an independent eight-cel painted walk. Elite forward knee swings were redrawn in a second two-cel pass.",
     "direction": "Same adult face, armour, tunic, footwear, hand and weapon throughout. Side view facing right. Fixed-scale 4 × 2 transparent sheet. Alternating heel strike, weight acceptance, passing and forward knee swing. No cast shadow.",
     "registration": "tools/infantry_art.py records the skull, belt and load-bearing sole. Combat and walk share 1.5 atlas pixels per game unit. Crop bounds include weapons and do not define stature."
+  },
+  "zhuo_director_revision": {
+    "reference": "references/historical-reference/visual-atlas/chapter-01.md",
+    "camp": "ch01-camp. Match the original ritual master, seated followers and Eastern Han figurine poses. A dense, layered congregation with a clear seat for Zhang Jiao, warm firelight and cold night air.",
+    "liu": "ch01-liu-command and ch01-liu-foot. Use Liu Bei from ch01-scroll4 as the face and costume reference. Young oval face, high tied hair, thin moustache, blue tunic, pale shoulder mantle, identical lamellar armour. Two complete seated performances and two performances standing at the village entrance.",
+    "battle": "ch01-yellow-line. Three full spear poses and three wicker shield and short dao poses. Coarse hemp, yellow headcloth and shoulder sash, tied hair. Match the original soldiers, actual height and perspective of scene-zhuo. Field enemies retain their own gait, grip and armature under the yellow cloth.",
+    "aftermath": "ch01-after-field and ch01-relief. A quiet Zhuo village entrance after fighting, in the same ink and ochre colours as scene-zhuo. Shadows under the eaves, warm light on the road, no raised standards. A villager supporting an injured neighbour and an abandoned yellow standard are separate original paintings.",
+    "recipe": "tools/chapter_art.py; tools/mobile_alpha.py"
   }
 }

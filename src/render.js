@@ -14,7 +14,7 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
  if(s.officer)names.push(s.officer,StageArt.sheet(StageArt.seat(s.officer)),'officer-faces');
  if(s.trait==='mercy'||StageArt.hasOfficerForm(s.portrait))names.push('officer-forms');
  if(s.opener)names.push('admiral',StageArt.sheet(StageArt.seat('admiral')));
- if(stage===Chronicle.first)names.push('ritualist','ritualist-seat','ascended','overture','chapter-cast','camp-ground','dao','command-seats',StageArt.seat('guan'),StageArt.seat('zhang'));
+ if(stage===Chronicle.first)names.push('ritualist','ritualist-seat','ascended','overture','chapter-cast','camp-ground','guan','zhang','dao','command-seats',StageArt.seat('guan'),StageArt.seat('zhang'));
  names.push('hero-cuts','strokes');
  if(s.battleScene==='scene-zhuo')names.push('village-props');
  if(equipment)names.push('armaments',StageArt.bare(id));
@@ -66,7 +66,10 @@ function actor(g,o){
  }else if(o.title==='程远志'&&!o.mount){
   const key=!o.hp?'fallen':a?(a.t<a.startup?'wind':a.t<a.startup+a.active?'cut':'guard'):o.walk?'step'+(Math.floor((o.stride||0)/20)%2):'guard';
   FirstChapter.cast(c,art,'cheng-'+key,x,y,1,o.face);
- }else StageArt.paint(c,art,parts,x,y,o.face,o.portrait,o.title);
+ }else{
+  StageArt.paint(c,art,parts,x,y,o.face,o.portrait,o.title);
+  if(g.stage===Chronicle.first&&!p&&!o.title&&!o.mount)FirstChapter.uniform(c,art,parts[0],x,y,o.face);
+ }
  if(o.phase===3&&a?.mode==='palm'){
   const [hx,hy]=meta.grip;
   const handX=x+o.face*hx,handY=y+hy;
@@ -110,34 +113,79 @@ function extra(g,id,x,y,face,t,opts={}){
  const o={id,x,y,face,hp:100,z:0,walk:0,stride:0,...opts};
  const screen=x-g.cam,scale=opts.scale||1;
  if(screen<-230||screen>1190)return;
- c.save();c.translate(screen,y);c.scale(scale,scale);shadow(0,0,o.mount?78:33,5);
- if(id==='liu'){
-  const f=o.walk?[1,2,4,3,2,5][Math.floor(t/9)%6]:0;
-  StageArt.paint(c,art,StageArt.mounted(f),0,0,face);
-  const [sx,sy]=Poses.frames.horse[f].seat;FirstChapter.cast(c,art,opts.point?'liu-point':'liu-rest',sx*face,sy,1,face);
- }else StageArt.paint(c,art,StageArt.plan(o),0,0,face,o.portrait);
+ c.save();c.translate(screen,y);c.scale(scale,scale);
+ if(id==='liu'||o.mount&&o.hp){
+  // A slow procession keeps the contact hoof planted in every gait drawing.
+  const frame=o.walk?[1,2,3,4][Math.floor((o.stride||0)/16)%4]:0;
+  const horse=StageArt.mounted(frame)[0],floor=horse.y+horse.h;
+  shadow(0,1,91,7);shadow(-58*face,0,21,3);shadow(62*face,0,19,3);
+  const [sx,sy]=Poses.frames.horse[frame].seat;
+  if(id==='liu'){
+   StageArt.paint(c,art,[horse],0,-floor,face);
+   FirstChapter.cast(c,art,opts.point?'liu-point':'liu-rest',sx*face,sy-floor,1,face);
+  }else{
+   const planned=StageArt.plan(o),rider=planned[1];
+   const pos=Poses.frames.horse[planned[0].i].seat;
+   const seated={...rider,x:rider.x+sx-pos[0],y:rider.y+sy-pos[1]};
+   StageArt.paint(c,art,[horse,seated],0,-floor,face,o.portrait,o.title);
+  }
+ }else{
+  shadow(0,1,34,4);StageArt.paint(c,art,StageArt.plan(o),0,0,face,o.portrait,o.title);
+ }
  c.restore();
 }
+function rebel(x,y,t,kind,phase,scale){
+ const key=phase<13?'wind':phase<27?'strike':'ready';
+ c.save();c.translate(x,y);c.scale(scale,scale);shadow(0,0,38,5);
+ FirstChapter.cast(c,art,'yellow-'+kind+'-'+key,0,0,1,-1);c.restore();
+}
 function skirmish(g,t,combat=false){
- const start=combat?480:1010;
- for(let j=0;j<2;j++){
-  const x=start+j*209,phase=(t+j*39)%103,y=(combat?296:345)+j*8;
-  const act=n=>({type:'normal',t:n,startup:15,active:9,recovery:16});
-  extra(g,'guard',x+Math.min(12,phase*.5),y,1,t,{scale:combat?.77:.97,attack:phase<40?act(phase):null,stun:phase>=66&&phase<78?6:0});
-  extra(g,'levy',x+75+Math.max(0,12-Math.abs(phase-27)),y+2,-1,t,{scale:combat?.78:.96,attack:phase>=46&&phase<86?act(phase-46):null,stun:phase>=18&&phase<30?6:0});
+ // The Han front advances from the left. The yellow line faces back toward it.
+ const center=(combat?534:1630)-g.cam;
+ const ground=combat?313:373,scale=combat?.76:1;
+ function han(dx,dy,phase,unit,size){
+  const recoil=phase>48&&phase<68?8*Math.sin((phase-48)*Math.PI/20):0;
+  extra(g,unit,center+g.cam+(dx-recoil)*scale,ground+dy*scale,1,t,
+   {scale:scale*size,attack:phase<39?{type:'normal',t:phase,startup:13,active:9,recovery:17}:null,stun:recoil>3?5:0});
  }
+ function yellow(dx,dy,phase,kind,size){
+  const step=phase<32?14*Math.sin(phase*Math.PI/32):0;
+  rebel(center+(dx-step)*scale,ground+dy*scale,t,kind,phase,scale*size);
+ }
+ const rear=(t+43)%93,front=t%93;
+ han(-173,-30,rear,'levy',.80);yellow(163,-30,(rear+45)%93,'spear',.80);
+ han(-91,-12,(rear+19)%93,'guard',.89);yellow(75,-12,(rear+62)%93,'shield',.89);
+ han(-47,6,front,'guard',1);yellow(51,8,(front+46)%93,'spear',1);
 }
 function brothers(g,t,id){
- const p=Director.ease(t/120),depart=id==='C05',progress=depart?Director.ease(t/120):0;
- const entry=id==='C04'?-90*(1-p):0;
- extra(g,'liu',-270+entry,312,1,t,{walk:entry<-.5,point:t>48||depart,scale:.88});
- const cast=[...new Set(['guan','zhang',...K.party(g).map(q=>q.id)])];
+ const enter=id==='C04'?Director.ease(t/112):1;
+ const progress=id==='C05'?Director.ease(t/119):0;
+ const entry=-84*(1-enter),travel=84*enter;
+ // All three halt on the same stretch of road, with room to see the hooves.
+ extra(g,'liu',-303+entry,363,1,t,{walk:enter<.998,point:enter>.80,stride:travel,scale:.94});
+ const party=K.party(g),cast=[...new Set(['guan','zhang',...party.map(q=>q.id)])];
  for(const [index,name] of cast.entries()){
-  const selected=K.party(g).find(q=>q.id===name),home=-67+index*132,ground=346+index*22;
-  const x=selected?home+(selected.x-home)*progress:home-42*progress;
-  const y=selected?ground+(selected.y-ground)*progress:ground;
-  extra(g,name,x+entry,y,1,t,{mount:650,walk:entry<-.5||depart&&selected?3:0,stride:t*3,scale:(.89+index*.035)*(1-progress)+progress});
+  const selected=party.find(q=>q.id===name),home=[-35,195,335,445][index],ground=375+index*12;
+  const goal=selected?selected.x:home;
+  extra(g,name,home+entry+(goal-home)*progress,ground+(selected?selected.y-ground:0)*progress,1,t,
+   {mount:650,walk:enter<.998||progress>0&&progress<1&&!!selected,stride:travel+Math.abs(goal-home)*progress,scale:(.96+Math.min(index*.015,.04))*(1-progress)+progress});
  }
+}
+function aftermath(g,scene){
+ const party=K.party(g).filter(o=>o.hp>0),late=scene.index===1;
+ // First reveal the cost and the standard on the ground. Then come closer to Liu Bei.
+ const close=late?Director.ease(scene.local/88):0;
+ c.save();c.translate(280,355);c.scale(1+close*.13,1+close*.13);c.translate(-280,-355);
+ FirstChapter.backdrop(c,art,1);
+ FirstChapter.cast(c,art,'fallen-colours',115,356,.86);
+ // A villager supports a neighbour at the roadside until the troops clear a path.
+ shadow(541,324,42,4);FirstChapter.cast(c,art,'villagers-aid',541,324,.74);
+ const reserve=K.party(g).length===1?['guan','zhang'].find(h=>h!==party[0].id):null;
+ if(reserve)extra(g,reserve,g.cam+347,347,1,scene.t,{scale:.83,equipment:true,armed:true});
+ if(party[1])extra(g,party[1].id,g.cam+405,353,-1,scene.t,{...party[1],scale:.88,attack:null,walk:0,face:-1,z:0});
+ shadow(213,391,38,5);FirstChapter.cast(c,art,late&&scene.local>24?'liu-address':'liu-stand',213,391,1,1);
+ const lead=party[0];extra(g,lead.id,g.cam+732,389,-1,scene.t,{...lead,walk:0,attack:null,face:-1,z:0});
+ c.restore();
 }
 function departure(g,s){
  const scene=g.opening,shot=Director.cue(scene,K.party(g)),t=scene.local,id=shot.id;
@@ -149,16 +197,10 @@ function departure(g,s){
  }else if(id==='B05'){
   for(const o of [...g.enemies,...K.party(g)].sort((a,b)=>a.y-b.y))actor(g,o);
  }else if(scene.kind==='ending'){
-  const left=g.cam;
-  extra(g,'guard',left+724+Math.min(t,120)*.45,310,1,t,{scale:.76,walk:1,stride:t*2});
-  extra(g,'liu',left+130+Math.min(scene.t,155)*.57,333,1,t,{walk:scene.t<155,scale:.87,point:id==='E02'});
-  for(const [j,o] of K.party(g).entries())extra(g,o.id,left+515+j*115,373+j*20,-1,t,{...o,x:left+515+j*115,y:373+j*20,walk:0,face:-1,attack:null});
-  const absent=['guan','zhang'].find(h=>!K.party(g).some(p=>p.id===h));
-  if(absent)extra(g,absent,left+358,347,1,t,{mount:650,scale:.90});
-  const m=Village.clips.elder[0];passerby({x:830,y:378,scale:.83,m,origin:m.face[0]});
+  aftermath(g,scene);
  }else{
   if(id==='C02'||id==='C03'){
-   skirmish(g,scene.t);extra(g,'yan',1490,392,-1,t,{title:'程远志',mount:650,portrait:0});
+   skirmish(g,scene.t);extra(g,'yan',1980,390,-1,t,{title:'程远志',mount:650,portrait:0});
   }
   if(id==='C03'||id==='C04')for(const o of [...scene.people].sort((a,b)=>a.y-b.y))passerby({...o,x:o.x+270-g.cam*.36});
   if(id==='C04'||id==='C05')brothers(g,t,id);
@@ -287,7 +329,7 @@ function draw(g){
  c.setTransform(w/960,0,0,w/960,0,0);
  let s=K.stages[g.stage],p=g.p,h=K.heroes[g.hero];c.save();
  if(g.shake>.5&&!reduced)c.translate(Math.sin(g.t*2.2)*g.shake,Math.cos(g.t)*g.shake*.5);
- if(!g.opening||!['P01','P02','P03','P04','C01'].includes(Director.cue(g.opening,K.party(g)).id))field(g);
+ if(!g.opening||g.opening.kind!=='ending'&&!['P01','P02','P03','P04','C01'].includes(Director.cue(g.opening,K.party(g)).id))field(g);
  if(g.opening){departure(g,s);c.restore();return;}
  if(g.stage===Chronicle.first&&g.zone===0){
   if(!g.frontRouted){skirmish(g,g.t,true);extra(g,'yan',850,306,-1,g.t,{title:'程远志',mount:650,portrait:0,scale:.74});}

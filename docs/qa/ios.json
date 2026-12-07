@@ -1,5 +1,4 @@
 {
-  "tickHz": 59.97600959616153,
   "stages": [
     {
       "continues": 0,
@@ -104,10 +103,11 @@
       "stage": 22
     }
   ],
-  "drawHz": 57.57696921231507,
+  "drawHz": 43.78248700519792,
   "phase": "done",
-  "departure": true,
+  "tickHz": 56.97720911635346,
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+  "departure": true,
   "touchPoints": 5,
   "viewport": [
     874,
@@ -147,5 +147,5 @@
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "c99afd6a690030cf6bcfb2fbfa07a49f63e138baeb70912d1b0531e43a1165f6"
+  "zip": "fccebfbf187b8b768e8726837dbb6fa3ac373bbff57c1517c6c58951d8220b02"
 }

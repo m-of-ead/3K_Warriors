@@ -12,7 +12,7 @@
 | 03 Assets | 首章主要人物及连环画可评审 | [六人面貌](evidence/faces.jpg)及[图像来源和修订](chapter-01-production.md) |
 | 04 Opening | 三种点将已实录 | [关羽](evidence/chapter-01.mp4)、[张飞](evidence/opening-zhang.mp4)、[双人](evidence/opening-duo.mp4) |
 | 05 Integration | 全章可玩待评 | 邓茂、程远志、隐藏战、战后与[战报](evidence/chapter-report.jpg) |
-| 06 Refinement | 已完成一轮视觉修订 | [征召群像对照](evidence/muster-before-after.jpg)、[游戏镜头](evidence/shot-review.jpg) |
+| 06 Refinement | 已按片头与战后反馈完成第二轮修订 | [阵营、骑乘、战后对照](evidence/direction-review.jpg)、[游戏镜头](evidence/shot-review.jpg) |
 | 07 Acceptance | 进行中 | Chrome、iPhone 模拟器已验证；独立玩家、真机、蓝牙手柄及权利评审待补 |
 | 08 Expansion | 未到门槛 | 第一章独立验收后继续正式关卡矩阵 |
 
@@ -38,3 +38,10 @@
 [点将试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one/) · [GitHub 开发评审 #3](https://github.com/m-of-ead/martial-clash-three-kingdoms/pull/3) · [历史图谱 #2](https://github.com/m-of-ead/martial-clash-three-kingdoms/pull/2)。
 
 远端代码版本 8a7e85d 与本地实玩源码树一致。GitHub Pages 部署 de5aab3 的独立目录含 128 个文件，全部对应实测 ZIP。联网 Chrome 从点将进入首幅序幕，跳过后关羽可向前移动。126 个预缓存文件的 SHA-256 在浏览器中核对一致，另外直接读取了 LICENSE.txt 与 sw.js 核对摘要。逐个命令行下载部分大图时遇到超时，网络条件不同时首访等待仍需在真机验证。
+
+
+### 当前导演修订候选包 fccebfbf187b
+
+本轮录取关羽全章约 126 秒、张飞开场及双人开场各约 31 秒，均有声轨，运行中未记录脚本异常。首章已重做音乐及旁白、营帐信众、两军衣装、刘备骑乘与下马、村口战后构图。已在 Chrome 和 iPhone 模拟器走过十七回。374 项逻辑检查通过。首次游玩的阵营辨识及真机扬声器评听待独立验收。
+
+[导演复看及实测响度](chapter-01-production.md) · [前后对照](evidence/direction-review.jpg) · [可玩包及 SHA-256](../../dist/inventory.json) · [开场有声短片](evidence/opening-zhang.mp4) · [关羽全章](evidence/chapter-01.mp4)

@@ -37,16 +37,24 @@ function sceneAudio(g){
  const scene=g?.opening;
  if(!scene||!on||!ctx){if(lastScene)silenceVoice();return;}
  if(lastScene!==scene){silenceVoice();lastScene=scene;}
- const cue=Director.cue(scene,K.party(g)),time=scene.t/60;
- if(cue.id[0]==='P'){
-  if(voiceBuffer&&time<voiceBuffer.duration-.04&&(!voice||Math.abs(voiceEnd-ctx.currentTime-(voiceBuffer.duration-time))>.28)){
+ const cue=Director.cue(scene,K.party(g));
+ if(scene.kind==='opening'||scene.kind==='ending'){
+  const openingLength=Director.sequences.opening.reduce((sum,row)=>sum+row[1],0);
+  const time=(scene.kind==='ending'?openingLength:0)+scene.t/60;
+  const end=scene.kind==='ending'?openingLength+Director.sequences.ending.reduce((sum,row)=>sum+row[1],0):openingLength;
+  const remain=end-time;
+  // The four panels, the live shots, and the epilogue use one authored mix.
+  // Seek after a pause or a skipped scene without letting the epilogue leak into play.
+  if(voiceBuffer&&remain>.045&&(!voice||Math.abs(voiceEnd-ctx.currentTime-remain)>.28)){
    if(voice){voice.stop();voice.disconnect();}
-   voice=ctx.createBufferSource();voice.buffer=voiceBuffer;const gain=ctx.createGain();gain.gain.value=1.85;
-   voice.connect(gain);gain.connect(bus);voice.onended=()=>gain.disconnect();voice.start(0,time);voiceEnd=ctx.currentTime+voiceBuffer.duration-time;
-  }else if(element&&(element.paused||Math.abs(element.currentTime-time)>.28)){
-   element.currentTime=time;element.volume=.69;element.play().catch(()=>{});
+   const gain=ctx.createGain();gain.gain.value=2.78;
+   voice=ctx.createBufferSource();voice.buffer=voiceBuffer;voice.connect(gain);gain.connect(bus);
+   voice.onended=()=>gain.disconnect();voice.start(0,time,remain);voiceEnd=ctx.currentTime+remain;
+  }else if(element&&remain>.045&&(element.paused||Math.abs(element.currentTime-time)>.28)){
+   element.currentTime=time;element.volume=.89;element.play().catch(()=>{});
   }
- }else if(voice||element&&!element.paused){silenceVoice();lastScene=scene;}
+  return;
+ }
  if(lastCue!==cue.id){
   lastCue=cue.id;lastPulse=-1;
   const notes={wind:146,drum:98,muster:164,hooves:196,ritual:110,clash:147,flight:165,charge:220,challenge:110,homeward:247};
