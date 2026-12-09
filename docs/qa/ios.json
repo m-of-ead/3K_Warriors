@@ -2,75 +2,112 @@
   "stages": [
     {
       "continues": 0,
-      "score": 4820,
-      "kills": 16,
+      "score": 11430,
+      "kills": 19,
       "stage": 12
     },
     {
       "continues": 0,
-      "score": 10060,
+      "score": 16995,
+      "kills": 11,
+      "stage": 23
+    },
+    {
+      "continues": 0,
+      "score": 22400,
       "kills": 17,
       "stage": 13
     },
     {
       "continues": 0,
-      "score": 16040,
+      "score": 27620,
+      "kills": 12,
+      "stage": 24
+    },
+    {
+      "continues": 0,
+      "score": 38840,
+      "kills": 14,
+      "stage": 25
+    },
+    {
+      "continues": 0,
+      "score": 44735,
       "kills": 18,
       "stage": 14
     },
     {
       "continues": 0,
-      "score": 21950,
+      "score": 51145,
       "kills": 18,
       "stage": 15
     },
     {
       "continues": 0,
-      "score": 28115,
-      "kills": 18,
+      "score": 57460,
+      "kills": 19,
       "stage": 16
     },
     {
       "continues": 0,
-      "score": 37625,
+      "score": 64270,
       "kills": 19,
       "stage": 17
     },
     {
       "continues": 0,
-      "score": 44025,
+      "score": 70885,
       "kills": 18,
       "stage": 18
     },
     {
       "continues": 0,
-      "score": 50295,
-      "kills": 17,
+      "score": 78760,
+      "kills": 16,
       "stage": 19
     },
     {
       "continues": 0,
-      "score": 59950,
+      "score": 88045,
       "kills": 20,
       "stage": 20
     },
     {
       "continues": 0,
-      "score": 68885,
+      "score": 93685,
+      "kills": 8,
+      "stage": 26
+    },
+    {
+      "continues": 0,
+      "score": 99645,
+      "kills": 9,
+      "stage": 27
+    },
+    {
+      "continues": 0,
+      "score": 108140,
       "kills": 19,
       "stage": 21
     },
     {
       "continues": 0,
-      "score": 80015,
+      "score": 115070,
+      "kills": 10,
+      "stage": 28
+    },
+    {
+      "continues": 0,
+      "score": 127745,
       "kills": 25,
       "stage": 22
     }
   ],
-  "drawHz": 58.56486108334999,
+  "drawHz": 43.78248700519792,
   "phase": "done",
-  "tickHz": 59.76414151509095,
+  "tickHz": 56.97720911635346,
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+  "departure": true,
   "touchPoints": 5,
   "viewport": [
     874,
@@ -110,5 +147,5 @@
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "7a66e3a3023cdf4e8218f7b61754f00984d10f34fcd3f8ac0486ef79f559059f"
+  "zip": "fccebfbf187b8b768e8726837dbb6fa3ac373bbff57c1517c6c58951d8220b02"
 }

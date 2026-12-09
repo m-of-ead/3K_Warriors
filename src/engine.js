@@ -1,9 +1,11 @@
 // Independent tuning. Simulation units are 1/60 s and virtual pixels.
 const K = (() => {
+const director = typeof module !== "undefined" ? require("./director") : Director;
+const village = typeof module !== 'undefined' ? require('./village') : Village;
 const visual=typeof module!=='undefined'?require('./staging'):StageArt;
 const route=typeof module!=="undefined"?require("./route"):Route;
 const march=typeof module!=='undefined'?require('./march'):March,duel=typeof module!=='undefined'?require('./duel'):Duel;
-const story=typeof module!=='undefined'?require('./chronicle'):Chronicle;
+const story=typeof module!=='undefined'?require('./annals'):Annals;
 const gear=[
  {name:'青龙偃月刀',length:244},{name:'龙胆长枪',length:204},{name:'丈八蛇矛',length:260},
  {name:'铁胎弓',length:132},{name:'环首长刀',length:78},{name:'西凉骑枪',length:204}
@@ -23,7 +25,7 @@ const stages=[
  {name:'赤壁',en:'RED CLIFFS',boss:'admiral',chief:'曹操',story:'东风卷火，连舟横江。沿江岸破阵，直取水军中营。',zones:['乌林江岸','连舟火线','水军中营'],waves:[['elite','guard','archer'],['archer','elite','guard','guard'],['admiral','archer']]}
 ];
 heroes.forEach((h,i)=>h.signature=['断铠击','飞翔剑','粉碎拳','斩断弓','斩马蹴','踏沙回锋'][i]);
-stages.forEach((s,i)=>Object.assign(s,{biome:i,number:i+1,chiefs:[s.boss]}));stages.push(...route.stages);march.set(stages,route.names);stages.push(...story.chapters);
+stages.forEach((s,i)=>Object.assign(s,{biome:i,number:i+1,chiefs:[s.boss]}));stages.push(...route.stages);march.set(stages,route.names);stages.push(...story.stages);
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v)), sign=Math.sign;
 const base=(id,x,y,hp)=>({id,x,y,hp,max:hp,face:1,z:0,vz:0,inv:0,stun:0,down:false,push:0,walk:0,attack:null,dead:0,cd:0});
 function fighter(hero,stage,equipment,slot){
@@ -42,7 +44,10 @@ function create(hero=0,stage=0,score=0,options={}){
   place('drum',1,390,375);
  }
  if(Number.isInteger(options.secondHero)&&heroes[options.secondHero])join(g,options.secondHero);
- spawn(g);return g;
+ g.directed=stage===story.first&&(!!options.opening||!!options.narrative);
+ if(g.directed&&options.opening)g.opening=director.start();
+ else spawn(g);
+ return g;
 }
 function join(g,hero){
  if(g.p2||!Number.isInteger(hero)||!heroes[hero]||g.p.hero===hero||g.state!=='fight')return false;
@@ -71,7 +76,18 @@ function spawn(g,reinforcement=false){
  for(const e of g.enemies)e.big=false;
  if(g.zone===g.last&&!reinforcement){
   const boss=g.enemies[0];boss.big=boss.command=true;boss.mount=650;boss.look=s.opener?'admiral':s.officer;boss.portrait=s.opener?5:s.portrait;boss.title=s.opener||s.chief;boss.escape=!!s.opener;boss.script=s.plan?.split('|');
-  boss.hp=boss.max=320+14*s.number;boss.cd=16;
+  boss.hp=boss.max=s.trait==='drums'?230:320+14*s.number;boss.cd=16;boss.trait=s.trait;boss.resolve=s.resolve;boss.panel=s.panel;
+  if(s.trait==='drums')boss.beat=0;
+ }
+ if(!reinforcement){
+  for(const [j,r] of (s.captains?.[g.zone]||[]).entries()){
+   const e=createEnemy(r.look,g.enemies.length,left,false,g.stage);
+   Object.assign(e,{command:true,big:true,mount:650,title:r.title,gateFace:r.gateFace,portrait:r.title==='杨龄'?7:-1,look:r.look,script:r.pattern.split('|'),hp:r.hp,max:r.hp,trait:r.trait,cd:35+j*25,x:left+(r.title==='韩福'?850:680),panel:r.title==='华雄'?7:null});
+   g.enemies.push(e);
+  }
+  if(s.trait==='drums'&&g.zone<5)g.gate={index:g.zone,time:0,passed:false,x:left+85,y:314,start:left+85,risk:0};
+  if(s.trait==='bridge'&&g.zone===2)g.cradle={x:left+575,y:370};
+  if(s.trait==='bridge'&&g.zone===4)g.rearguard=180;
  }
  if(g.convoy&&g.zone===3&&!reinforcement){
   let e=createEnemy('elite',g.enemies.length,left,true,g.stage);
@@ -142,6 +158,11 @@ function fx(g,x,y,label,kind){g.fx.push({x,y,label,kind,t:0});}
 function strike(g,e,a,p=g.p){
  if(e.retreat||e.storm)return;
  let damage=Math.round(a.damage*duel.resist(e,p,a));
+ if(e.trait==='standard'&&g.enemies.some(x=>x!==e&&x.hp))damage=Math.ceil(damage*.44);
+ if(e.resolve&&damage>=e.hp){
+  e.hp=0;e.dead=64;e.standing=true;e.mount=0;e.attack=null;e.stun=0;e.z=0;e.walk=0;e.push=0;
+  g.resolution=e.resolve;g.score+=800;announce(g,e.resolve,stages[g.stage].after.split('。')[0]);return;
+ }
  if(e.escape&&e.hp-damage<=e.max/2){
   e.hp=Math.ceil(e.max/2);e.retreat=55;e.mount=650;e.attack=null;e.stun=0;e.push=0;e.face=1;
   announce(g,'曹操引骑撤向乌林','文聘策马回身，接守栈桥。');return;
@@ -183,6 +204,23 @@ function hurt(g,d,dir,heavy,p=g.p){if(p.inv||p.hp<=0||p.z>29)return;
 function physics(o){o.walk=0;for(let k of ['inv','cd','stun','dead'])if(o[k]>0)o[k]--;if(!o.stun)o.down=false;if(o.land)o.land--;if(o.vz||o.z){o.z=Math.max(0,o.z+o.vz);if(!o.z)o.land=5;o.vz=o.z?o.vz-.62:0;}
  o.x+=o.push;o.push=Math.abs(o.push)<.1?0:o.push*.8;}
 function walk(o,x,y,v){let m=Math.hypot(x,y);if(m){o.x+=v*x/m;o.y=clamp(o.y+v*(o.mount?.35:.69)*y/m,297,440);o.walk=v;o.stride=(o.stride||0)+v;}}
+// Only active foot travel advances the infantry gait. World pushes and camera
+// scrolling are external to the walk, and arena edges can consume a requested step.
+function marchFoot(g,e,x,y,speed){
+ const fromX=e.x,fromY=e.y,left=stages[g.stage].origins[g.zone];
+ walk(e,x,y,speed*.90);
+ e.x=clamp(e.x,left+38,left+908);
+ const dx=e.x-fromX,dy=(e.y-fromY)/.69;
+ const distance=Math.hypot(dx,dy);
+ e.walk=distance;
+ if(!distance)return;
+ const forward=dx?Math.sign(dx)*e.face:1;
+ // Members of the same wave set off on alternate feet.
+ if(e.march==null)e.march=(e.i%2||0)*visual.body(e.look||e.id).stepLength;
+ e.march+=forward*distance;
+ e.marchHorizontal=Math.abs(dx)/distance;
+ e.marchLane=(e.y-fromY)/(forward*distance);
+}
 function impactHeight(p,o,a){
  const line=a.aim?.line;
  if(!line)return null;
@@ -327,11 +365,21 @@ function ascendedCombat(g,e,p){
 }
 function command(g,e,p){
  let dx=p.x-e.x,dy=p.y-e.y;
+ if(e.trait==='drums'&&++e.beat%180===0&&e.beat<=540){g.events.push('challenge');fx(g,e.x,e.y-152,'古城鼓 '+e.beat/180,'word');e.cd=0;}
+ if(e.trait==='ravine'&&!e.split&&e.hp<e.max*.60){
+  e.split=true;const l=stages[g.stage].origins[g.zone];
+  g.enemies.push(createEnemy('guard',4,l,true,g.stage));
+  g.hazards.push(...[-100,0,100].map((z,j)=>({x:p.x+z,y:p.y,t:65+j*6})));
+  announce(g,'前后军隔绝','落石将至，换道避开山口。');
+ }
  if(!e.attack){
   if(e.phase===1&&e.hp<=e.max*.55){e.phase=2;e.cd=0;fx(g,e.x,e.y-148,'变阵','word');}
   e.face=sign(dx)||e.face;
   let a=duel.next(e),range=a.reach+a.step*a.active*.8;
   if(!e.cd&&Math.abs(dx)<range&&Math.abs(dy)<(a.mode==='flank'?68:16)){
+   if(e.trait==='embers')g.hazards.push({x:p.x,y:p.y,t:54,ember:true});
+   if(e.trait==='gallop'&&e.mount&&a.mode==='ride'){a.active=25;a.returning=true;}
+   if(a.mode==='shoot')a.missile=true;
    if(a.mode==='thunder'){
     const targets=party(g).filter(q=>q.hp);
     for(const q of targets){
@@ -360,11 +408,18 @@ function command(g,e,p){
   if(a.mode==='twincut'&&t===10){a.done=false;if(a.secondAim)a.aim=a.secondAim;}
   if(a.mode==='call'&&!t){e.called=e.phase;
    let l=stages[g.stage].origins[g.zone];g.enemies.push(createEnemy(e.phase===1?'levy':'retainer',g.enemies.length,l,true,g.stage));}
-  if(a.mode==='thunder'){if(!t)g.events.push('thunder');}
+  if(a.mode==='shoot'){if(!t)arrow(g,e,false,15);}
+  else if(a.mode==='thunder'){if(!t)g.events.push('thunder');}
   else if(a.mode==='volley'){if(t%9===0)g.shots.push({kind:'blade',x:e.x+25*e.face,y:e.y,dir:e.face,height:93,ttl:55,damage:a.damage});}
   else if(!a.done&&(a.mode!=='twincut'||t<5||t>=11&&t<16)&&(a.mode!=='leap'||t>=a.active-5)&&touches(e,p,a)&&p.z<29&&!p.inv){hurt(g,a.damage,e.face,true,p);a.done=true;}
   e.arc=a.mode==='leap'?Math.sin(t*Math.PI/(a.active-1))*57:0;
  }else {e.arc=0;e.walk=0;}
+ if(t===a.active&&e.trait==='alliance'&&!a.done&&a.charge){
+  e.guard+=48;a.recovery+=25;fx(g,e.x,e.y-154,'玄德鸣鼓 · 合围','word');g.events.push('challenge');
+ }
+ if(t===a.active&&a.returning&&e.mount){
+  e.face=-e.face;e.attack={...a,t:0,active:15,startup:22,label:'回马再驰',returning:false,done:false,aim:visual.mountedAim(e,a,p)};return;
+ }
  if(++a.t>=a.startup+a.active+a.recovery){e.attack=null;e.cd=e.phase===2?5:10;}
 }
 function arrow(g,o,friendly,damage){
@@ -378,7 +433,7 @@ function enemy(g,e){if(e.retreat){e.walk=5;e.stride=(e.stride||0)+5;e.x+=6;e.ret
  }physics(e);if(!e.hp||e.stun){e.arc=0;return;}
  const p=opponent(g,e);if(e.command)return command(g,e,p);
  if(e.id==='en'){
-  e.age=(e.age||0)+1;let dir=e.age<74?-1:1;e.face=dir;walk(e,dir,0,3.3);
+  e.age=(e.age||0)+1;let dir=e.age<74?-1:1;e.face=dir;marchFoot(g,e,dir,0,3.3);
   if(e.age>280){e.hp=0;fx(g,e.x,e.y-105,'脱阵','word');}
   return;
  }
@@ -397,7 +452,10 @@ function enemy(g,e){if(e.retreat){e.walk=5;e.stride=(e.stride||0)+5;e.x+=6;e.ret
  let flank=!bow&&!e.big&&e.i%2===1&&e.x>p.x&&p.x>g.cam+125&&g.t%310<135;
  let tx=flank?p.x-62:p.x-e.face*(bow?232:busy?100:reach*.72);
  let ty=flank&&dist>30?clamp(p.y+(p.y>370?-49:49),300,435):p.y;
- walk(e,Math.abs(tx-e.x)>4?sign(tx-e.x):0,Math.abs(ty-e.y)>4?sign(ty-e.y):0,(e.big?1.75:1.55)+e.phase*.27+(stages[g.stage].scene?stages[g.stage].number-1:g.stage)*.12);
+ const x=Math.abs(tx-e.x)>4?sign(tx-e.x):0,y=Math.abs(ty-e.y)>4?sign(ty-e.y):0;
+ const speed=(e.big?1.75:1.55)+e.phase*.27+(stages[g.stage].scene?stages[g.stage].number-1:g.stage)*.12;
+ if(!e.mount&&visual.infantry(e.look||e.id))marchFoot(g,e,x,y,speed);
+ else walk(e,x,y,speed);
 }
 function announce(g,title,line){g.moment={title,line,until:g.t+150};g.events.push('challenge');}
 function successor(g,id,title,portrait,health,pattern){
@@ -432,7 +490,29 @@ function buttons(g,p,controls,input){
  if(u.sigPress||(b.a&&stamp!=null&&g.t-stamp<=10)){b.sig=true;b.a=false;controls.upAt=controls.downAt=controls.waveAt=controls.backAt=null;}
  return {u,b};
 }
+function skipOpening(g){
+ const scene=g.opening;
+ if(!scene)return;
+ g.opening=null;
+ if(scene.kind==='ending'){g.state='won';g.events.push('win');return;}
+ if(scene.kind==='challenge')return;
+ g.cam=0;if(!g.enemies.length)spawn(g);g.shownOpening=true;
+}
 function tick(g,input={},second={}){
+ if(g.opening){
+  const scene=g.opening,partyNow=party(g);
+  g.events=[];
+  if(director.advance(scene,partyNow)){skipOpening(g);return;}
+  const cue=director.cue(scene,partyNow);
+  if(scene.kind==='opening'){
+   g.cam=director.camera(cue.id,scene.local);
+   scene.entry=cue.id==='C05'?scene.local+1:0;
+   if(scene.entry===1&&!g.enemies.length)spawn(g);
+   const flight=cue.id==='C03'?scene.local:cue.id==='C04'?180+scene.local:-1;
+   scene.people=flight<0?[]:village.frame(flight);
+  }
+  return;
+ }
  if(g.state!=='fight')return;
  g.t++;g.events=[];
  if(g.p.equipment)g.items=g.items.filter(i=>i.id!=='weapon'||g.t<i.expires);
@@ -467,7 +547,7 @@ function tick(g,input={},second={}){
  g.bolts=g.bolts.filter(b=>b.t>-13);
  if(g.secretDue&&g.enemies.every(e=>e.title!==s.chief||!e.dead)){
   g.secretDue=false;const leader=successor(g,'li','张角',12,515,'thunder:天公引雷 sweep:振杖|thunder:连环落雷 call:黄巾列阵');
-  leader.look='ritualist';leader.thunder=true;g.secretSeen=true;announce(g,'隐藏决战 · 天公将军张角','黄旗再起，雷光已落在阵前。');
+  leader.look='ritualist';leader.thunder=true;g.secretSeen=true;announce(g,'传奇隐藏战 · 天公将军张角','黄旗再起，雷光已落在阵前。');
  }
  for(let q of g.shots){if(q.born===g.t)continue;
  const old=q.x;if(q.drift)q.y+=q.drift; q.x+=q.dir*(q.friendly?12:8);q.ttl--;if(q.kind==="arrow")q.height-=q.slope*Math.abs(q.x-old);
@@ -486,8 +566,26 @@ function tick(g,input={},second={}){
  for(let r of g.hazards)if(--r.t===0)for(const p of live)if(Math.abs(p.x-r.x)<36&&Math.abs(p.y-r.y)<23)hurt(g,14,-1,true,p);
  g.hazards=g.hazards.filter(r=>r.t>-14);
  if(g.state==='lost')return;
- if(g.locked&&!g.secretDue&&g.enemies.every(e=>!e.hp&&!e.dead)){if(s.backup[g.zone]?.length&&!g.relief){spawn(g,true);return;}g.locked=false;g.shots=[];if(g.zone===g.last){g.score+=live.reduce((sum,p)=>sum+p.hp*5,0);g.state='won';g.events.push('win');}}
- if(!g.locked&&g.zone<g.last&&live.every(p=>p.hp===0||p.x>=next+280)){g.zone++;spawn(g);}
+ if(g.cradle && (live.some(q=>Math.abs(q.x-g.cradle.x)<55&&Math.abs(q.y-g.cradle.y)<24)||!g.locked&&live.some(q=>q.x>g.cradle.x))){
+  g.cradle=null;g.rescued=true;g.score+=180;announce(g,'子龙护幼主','阿斗已交还，速赴桥头接应翼德。');
+ }
+ if(g.rearguard>0&&!--g.rearguard){g.enemies.push(createEnemy('levy',5,left,true,g.stage));announce(g,'翼德断后','最后一队追兵到桥，护住渡口。');}
+ if(g.gate){
+  const w=g.gate;
+  if(g.zone===5)g.gate=null;
+  else if(w.passed)w.x=Math.min(left+790,w.x+4);
+  else if(g.enemies.some(e=>e.hp&&Math.abs(e.x-w.x)<85&&Math.abs(e.y-w.y)<38))w.risk++;
+  else w.x=Math.min(left+295,w.x+1.32);
+ }
+ if(g.gate&&!g.gate.passed){
+  g.gate.time++;
+  if(g.enemies.every(q=>!q.hp)){
+   g.gate.passed=true;g.escorted=(g.escorted||0)+1;
+   const safe=g.gate.time<=600&&g.gate.risk<90;g.score+=safe?160:60;announce(g,'后车过关　'+g.escorted+' / 5',safe?'开道迅捷，家眷安行。':'守卒已退，后车跟上。');
+  }
+ }
+ if(g.locked&&!g.rearguard&&!g.secretDue&&g.enemies.every(e=>!e.hp&&!e.dead)){if(s.backup[g.zone]?.length&&!g.relief){spawn(g,true);return;}g.locked=false;g.shots=[];if(g.zone===g.last){g.score+=live.reduce((sum,p)=>sum+p.hp*5,0);if(g.directed)g.opening=director.start('ending');else {g.state='won';g.events.push('win');}}else if(g.stage===story.first&&g.zone===0){g.frontRouted=g.t;announce(g,'程远志拨马还营','邓茂！拦住他们！');}else if(g.stage===story.first&&g.zone===2){announce(g,'邓茂败阵','前锋已散，趁势直取黄巾营栅。');}}
+ if(!g.locked&&g.zone<g.last&&live.every(p=>p.hp===0||p.x>=next+280)){g.zone++;spawn(g);if(g.directed&&g.zone===g.last)g.opening=director.start("challenge");}
  let origin=s.origins[g.zone];
  // A small tracking range within each sealed arena keeps the planes moving during combat.
  let bias=g.zone===g.last?700:220;
@@ -503,8 +601,9 @@ function resume(g){if(g.state!=='lost')return;for(const p of party(g))p.paralyze
 function lineup(){
  const people=visual.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2])).map(([id,name,role])=>[id,name,role,story.chapters.find(s=>s.chief===name)?.portrait??(name==='曹操'?5:name==='张角'?12:-1)]);
  const captains=story.chapters.filter(s=>!people.some(r=>r[1]===s.chief)).map(s=>[s.officer,s.chief,s.name,s.portrait]);
- return [...people,...captains,[visual.officerLook('elite'),'截粮先锋','西川援粮',-1]];
+ const scouts=story.stages.flatMap(s=>Object.values(s.captains||{}).flat().map(r=>[r.look,r.title,s.name,r.title==='杨龄'?7:-1]));
+ return [...people,...captains,...scouts,[visual.officerLook('elite'),'截粮先锋','西川援粮',-1]];
 }
-return {join,revive,party,lineup,heroes,gear,equipmentRules,stages,create,tick,move,touches,resume};
+return {skipOpening,join,revive,party,lineup,heroes,gear,equipmentRules,stages,create,tick,move,touches,resume};
 })();
 if(typeof module!=='undefined')module.exports=K;
