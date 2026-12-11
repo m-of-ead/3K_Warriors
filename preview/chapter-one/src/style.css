@@ -140,3 +140,7 @@ img[src$="huang-stand.webp"]{filter:contrast(1.4) brightness(1.1)}.ink img[src$=
 .chron-art,.outcome-art.duel-ending{background-image:var(--plate-art);background-size:var(--plate-size)}.map-source{font-size:.82em;color:var(--gold,#ebc16b);line-height:1.7}.map-pin{white-space:nowrap}
 .map-notes{margin:10px 0;color:#e6c898}.map-notes summary{cursor:pointer}.map-notes button{display:block;padding:5px;border:1px solid #65523b;font-size:.85em;background:#201f19;color:inherit}.chron-stamp{position:absolute;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #b52310;pointer-events:none}
 .gate-roll{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:12px 0}.gate-roll figure{text-align:center;margin:0;min-width:0}.gate-roll i{display:block;aspect-ratio:1;background:url(../assets/gate-officers.webp) 0 0/300% 200%;border:1px solid #755335}.gate-roll b,.gate-roll small{display:block;white-space:nowrap;font-size:11px;letter-spacing:0}.gate-roll small{font-size:9px}
+
+.versus .mission{padding:6px 10px;border-inline-start:3px solid #d9a451;background:#332c20;cursor:pointer}
+.mission small{display:block;color:#e4d5b5}
+.versus .relief-link{display:block;margin:4px 0 0 auto;padding:4px 8px;color:#efcd91;background:transparent;border:1px solid #79664a;font:inherit;font-size:12px}

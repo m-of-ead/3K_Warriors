@@ -158,7 +158,7 @@ function settle(p,i,score,hero,convoy,free=false){
  if(!available(p,i,free).includes(hero))return p;
  return profile({...p,hero,done:[...p.done,order[i]],wei:p.wei||order[i]===8&&convoy,score:p.done.includes(order[i])?p.score:score+chapters[i].reward});
 }
-return {first,chapters,stages,prelude,stageAt,index,profile,canFree,available,recruited,settle,stationed,hints:{...C.hints,zhao:'通关「千里走单骑」后邺城重会'}};
+return {first,chapters,stages,prelude,stageAt,index,profile,canFree,available,recruited,settle,stationed,hints:{...C.hints,wei:'第十二回「进兵西川」· 接应粮队并通关',zhao:'通关「千里走单骑」后邺城重会'}};
 })();
 if(typeof module!=='undefined')module.exports=Annals;
 
