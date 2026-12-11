@@ -89,7 +89,9 @@ function spawn(g,reinforcement=false){
   if(s.trait==='bridge'&&g.zone===2)g.cradle={x:left+575,y:370};
   if(s.trait==='bridge'&&g.zone===4)g.rearguard=180;
  }
+ if(g.convoy&&g.zone===2&&!reinforcement)announce(g,'魏延遣人来报','栈道上的粮车被拦住了！过了这段路，便是粮关。');
  if(g.convoy&&g.zone===3&&!reinforcement){
+  announce(g,'西川援粮 · 粮关','魏延：「车在我这里！有劳诸位，替粮队打开关口！」');
   let e=createEnemy('elite',g.enemies.length,left,true,g.stage);
   Object.assign(e,{command:true,big:true,mount:650,look:visual.officerLook('elite'),title:'截粮先锋',script:['dash:断辎 flank:截队','sweep:破车 lunge:回刺'],hp:210,max:210,convoy:true});
   g.enemies.push(e);
@@ -184,7 +186,11 @@ function strike(g,e,a,p=g.p){
  g.freeze=a.heavy?7:4;g.shake=a.heavy?6:3;g.events.push('hit');fx(g,e.x,impactHeight(p,e,a)??e.y-64,'−'+damage,'hit');
  if(e.hp===0){if(g.stage===story.first&&e.title===stages[g.stage].chief&&!g.deaths)g.secretDue=true;
   if(e.thunder){g.secretWon=true;g.bolts=[];}
-  if(e.convoy)g.convoyWon=true;if(e.id==='en')g.items.push({id:'tally',x:e.x,y:e.y});e.dead=32;g.kills++;g.score+=e.big?800:100;g.items.push({id:'coin',x:e.x,y:e.y});}
+  if(e.convoy){
+   g.convoyWon=true;g.convoyReleasedAt=g.t;
+   announce(g,'截粮先锋败退','魏延：「放车过关！涪水破了张任，我便来会师。」');
+  }
+  if(e.id==='en')g.items.push({id:'tally',x:e.x,y:e.y});e.dead=32;g.kills++;g.score+=e.big?800:100;g.items.push({id:'coin',x:e.x,y:e.y});}
 }
 function unseat(g,p=g.p){p.mount=0;g.items.push({id:'horse',x:p.x,y:p.y,face:p.face,fromPlayer:true,slot:p.slot});p.z=39;}
 function dropWeapon(g,dir,p=g.p){

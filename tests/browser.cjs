@@ -44,11 +44,14 @@ for(let i=0;i<17;i++){
  await p.waitForFunction(i=>game?.stage===Annals.stageAt(i)&&!kind,i);const run=await beat();assert.equal(run.state,'won');report.runs.push(run);await progress(p,'主线通关复测　'+(i+1)+' / 17');
  const journal=await p.evaluate(()=>read('chronicle.v2'));assert.equal(journal.cleared,i+1);assert.equal(journal.wei,false);
  if(i===4||i===10||i===14)assert.match(await p.textContent('.joined'),new RegExp({4:'赵云',10:'黄忠',14:'马超'}[i]));
+ if(i===11)assert.ok(await p.getByRole('button',{name:'重返粮关 · 招募魏延'}).isVisible());
  if(i<16){await p.click('dialog .primary');assert.equal(await p.locator('.pick:enabled').count(),i>=14?4:i>=4?3:2);
- await p.locator('.pick:enabled').last().click();await p.click('#go');}
+ await p.locator('.pick:enabled').last().click();if(i+1===11){assert.ok(await p.isChecked('#convoy'));await p.uncheck('#convoy');}await p.click('#go');}
 }
 assert.match(await p.textContent('dialog'),/定军凯旋/);await shot(p,'chronicle-victory');await p.click('dialog .primary');await p.locator('[data-fighter="5"]').click();await p.click('#go');await p.waitForFunction(()=>game?.free&&game.stage===12&&!kind);assert.equal(await p.evaluate(()=>game.p.id),'ma');
-await p.click('#pause');await p.click('dialog .secondary');await p.click('[data-stage="20"]');await p.check('#convoy');await p.click('#go');await p.waitForFunction(()=>game?.stage===20&&!kind);const extra=await beat();assert.equal(extra.convoy,true);assert.equal(await p.evaluate(()=>read('chronicle.v2').wei),true);await p.click('dialog .secondary');await p.reload();await p.click('#freeplay');await p.click('[data-stage="12"]');assert.equal(await p.locator('.pick:enabled').count(),6);for(const card of await p.locator('.pick:enabled').all()){
+await p.click('#pause');await p.click('dialog .secondary');await p.click('[data-page=roster]');await p.getByRole('button',{name:'查找西川援粮 →'}).click();
+assert.equal(await p.locator('.map-info h3').innerText(),'进兵西川');await p.click('.map-deploy');
+assert.ok(await p.isChecked('#convoy'));await p.click('#go');await p.waitForFunction(()=>game?.stage===20&&!kind);const extra=await beat();assert.equal(extra.convoy,true);assert.equal(await p.evaluate(()=>read('chronicle.v2').wei),true);await p.click('dialog .secondary');await p.reload();await p.click('#freeplay');await p.click('[data-stage="12"]');assert.equal(await p.locator('.pick:enabled').count(),6);for(const card of await p.locator('.pick:enabled').all()){
  await card.click();const selected=await card.locator('.headshot').evaluate(n=>getComputedStyle(n).backgroundPositionY);
  assert.equal(selected,'100%');assert.deepEqual(await p.locator('.pick[aria-pressed=false] .headshot').evaluateAll(nodes=>[...new Set(nodes.map(n=>getComputedStyle(n).backgroundPositionY))]),['0%']);
 }

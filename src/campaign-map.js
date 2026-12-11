@@ -39,7 +39,7 @@ const CampaignMap=(()=>{
   select.value=String(index);select.onchange=()=>choose(Number(select.value));
   el.querySelector('.map-info small').textContent=s.date;
   el.querySelector('h3').textContent=s.name;el.querySelector('.map-place').textContent=s.place+'　·　对阵 '+s.chief;
-  el.querySelector('.map-story').textContent=s.intro;
+  el.querySelector('.map-story').textContent=s.event==='convoy'?s.intro+' 西川援粮：在粮关击败截粮先锋，再破张任，魏延便可入队。':s.intro;
   const story=document.createElement('p');story.className='map-source';story.textContent=s.focus+' · '+s.goal+'。'+s.grade+' · '+s.note+'。地望'+s.precision+'。';
   el.querySelector('.map-story').after(story);
   if(s.trait==='drums'){
@@ -65,7 +65,7 @@ const CampaignMap=(()=>{
    notes.append(detail);notes.ontoggle=()=>{if(notes.open)notes.querySelector('button').click();else stamp.hidden=true};story.after(notes);
   }
   const deploy=el.querySelector('.map-deploy');deploy.disabled=source.disabled;
-  deploy.textContent=source.disabled?source.title.split(' · ').at(-1):'点将出征 →';deploy.onclick=()=>source.click();
+  deploy.textContent=source.disabled?source.title.split(' · ').at(-1):s.event==='convoy'?'点将 · 西川援粮 →':'点将出征 →';deploy.onclick=()=>source.click();
   const note=document.createElement('p');note.className='map-note';note.textContent='朱线表示故事次序。地点取近似方位，五关仅标洛阳，古城未定位，华容道示撤军区域。';el.append(note);
  }
  return {render};

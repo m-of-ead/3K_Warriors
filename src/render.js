@@ -10,6 +10,7 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
  }
  if(s.panel!=null)names.push('annal-battles');
  if(s.trait==='bridge'||s.fields)names.push('kin');
+ if(s.event==='convoy')names.push('village-props','wei');
  if(s.fields)names.push(...s.fields,'village-props','gate-officers');
  if(s.officer)names.push(s.officer,StageArt.sheet(StageArt.seat(s.officer)),'officer-faces');
  if(s.trait==='mercy'||StageArt.hasOfficerForm(s.portrait))names.push('officer-forms');
@@ -301,6 +302,20 @@ function field(g){
  tile(g,'ground'+K.stages[g.stage].biome,'ground',254,2220,236);
  rect(-8,-6,980,492,'rgba(32,27,19,.14)');
 }
+function supplyCart(g,s){
+ const scale=.78,y=305;
+ // The axle and the porter's steps cover the same distance along the upper road.
+ const distance=g.convoyWon?Math.max(0,g.t-g.convoyReleasedAt)*2.6:0;
+ const x=s.origins[3]+425+distance;
+ if(x-g.cam>1210||x-g.cam<-280)return;
+ const m=Village.clips.porter[Math.floor(distance/(26*scale))%6];
+ const cart=Village.cartPose(m,distance/scale);
+ const origin=m.hand[0]+cart.offset-172;
+ c.save();c.translate(x-g.cam,y);c.scale(-1,1);
+ passerby({x:0,y:0,scale,m,cart,origin});c.restore();
+ if(!K.party(g).some(p=>p.id==='wei'))extra(g,'wei',x+212,y+5,1,g.t,
+  {scale,walk:distance>0,stride:distance/scale,equipment:true,armed:true});
+}
 function drawArrow(x,y,dir,len,slope){c.save();c.translate(x,y);c.transform(dir,slope,0,1,0,0);c.drawImage(art['flight-arrow'],0,-4,len,8);c.restore()}
 function electricLine(x,y,ex,ey,t){
  c.save();c.lineJoin='bevel';c.beginPath();c.moveTo(x,y);
@@ -346,6 +361,7 @@ function draw(g){
  for(const bolt of g.bolts)lightning(g,bolt);
  for(let r of g.hazards){let x=r.x-g.cam;shadow(x,r.y,34,7);text('!',x,r.y,20);if(r.ember)flame(x,r.y,Math.max(8,36-r.t/2),g.t);else text('◆',x,r.y-Math.max(r.t,0)*8,39,'#625043');}
 
+ if(g.convoy&&g.zone>=3)supplyCart(g,s);
  if(g.cradle){const x=g.cradle.x-g.cam;shadow(x,370,35,6);c.drawImage(art.kin,580,0,210,250,x-43,268,86,102);text('接应阿斗',x,255,15,gold,'center');}
  if(g.gate&&g.zone<5){
   const w=g.gate,xx=w.x-g.cam,d=w.x-w.start,sc=.71,m=Village.clips.porter[Math.floor(d/(27*sc))%6];
@@ -408,8 +424,8 @@ function draw(g){
  if(!g.locked&&g.state==='fight'){rect(800,122,135,36,'#181712db');text('继续行军  →',816,146,18,gold);}
  if(g.moment&&g.moment.until>g.t){banner(g.moment.title,g.moment.line,107);}
  else if(s.scene&&g.zone===0&&g.t<180&&!g.shownOpening){
-  c.globalAlpha=Math.min(1,(180-g.t)/24);banner(s.date+'　·　'+s.name,s.intro,107);c.globalAlpha=1;
- }else if(s.scene&&g.notice>30){const msg=bosses.length?(bosses[0].convoy?'魏延 · 粮队就在关后！':bosses[0].title&&bosses[0].title!==s.chief&&!bosses[0].escape?s.zones[g.zone]+' · '+bosses.map(e=>e.title).join('、')+'出阵':(bosses[0].title||s.chief)+'　「'+(bosses[0].escape?'解缆！诸军向乌林。':s.line)+'」'):g.relief?'敌方增援从两侧接近':g.zone===0?s.place+'　·　'+s.zones[0]:g.zone===2?s.events[0]:g.zone===g.last-1?s.events[1]:s.zones[g.zone]+'　·　前队接敌';
+  c.globalAlpha=Math.min(1,(180-g.t)/24);banner(s.date+'　·　'+s.name,s.event==='convoy'?(g.convoy?'魏延的粮队困在栈道。先援粮关，再赴涪水。':'主队沿山道直进涪水，迎战张任。'):s.intro,107);c.globalAlpha=1;
+ }else if(s.scene&&g.notice>30){const msg=bosses.length?(bosses[0].convoy?'魏延 · 粮队就在关后！':bosses[0].title&&bosses[0].title!==s.chief&&!bosses[0].escape?s.zones[g.zone]+' · '+bosses.map(e=>e.title).join('、')+'出阵':(bosses[0].title||s.chief)+'　「'+(bosses[0].escape?'解缆！诸军向乌林。':s.line)+'」'):g.relief?'敌方增援从两侧接近':g.zone===0?s.place+'　·　'+s.zones[0]:g.zone===2?(s.event==='convoy'&&!g.convoy?'前军已入栈道。继续向涪水进发。':s.events[0]):g.zone===g.last-1?(s.event==='convoy'&&!g.convoy?'张任引兵据涪水，封住进路。':s.events[1]):s.zones[g.zone]+'　·　前队接敌';
   c.globalAlpha=Math.min(1,(g.notice-30)/20);const w=Math.min(850,msg.length*16+48);const center=bosses.length?Math.min(480,w/2+18):480;rect(center-w/2,99,w,31,'#181710df');text(msg,center,120,15,cream,'center');c.globalAlpha=1;
  }else if(!s.scene&&g.notice>30){c.globalAlpha=Math.min(1,(g.notice-30)/18);rect(393,119,174,35,'#241912db');text(bosses.length?'主将 · '+bosses.map(b=>b.title||Route.names[b.id]).join(' / '):g.relief?'援军 · 夹击':'第 '+'一二三四五六七八九'[g.zone]+' 阵  /  迎敌',480,143,17,cream,'center');c.globalAlpha=1;}
 }
