@@ -53,8 +53,8 @@ const Director = (() => {
   function camera(id,local) {
     if(id==='C02')return 1170;
     if(id==='C03')return 1170-1000*ease(local/180);
-    if(id==='C04')return 170-645*ease(local/112);
-    if(id==='C05')return -475*(1-ease(local/119));
+    if(id==='C04')return 170-750*ease(local/112);
+    if(id==='C05')return -580*(1-ease(local/119));
     return 0;
   }
   return {start,cue,advance,camera,ease,sequences,titleVoices,titleCaptions};

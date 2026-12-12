@@ -1,6 +1,6 @@
 # Narrative Development Status · 进度与证据台账
 
-更新：2026-12-07。状态：**第一章候选版可玩，已录取从正常点将到战报的全程。独立评审待进行。**
+更新于 2026-12-12。**第一章候选版已上线试玩，独立评审待进行。** [本轮录像、实测结果及下一步](zhuo-review.md)
 上级：[长期目标](../../DEVELOPMENT-OBJECTIVE.md)；[首章导演脚本](chapter-01-yellow-turban.md)；[阶段计划](execution-plan.md)。
 
 现有可玩十一章为保留基线，读取 [chronicle.md](../chronicle.md) 与当前分支实际实现。建档时 main 已确认在 2fa75eaf7b845d80364f46c6e0afb811c13091be；历史研究分支基于 09f2503330a549e282e3a326398f49dc3c1d4f32 的资料库。这里的SHA是读取的历史基线，不代表最新开发提交或本次叙事实现。
@@ -10,9 +10,9 @@
 | 01 Audit | 可玩基线复核 | 当前开发版有十七回，兼容旧存档；历史十一回记录保留 |
 | 02 Director | 已接入实战 | 同一时钟管理镜头、跳过、对话和控制交接 |
 | 03 Assets | 首章主要人物及连环画可评审 | [六人面貌](evidence/faces.jpg)及[图像来源和修订](chapter-01-production.md) |
-| 04 Opening | 三种点将已实录 | [关羽](evidence/chapter-01.mp4)、[张飞](evidence/opening-zhang.mp4)、[双人](evidence/opening-duo.mp4) |
-| 05 Integration | 全章可玩待评 | 邓茂、程远志、隐藏战、战后与[战报](evidence/chapter-report.jpg) |
-| 06 Refinement | 已按片头与战后反馈完成第二轮修订 | [阵营、骑乘、战后对照](evidence/direction-review.jpg)、[游戏镜头](evidence/shot-review.jpg) |
+| 04 Opening | 配乐贯穿片名与实时演出 | [关羽](reviews/2026-12-12/opening.mp4)、[张飞](reviews/2026-12-12/zhang-entry.mp4)、[双人](reviews/2026-12-12/duo-entry.mp4) |
+| 05 Integration | 六段可玩，已录到隐藏战和战后 | [全程](reviews/2026-12-12/chapter.mp4)及[战报](reviews/2026-12-12/chapter-result.jpg) |
+| 06 Refinement | 校正撤离时的镜头位移、骑队间距、双人操作区和战报焦点 | [三组出阵](reviews/2026-12-12/riders.jpg)、[小屏检查](reviews/2026-12-12/mobile-zones.jpg) |
 | 07 Acceptance | 进行中 | Chrome、iPhone 模拟器已验证；独立玩家、真机、蓝牙手柄及权利评审待补 |
 | 08 Expansion | 未到门槛 | 第一章独立验收后继续正式关卡矩阵 |
 

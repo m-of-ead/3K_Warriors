@@ -1,0 +1,13 @@
+{
+  "zip": "061dec653e449ce8f7723c1a279ea8b0f3b3c7ddcd66ad204fdd9983af68de51",
+  "delta": {
+    "flag": 2332,
+    "water": 295,
+    "beacon": 13,
+    "brazier": 379,
+    "tent": 0,
+    "road": 0
+  },
+  "controls": "Both hidden in the prologue and visible after skip",
+  "errors": []
+}

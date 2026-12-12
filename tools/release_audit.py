@@ -23,11 +23,13 @@ def inventory():
     return {p.as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
 
 def recipe(path):
+    if Path(path).stem in ('zhuo-command','zhuo-river','scene-zhuo','ground-zhuo'):
+        return 'tools/zhuo_art.py / art/prompts.json#zhuo_scroll'
     name = Path(path).stem
     if path.startswith('art/prologue/') or name=='overture':
         return 'docs/narrative/prologue/storyboard.md / tools/prologue_art.py'
     if name=='ch01-voice':
-        return 'docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py'
+        return 'docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py / tools/zhuo_coda.py'
     if name.startswith('ch01-') or name in ('overture','chapter-cast','camp-ground'):
         return 'docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py'
     if name.endswith('-march') or path.startswith('assets/') and name in ('guard','archer','elite','levy','retainer','en'):

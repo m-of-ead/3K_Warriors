@@ -136,7 +136,7 @@ img[src$="huang-stand.webp"]{filter:contrast(1.4) brightness(1.1)}.ink img[src$=
 .field-notes summary{cursor:pointer;color:#edd2a1;font-weight:700}.field-notes p{max-width:65ch}.field-notes a{color:#f2c88d}.edition-language{display:inline-flex;gap:.6em;align-items:center;margin-top:.75rem;color:#dec9a3}.edition-language select{font:inherit}
 #stroke-study{padding:.7rem 1rem;margin-bottom:1rem;background:#252721;color:#f2d6a6}#stroke-study summary{cursor:pointer;font-weight:700}.stroke-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin:.8rem 0}.stroke-controls select{font:inherit}#stroke-study canvas{width:min(100%,440px);height:auto;aspect-ratio:auto;display:block}
 
-#skip-opening{position:absolute;top:3%;right:calc(2% + 46px);background:#231b15dc;min-height:34px;padding:0 .9em;color:#f6e2bc}#skip-opening[hidden]{display:none}#battle.departing #touch,#battle.departing #fightHint{visibility:hidden}
+#skip-opening{position:absolute;top:3%;right:calc(2% + 46px);background:#231b15dc;min-height:34px;padding:0 .9em;color:#f6e2bc}#skip-opening[hidden]{display:none}#battle.departing #touch,#battle.departing #touch2,#battle.departing #fightHint{visibility:hidden}
 .chron-art,.outcome-art.duel-ending{background-image:var(--plate-art);background-size:var(--plate-size)}.map-source{font-size:.82em;color:var(--gold,#ebc16b);line-height:1.7}.map-pin{white-space:nowrap}
 .map-notes{margin:10px 0;color:#e6c898}.map-notes summary{cursor:pointer}.map-notes button{display:block;padding:5px;border:1px solid #65523b;font-size:.85em;background:#201f19;color:inherit}.chron-stamp{position:absolute;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #b52310;pointer-events:none}
 .gate-roll{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:12px 0}.gate-roll figure{text-align:center;margin:0;min-width:0}.gate-roll i{display:block;aspect-ratio:1;background:url(../assets/gate-officers.webp) 0 0/300% 200%;border:1px solid #755335}.gate-roll b,.gate-roll small{display:block;white-space:nowrap;font-size:11px;letter-spacing:0}.gate-roll small{font-size:9px}
@@ -144,3 +144,18 @@ img[src$="huang-stand.webp"]{filter:contrast(1.4) brightness(1.1)}.ink img[src$=
 .versus .mission{padding:6px 10px;border-inline-start:3px solid #d9a451;background:#332c20;cursor:pointer}
 .mission small{display:block;color:#e4d5b5}
 .versus .relief-link{display:block;margin:4px 0 0 auto;padding:4px 8px;color:#efcd91;background:transparent;border:1px solid #79664a;font:inherit;font-size:12px}
+
+dialog:has(.zhuo-report){width:min(820px,94vw);padding:20px}
+.zhuo-report p{font-size:12px;color:var(--gold)}
+.zhuo-report+div .honor{font-size:17px;margin-right:12px}
+.zhuo-report+div .honor+p{display:inline-block}
+.zhuo-report+div button{min-height:44px;padding:9px 13px;margin:6px 3px 0 0;font-size:16px}
+@media(min-width:540px){
+ dialog[open]:has(.zhuo-report){display:grid;grid-template-columns:38% 1fr;align-items:center;gap:24px}
+ .zhuo-report+div p{line-height:1.5;margin:8px 0}
+ .zhuo-report .outcome-art{margin-bottom:0}
+}
+@media(min-width:540px) and (max-height:420px){
+ dialog:has(.zhuo-report){padding:14px 18px;gap:18px}
+ .zhuo-report+div p{margin:5px 0;font-size:14px}
+}

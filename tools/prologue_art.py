@@ -30,7 +30,7 @@ def extend_paint(picture, matte, radius):
 def build():
     plates=[ImageOps.fit(Image.open(Path('art/prologue')/(name+'.webp')).convert('RGB'),SIZE,
                          method=Image.Resampling.LANCZOS) for name in KEYS]
-    atlas=Image.new('RGBA',(2880,1440))
+    atlas=Image.new('RGBA',(2880,1920))
     fx=Image.new('RGBA',SIZE)
     # Three real painted kernels, individually registered to the final positions.
     for n,(x,y) in enumerate([(483,373),(519,353),(551,372)]):
@@ -101,6 +101,9 @@ def build():
         (960,480)],(260,47,960,480),(0,960),22)
     for i,p in enumerate(plates):atlas.paste(p,((i%3)*960,(i//3)*480))
     atlas.paste(fx,(1920,480))
+    # One intact wide title plate. Keep the ochre strokes at native stage density.
+    atlas.paste(ImageOps.fit(Image.open('art/prologue/title.webp').convert('RGB'),
+                             SIZE,method=Image.Resampling.LANCZOS),(0,1440))
     atlas.save('assets/overture.webp',quality=60,method=6,alpha_quality=82)
 
 

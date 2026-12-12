@@ -825,8 +825,14 @@
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
     },
+    "art/prologue/title.webp": {
+      "sha256": "20d112b5365c12e151d35d2a8eab3c27821b995ca2a0a1210da049f18e19147c",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
+    },
     "art/prompts.json": {
-      "sha256": "1db8c0a27516cd3e55503209f41e07132a679b07cdc7d0710563f4fb5bf2491f",
+      "sha256": "5bb4def9a77ad65072a427a2c429f3bf9f3274bf2d44a45977183acbabe11d58",
       "priorBlob": "99c7569284090f96f53d3b1798fe038766e2dd22",
       "scope": "revised",
       "recipe": "art/prompts.json / project source record"
@@ -1251,11 +1257,23 @@
       "scope": "prior",
       "recipe": "art/prompts.json / project source record"
     },
+    "art/zhuo-command.webp": {
+      "sha256": "a2591f3a1c005ff080dfe49d91535050ea353c31f08634bd3ade21fa5df942f0",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "tools/zhuo_art.py / art/prompts.json#zhuo_scroll"
+    },
     "art/zhuo-layers.webp": {
       "sha256": "86c43e73037ef85885d52f84f6ff863a0482e0bbe0d227a644080e9bf9240fe7",
       "priorBlob": "ffe59addc817fa87e0a6534b30c5f9f1a74fac91",
       "scope": "prior",
       "recipe": "art/prompts.json / project source record"
+    },
+    "art/zhuo-river.webp": {
+      "sha256": "62d3894457fce73d458b3c8938ae9d26c0cc2ab2f8feeb55044325be18534e13",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "tools/zhuo_art.py / art/prompts.json#zhuo_scroll"
     },
     "art/zhuo-village.webp": {
       "sha256": "80bf1a54fde27b8211fbb832273386bd915984020e99495a77140717692298df",
@@ -1312,10 +1330,10 @@
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
     },
     "assets/ch01-voice.m4a": {
-      "sha256": "fa31b6bb05ea3d92926ad09345197bc526961dafde5c5a22d7727f2887c376d2",
+      "sha256": "77df4f98dc24c0e5bbd7a4a5df2886a6699688c7d6669177ffa1f360f0b5294d",
       "priorBlob": null,
       "scope": "new",
-      "recipe": "docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py"
+      "recipe": "docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py / tools/zhuo_coda.py"
     },
     "assets/chapter-battles.webp": {
       "sha256": "a47d8cf503868743fe492d2edeb72e9bbc958ea8ec4dd1fdaa18d0233844dbc1",
@@ -1474,10 +1492,10 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/ground-zhuo.webp": {
-      "sha256": "b6d69cc52483245120fcec795465f6160073651bc4a9a2d66eb24767f83571ed",
+      "sha256": "c6b0cc6c9ff7e04778350a3b44c68428febfd0c590c0d964529121091c2a7dda",
       "priorBlob": "50dea6f59b98dd41e445e61fd36e69fb368dee0f",
-      "scope": "prior",
-      "recipe": "tools/art.py / project master pipeline"
+      "scope": "revised",
+      "recipe": "tools/zhuo_art.py / art/prompts.json#zhuo_scroll"
     },
     "assets/ground0.webp": {
       "sha256": "58aee4ef833933c0f85568b0ab1281d09c0b58c05df6485d04199643cc6755c0",
@@ -1696,7 +1714,7 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/overture.webp": {
-      "sha256": "3e8277e386a7cf3d12eccd659c254dde688ce21a7d45a403cac55d8fd229e26f",
+      "sha256": "4f2e654ce3826bfd3f51736ac3666767454f22c3a7f618af572194b4c063f0d5",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
@@ -1750,10 +1768,10 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/scene-zhuo.webp": {
-      "sha256": "6d9914fa90ad3fc9fda866a5af3d612b26262df0853897de8443ef46a6800f97",
+      "sha256": "9e7cc54265de32b36b98d45494b8eda006db9dc72bc4fbed9fc2d6bcb1d1115c",
       "priorBlob": "af331011142fabc56a69a833ef8ec42f1960b535",
-      "scope": "prior",
-      "recipe": "tools/art.py / project master pipeline"
+      "scope": "revised",
+      "recipe": "tools/zhuo_art.py / art/prompts.json#zhuo_scroll"
     },
     "assets/scene0.webp": {
       "sha256": "335c0d6ed803a9d32cf9fa9e8adad197807c3040a6938869e61188e4fb4fc655",
@@ -2008,7 +2026,7 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "src/audio.js": {
-      "sha256": "df28ac12a160baef0f7113a4f59405fbc13824f7590673ac583856d18d608f1f",
+      "sha256": "2784c3b96b6c4791b8997e6812fc63898334317c56a69c8f830cc7c4762e8347",
       "priorBlob": "dda39c56e15f9f760b88be6d7e353da3c477871c",
       "scope": "revised",
       "recipe": "src/audio.js / synthesis"

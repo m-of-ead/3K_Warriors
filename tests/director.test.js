@@ -22,14 +22,35 @@ test('skipping challenge and epilogue preserves encounter and settles just once'
  assert.equal(g.events.filter(e=>e==='win').length,1);
 });
 
+test('the title completes on the downbeat, and clears before the moonlit camp',()=>{
+ const src=require('node:fs').readFileSync(require.resolve('../src/first-chapter'),'utf8');
+ const painter=require('node:vm').runInNewContext(src+';FirstChapter',{Director:D});
+ const plate={width:2880,height:1920};
+ for(const [time,expected] of [[17.83,0],[18.5,1],[18.75,2],[20.23,2]]){
+  let title=false,masked=false;
+  const c=new Proxy({drawImage:(im,x,y)=>{if(y===1440)title=true},clip(){masked=true},
+   createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]||(()=>{})});
+  painter.drawComic(c,{overture:plate},{index:3,local:time*60-810,t:time*60},{length:405});
+  assert.equal(title?(masked?1:2):0,expected);
+ }
+ assert.equal(D.sequences.opening[4][0],'C01');
+});
+
+test('co-op takes control without stacking both horses at the village gate',()=>{
+ const g=K.create(0,12,0,{opening:true,secondHero:2});
+ while(g.opening)K.tick(g);
+ assert.ok(g.p2.x-g.p.x>=190&&g.p.y-g.p2.y>30);
+ assert.ok(g.p.mount&&g.p2.mount);
+});
+
 test('the rising cuts from the headcloth to the gate on the drum and holds the command pose',()=>{
  const source=require('node:fs').readFileSync(require.resolve('../src/first-chapter'),'utf8');
  const painter=require('node:vm').runInNewContext(source+';FirstChapter',{Director:D});
  const atlas={width:2880,height:960};
  for(const [index,local,tile] of [[0,15,0],[1,127,1],[1,128,2],[1,300,2],[2,0,3],[3,222,4]]){
    const draws=[];
-   const c=new Proxy({drawImage:(...args)=>draws.push(args)},{get:(o,k)=>o[k]||(()=>{})});
-   painter.drawComic(c,{overture:atlas},{index,local},{length:D.sequences.opening[index][1]*60});
+   const c=new Proxy({drawImage:(...args)=>draws.push(args),createRadialGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]||(()=>{})});
+   painter.drawComic(c,{overture:atlas},{index,local,t:local+D.sequences.opening.slice(0,index).reduce((t,s)=>t+s[1]*60,0)},{length:D.sequences.opening[index][1]*60});
    assert.deepEqual(draws[0].slice(1),[tile%3*960,Math.floor(tile/3)*480,960,480,0,0,960,480]);
    for(const [,x,y,w,h,dx,dy,dw,dh] of draws){assert.equal(w,dw);assert.equal(h,dh);}
  }

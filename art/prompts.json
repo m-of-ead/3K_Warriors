@@ -344,6 +344,13 @@
     "direction": "Same adult face, armour, tunic, footwear, hand and weapon throughout. Side view facing right. Fixed-scale 4 × 2 transparent sheet. Alternating heel strike, weight acceptance, passing and forward knee swing. No cast shadow.",
     "registration": "tools/infantry_art.py records the skull, belt and load-bearing sole. Combat and walk share 1.5 atlas pixels per game unit. Crop bounds include weapons and do not define stature."
   },
+  "zhuo_scroll": {
+    "title": "art/prologue/title.webp. Original landscape title painting. Four simplified Chinese characters 斗武三国 in torn gold strokes over a vermilion sun. Black ridges, distant yellow standards and ink cloud. No faces, English text, UI or secondary lettering.",
+    "river": "art/zhuo-river.webp. Wide ink and ochre side view in the existing Zhuo village style. Harvest fields and abandoned cart, willow, timber crossing over a reflecting stream, a single signal watch and palisade. Keep the front road clear. Read from left to right, no mirrored gates.",
+    "command": "art/zhuo-command.webp. Continue the river painting into a large ochre field pavilion, lateral staging, stakes, smaller tents, drum, fire bowls, yellow cloth and smoke. Violet evening storm over the ridge. No symbols, no extra figures.",
+    "reference": "Original game village and new river plate. VR-granary-tower for structure and roof silhouette, VR-ram-pen for the low fence around the yard, VR-leitai-procession for staggered ranks. Neither the reconstructed site nor its colour and lights are documentary evidence. No museum image pixels are in the atlases.",
+    "assembly": ["tools/zhuo_art.py", "tools/prologue_art.py", "src/first-chapter.js", "src/render.js"]
+  },
   "zhuo_director_revision": {
     "reference": "references/historical-reference/visual-atlas/chapter-01.md",
     "camp": "ch01-camp. Match the original ritual master, seated followers and Eastern Han figurine poses. A dense, layered congregation with a clear seat for Zhang Jiao, warm firelight and cold night air.",

@@ -52,15 +52,8 @@ def speak(engine,text,sid,speed):
     return data[max(0,edges[0]-round(rate*.03)):edges[-1]+round(rate*.085)],rate
 
 
-def render(folder, encoder, engine, cues, voices, library=LIBRARY):
-    span=TITLE_END+RING_OUT
-    t_all=np.arange(round(RATE*span))/RATE
-    music=np.zeros((len(t_all),2))
-    effects=np.zeros_like(music)
-    narrator=np.zeros_like(music)
-    duck=np.ones(len(music))
-    rng=np.random.default_rng(184)
-
+def orchestra(music, encoder, library=LIBRARY):
+    """Use the same sample attacks, pitch and panning for title and field cues."""
     @functools.lru_cache(None)
     def sample(name):
         group,filename,_=SAMPLES[name]
@@ -86,6 +79,20 @@ def render(folder, encoder, engine, cues, voices, library=LIBRARY):
         voice=np.interp(pos,np.arange(len(data)),data,right=0)
         envelope=np.minimum(1,t/attack)*np.minimum(1,(span-t)/release)
         add(music,beat*BEAT,voice*level*envelope*(.76+.24*np.sin(np.pi*t/span)),pan)
+
+    return add, note
+
+
+def render(folder, encoder, engine, cues, voices, library=LIBRARY):
+    span=TITLE_END+RING_OUT
+    t_all=np.arange(round(RATE*span))/RATE
+    music=np.zeros((len(t_all),2))
+    effects=np.zeros_like(music)
+    narrator=np.zeros_like(music)
+    duck=np.ones(len(music))
+    rng=np.random.default_rng(184)
+
+    add, note = orchestra(music, encoder, library)
 
     # Nine measures. An open-fifth question passes from cello to low horn.
     # The answering fourth, held over the rider cut, resolves in the camp.

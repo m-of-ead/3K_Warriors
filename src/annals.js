@@ -37,8 +37,8 @@ extra.forEach((s,i)=>{
 const stages=C.chapters.map(s=>({...s,map:{...s.map}})).concat(extra);
 Object.assign(stages[0],{
  captains:{2:[rival('邓茂','dao','brace:架兵拒路 quake:举斧当关|lunge:抢步压阵 quake:奋力一劈',138,'vanguard')]},
- events:['邓茂领黄巾前锋拦住田陌。','营中鼓急，程远志正召集后队。'],
- after:'前锋邓茂、主将程远志相继败阵，涿郡乡道重开。黄巾主力虽败，汉室兵乱未息。数年后，关东诸侯起兵讨董。'
+ events:['邓茂领黄巾前锋拦住田陌。','鼓声一到，黄巾后队便会驰援营栅。'],
+ after:'邓茂、程远志相继败阵。土桥通了，乡亲们得以回村。六年后，关东诸侯起兵讨董，刘关张再度并骑，直赴虎牢关。'
 });
 Object.assign(stages[1],{name:'下邳诛车胄',after:'车胄败亡，刘备复据徐州。曹军东来，刘备北投袁绍，关羽暂留曹营，兄弟自此分途。'});
 Object.assign(stages[2].map,{labelX:50,labelY:-7});Object.assign(stages[8].map,{labelX:-42,labelY:-8});

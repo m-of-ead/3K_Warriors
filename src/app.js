@@ -97,7 +97,7 @@ function select(i){
   return '<button class="pick" data-fighter="'+j+'" style="--x:'+j*20+'%" aria-label="'+[h.name,status,reason].join('，')+'" '+(can?'':'disabled')+'><span class="pick-top"><i>1P</i><span class="pick-state">'+(can?'':icon(lock.status==='未解锁'?'lock':'flag'))+status+'</span></span><span class="face"><span class="headshot" aria-hidden="true"></span></span><b>'+h.name+'</b><small>'+reason+'</small></button>';
  }).join('');
  const relief=s.event==='convoy'?'<label class="convoy mission"><input id="convoy" autofocus type="checkbox" '+(journal.wei?'':'checked')+'><span><b>西川援粮</b>　'+(journal.wei?'重温支线':'招募魏延')+'<small>在粮关击退截粮先锋，再到涪水击败张任。可取消此行。</small></span></label>':'';
- dialog('pick','<div class="versus"><button class="icon close" aria-label="关闭">×</button><div class="arc-top"><i>1P</i><strong>武将选择</strong><small>PLAYER SELECT</small></div><div class="briefing" style="--plate:url(../assets/'+s.scene+'.webp)"><small>'+s.date+'　/　'+s.place+'　·　'+s.grade+'　·　对阵 '+s.chief+'</small><h2>'+s.name+'</h2><p>'+(i===Annals.first?Locale.t('intro')+' · '+Locale.t('waiting'):s.intro)+'</p></div>'+relief+'<div class="player-slots"><button id="choose-one">1P 点将</button><button id="choose-two">＋ 2P 加入</button><button id="leave-two" aria-label="退出双人模式" hidden>退出 2P</button></div><div class="fighters">'+slots+'</div>'+(!journal.wei&&!relief?'<button class="relief-link" id="find-relief">魏延招募 · 查看西川援粮所在地 →</button>':'')+'<div class="versus-bottom"><div id="bio"></div><button id="go" class="primary" '+(relief?'':'autofocus')+'>出战 ▶</button></div></div>');
+ dialog('pick','<div class="versus"><button class="icon close" aria-label="关闭">×</button><div class="arc-top"><i>1P</i><strong>武将选择</strong><small>PLAYER SELECT</small></div><div class="briefing" style="--plate:url(../assets/'+s.scene+'.webp)"><small>'+s.date+'　/　'+s.place+'　·　'+s.grade+'　·　对阵 '+s.chief+'</small><h2>'+s.name+'</h2><p>'+(i===Annals.first?Locale.t('intro')+' '+Locale.t('stand'):s.intro)+'</p></div>'+relief+'<div class="player-slots"><button id="choose-one">1P 点将</button><button id="choose-two">＋ 2P 加入</button><button id="leave-two" aria-label="退出双人模式" hidden>退出 2P</button></div><div class="fighters">'+slots+'</div>'+(!journal.wei&&!relief?'<button class="relief-link" id="find-relief">魏延招募 · 查看西川援粮所在地 →</button>':'')+'<div class="versus-bottom"><div id="bio"></div><button id="go" class="primary" '+(relief?'':'autofocus')+'>出战 ▶</button></div></div>');
  function update(){
   const id=picking===2?chosen2:chosen,h=K.heroes[id];
   for(const b of $$('.pick')){
@@ -162,7 +162,9 @@ function syncOpening(){
 }
 function skipOpening(){
  if(!game?.opening||kind||paused)return;
- Music.silenceVoice();K.skipOpening(game);clear();syncOpening();Paint.draw(game);if(game.state!=='fight')finish();
+ K.skipOpening(game);
+ if(game.state==='won')Music.event('win');else Music.silenceVoice();
+ clear();syncOpening();Paint.draw(game);if(game.state!=='fight')finish();
 }
 $('#skip-opening').onclick=skipOpening;
 function displayParty(){
@@ -215,23 +217,30 @@ function finishStory(won){
   journal=Annals.settle(journal,i,score,h.id,game.convoyWon,game.free);if(!write('chronicle.v2',journal))toast('本次进度仅保留在内存');
   const next=Annals.recruited(journal);
   recruit=next.filter(id=>!before.includes(id)).map(id=>K.heroes.find(v=>v.id===id).name).join('、');
-  result=i===Annals.chapters.length-1?'定军凯旋':'破阵告捷';after=(game.secretWon?'雷声收歇，张角收幡退走。':'')+(i===0?Locale.t('after'):s.after);storeEntry(null);
+  result=i===Annals.chapters.length-1?'定军凯旋':'破阵告捷';after=i===0?(game.secretWon?Locale.t('retreat'):'')+Locale.t('after'):s.after;storeEntry(null);
  }
  if(won&&s.event==='convoy'){
   if(!game.convoyWon)after='张任退守雒城，大军越过涪水。';
   after+=game.convoyWon?' 魏延把粮册交到军前：「粮秣已齐，我与诸君一道西进！」':journal.wei?'':' 粮道尚待接应。可重返本回，接下西川援粮。';
  }
  const next=game.free?i:Math.min(journal.cleared,Annals.chapters.length-1),last=journal.cleared===Annals.chapters.length;
- const panel=game.secretWon?11:i;
  const image='<div class="outcome-art duel-ending" aria-hidden="true" style="'+plate(s,game.secretWon)+'"></div>';
- dialog('result',image+'<small>'+s.date+'　／　'+s.place+'</small><h2>'+result+'</h2><p>'+after+'</p>'+(won?'<strong class="honor">论功行赏</strong><p>阵前击破　'+(game.secretWon?'程远志、张角':s.chief)+'</p>':'')+'<p>'+s.grade+' · '+s.note+'</p><p>'+h.name+'　得分 '+score+'　击破 '+game.kills+'　最高连击 '+game.best+'</p>'+(won&&frontier?'<p>首通奖励 +'+s.reward+'　·　征途累计 '+journal.score+'</p>':'')+(won&&recruit?'<p class="joined">加入阵营　'+recruit+'</p>':'')+(won?'<p>'+(last?'自由挑战已开放':('下一章　'+Annals.chapters[next].name))+'</p>':'')+'<button class="primary" autofocus>'+(won?(last?'自由点将':'重新点将，进入下一章'):'重试本章')+'</button> <button class="secondary">返回大厅</button>');
+ const title='<small>'+s.date+'　／　'+s.place+'</small><h2>'+result+'</h2>';
+ const source='<p>'+s.grade+' · '+s.note+'</p>';
+ const honor=won?'<strong class="honor">论功行赏</strong><p>阵前击破　'+(game.secretWon?'程远志、张角':s.chief)+'</p>':'';
+ const record='<p>'+h.name+'　得分 '+score+'　击破 '+game.kills+'　最高连击 '+game.best+'</p>'+(won&&frontier?'<p>首通奖励 +'+s.reward+'　·　征途累计 '+journal.score+'</p>':'')+(won&&recruit?'<p class="joined">加入阵营　'+recruit+'</p>':'')+(won?'<p>'+(last?'自由挑战已开放':('下一章　'+Annals.chapters[next].name))+'</p>':'');
+ const action='<button class="primary" autofocus>'+(won?(last?'自由点将':i?'重新点将，进入下一章':'点将出征'):'重试本章')+'</button> <button class="secondary">返回大厅</button>';
+ if(i===0){
+  dialog('result','<div class="zhuo-report">'+title+image+source+'</div><div><p>'+after+'</p>'+honor+record+action+'</div>');
+  modal.scrollTop=0;
+ }else dialog('result',image+title+'<p>'+after+'</p>'+honor+source+record+action);
  $('#modal .secondary').onclick=home;
  if(won&&s.event==='convoy'&&!journal.wei){
   const retry=document.createElement('button');retry.className='secondary';retry.textContent='重返粮关 · 招募魏延';retry.onclick=()=>{home();select(s.stage)};modal.append(retry);
  }
  $('#modal .primary').onclick=()=>{if(!won){begin(hero,stage,entry,stage,{free:game.free,convoy:game.convoy,secondHero:game.p2?.hero??null});return;}
   let replay=game.free;home();free=last||replay;refreshCamp();select(Annals.stageAt(last?0:next));};
- if(!won){let b=document.createElement('button');b.className='secondary';b.textContent=game.reserves?'余命再起 ×'+game.reserves:'原地续战';b.onclick=()=>{K.resume(game);unpause();};modal.append(b);}
+ if(!won){let b=document.createElement('button');b.className='secondary';b.textContent=game.reserves?'余命再起 ×'+game.reserves:'原地续战';b.onclick=()=>{K.resume(game);unpause();};(i?modal:modal.lastElementChild).append(b);}
 }
 function back(){if(loading)return;if(kind==='pause')unpause();else if(kind==='result'||kind==='error')home();else if(kind)close();else if(game)pause();else show('lobby')}
 modal.oncancel=e=>{e.preventDefault();back()};$('#pause').onclick=pause;
