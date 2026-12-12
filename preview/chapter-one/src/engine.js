@@ -41,7 +41,7 @@ function create(hero=0,stage=0,score=0,options={}){
   const place=(id,j,dx,y)=>g.items.push({id,x:chapter.origins[j]+dx,y});
   if(chapter.event==='horse')place('horse',2,410,370);
   if(chapter.event==='fire')place('torch',g.last,130,400);
-  place('drum',1,390,375);
+  place(stage===story.first?'cache':'drum',1,390,375);
  }
  if(Number.isInteger(options.secondHero)&&heroes[options.secondHero])join(g,options.secondHero);
  g.directed=stage===story.first&&(!!options.opening||!!options.narrative);
@@ -53,6 +53,7 @@ function join(g,hero){
  if(g.p2||!Number.isInteger(hero)||!heroes[hero]||g.p.hero===hero||g.state!=='fight')return false;
  const p=fighter(hero,g.stage,g.p.equipment,2);
  p.x=clamp(g.p.x+45,g.cam+50,g.cam+880);p.y=clamp(g.p.y-22,297,440);p.face=g.p.face;p.inv=60;
+ if(g.stage===story.first&&!g.t){g.p.x=168;p.x=368;p.y=337;}
  g.p2=p;g.controls2={prev:{},pending:{}};return true;
 }
 function party(g){return g.p2?[g.p,g.p2]:[g.p];}
@@ -74,10 +75,26 @@ function spawn(g,reinforcement=false){
  g.enemies=(reinforcement?s.backup:s.waves)[g.zone].map((id,i)=>createEnemy(id,i,left,reinforcement,g.stage));
  if(!s.scene)return;
  for(const e of g.enemies)e.big=false;
+ if(g.stage===story.first){
+  if(g.zone===3){
+   // The relief force meets the column from the far bank.
+   if(reinforcement)g.enemies[0].x=left+700;
+   else g.bridge=left+54;
+  }
+  if(g.zone===4&&!reinforcement){
+   const drum={id:'drum',x:left+697,y:407};
+   g.items.push(drum);
+   g.beacon={drum,time:420,state:'watching'};
+  }
+ }
  if(g.zone===g.last&&!reinforcement){
   const boss=g.enemies[0];boss.big=boss.command=true;boss.mount=650;boss.look=s.opener?'admiral':s.officer;boss.portrait=s.opener?5:s.portrait;boss.title=s.opener||s.chief;boss.escape=!!s.opener;boss.script=s.plan?.split('|');
   boss.hp=boss.max=s.trait==='drums'?230:320+14*s.number;boss.cd=16;boss.trait=s.trait;boss.resolve=s.resolve;boss.panel=s.panel;
   if(s.trait==='drums')boss.beat=0;
+  if(g.beacon?.state==='silenced'){
+   g.enemies.length=1;
+   boss.called=1;
+  }
  }
  if(!reinforcement){
   for(const [j,r] of (s.captains?.[g.zone]||[]).entries()){
@@ -171,7 +188,10 @@ function strike(g,e,a,p=g.p){
  }
  e.hp=Math.max(0,e.hp-damage);if(p.classic&&a.type==='special'&&!a.paid){p.hp=Math.max(1,p.hp-7);a.paid=true;}
  if(e.thunder&&thunderThreshold(g,e))return;
- if(!e.escape&&e.mount&&e.hp<e.max*.58){e.mount=0;g.items.push({id:'horse',x:e.x,y:e.y,face:e.face});e.attack=null;}
+ if(!e.escape&&e.mount&&e.hp<e.max*.58){
+  e.mount=0;g.items.push({id:'horse',x:e.x,y:e.y,face:e.face});e.attack=null;
+  if(g.stage===story.first&&Math.abs(e.x-p.x)<68)e.push=(sign(e.x-p.x)||-e.face)*12;
+ }
  if(e.attack?.mode==='counter'&&a.type!=='fire'&&(p.x-e.x)*e.face>0&&e.attack.t<e.attack.startup-3){
   e.attack.t=e.attack.startup-3;fx(g,e.x,e.y-132,'回锋','word');
  }
@@ -379,7 +399,7 @@ function command(g,e,p){
   announce(g,'前后军隔绝','落石将至，换道避开山口。');
  }
  if(!e.attack){
-  if(e.phase===1&&e.hp<=e.max*.55){e.phase=2;e.cd=0;fx(g,e.x,e.y-148,'变阵','word');}
+  if(e.phase===1&&e.hp<=e.max*.55){e.phase=2;e.cd=0;if(g.stage!==story.first)fx(g,e.x,e.y-148,'变阵','word');}
   e.face=sign(dx)||e.face;
   let a=duel.next(e),range=a.reach+a.step*a.active*.8;
   if(!e.cd&&Math.abs(dx)<range&&Math.abs(dy)<(a.mode==='flank'?68:16)){
@@ -464,6 +484,43 @@ function enemy(g,e){if(e.retreat){e.walk=5;e.stride=(e.stride||0)+5;e.x+=6;e.ret
  else walk(e,x,y,speed);
 }
 function announce(g,title,line){g.moment={title,line,until:g.t+150};g.events.push('challenge');}
+function zhuoRoad(g){
+ // Loose mounts clear the fighting lane. A player's own horse waits at
+ // the roadside for remounting; the two party slots have separate posts.
+ for(const h of g.items){
+  if(h.id!=='horse'||h.parked)continue;
+  if(h.wait==null){
+   h.wait=h.fromPlayer?75:10;
+   const origin=stages[g.stage].origins[g.zone];
+   h.stop=h.fromPlayer?origin+(h.slot===2?835:120):g.endX+1260;
+  }
+  if(h.wait){h.wait--;continue;}
+  const dx=h.stop-h.x,dy=302-h.y;
+  if(Math.abs(dx)<4&&Math.abs(dy)<2){
+   h.parked=true;h.walk=false;
+  }else{
+   if(Math.abs(dx)>2)h.face=sign(dx);
+   const step=h.fromPlayer?2.7:5.4;
+   h.x+=clamp(dx,-step,step);h.y+=clamp(dy,-1.75,1.75);
+   h.walk=true;h.stride=(h.stride||0)+step;
+   if(!h.fromPlayer&&h.x>g.cam+1130)h.used=true;
+  }
+ }
+ if(g.bridge!=null&&g.zone<=4){
+  g.blocked=g.zone===3&&g.enemies.some(e=>e.hp&&Math.abs(e.x-g.bridge)<156);
+  if(!g.blocked)g.bridge+=2.8;
+ }
+ const b=g.beacon;
+ if(g.zone!==4||b?.state!=='watching')return;
+ // Both normal strikes and arrows convert the same drum into a collectible.
+ if(b.drum.id!=='drum'){
+  b.state='silenced';g.score+=200;
+  fx(g,b.drum.x,b.drum.y-70,'断援 +200','word');
+ }else if(!--b.time){
+  b.state='raised';g.events.push('challenge');
+  fx(g,b.drum.x,b.drum.y-70,'鼓声传入营中','word');
+ }
+}
 function successor(g,id,title,portrait,health,pattern){
  const s=stages[g.stage],e=createEnemy(id,0,s.origins[g.zone],false,g.stage);
  e.i=Math.max(0,...g.enemies.map(unit=>unit.i))+1;
@@ -501,7 +558,7 @@ function skipOpening(g){
  if(!scene)return;
  g.opening=null;
  if(scene.kind==='ending'){g.state='won';g.events.push('win');return;}
- if(scene.kind==='challenge')return;
+ if(scene.kind==='challenge'){g.challengeTime=scene.t;return;}
  g.cam=0;if(!g.enemies.length)spawn(g);g.shownOpening=true;
 }
 function tick(g,input={},second={}){
@@ -590,8 +647,31 @@ function tick(g,input={},second={}){
    const safe=g.gate.time<=600&&g.gate.risk<90;g.score+=safe?160:60;announce(g,'后车过关　'+g.escorted+' / 5',safe?'开道迅捷，家眷安行。':'守卒已退，后车跟上。');
   }
  }
- if(g.locked&&!g.rearguard&&!g.secretDue&&g.enemies.every(e=>!e.hp&&!e.dead)){if(s.backup[g.zone]?.length&&!g.relief){spawn(g,true);return;}g.locked=false;g.shots=[];if(g.zone===g.last){g.score+=live.reduce((sum,p)=>sum+p.hp*5,0);if(g.directed)g.opening=director.start('ending');else {g.state='won';g.events.push('win');}}else if(g.stage===story.first&&g.zone===0){g.frontRouted=g.t;announce(g,'程远志拨马还营','邓茂！拦住他们！');}else if(g.stage===story.first&&g.zone===2){announce(g,'邓茂败阵','前锋已散，趁势直取黄巾营栅。');}}
- if(!g.locked&&g.zone<g.last&&live.every(p=>p.hp===0||p.x>=next+280)){g.zone++;spawn(g);if(g.directed&&g.zone===g.last)g.opening=director.start("challenge");}
+ if(g.stage===story.first)zhuoRoad(g);
+ if(g.locked&&!g.rearguard&&!g.secretDue&&g.enemies.every(e=>!e.hp&&!e.dead)){
+  if(s.backup[g.zone]?.length&&!g.relief){spawn(g,true);return;}
+  g.shots=[];
+  // Let the last pair clear the bridge before opening the way to the beacon.
+  if(g.zone!==3||g.bridge==null||g.bridge>=left+694)g.locked=false;
+  if(g.zone===g.last){
+   g.score+=live.reduce((sum,p)=>sum+p.hp*5,0);
+   if(g.directed)g.opening=director.start('ending');
+   else {g.state='won';g.events.push('win');}
+  }else if(g.stage===story.first&&g.zone===0){
+   g.frontRouted=g.t;announce(g,'程远志拨马还营','邓茂！拦住他们！');
+  }else if(g.stage===story.first&&g.zone===2){
+   announce(g,'邓茂败阵','刘备：「前面是土桥，替后军开路！」');
+  }
+ }
+ if(!g.locked&&g.zone<g.last&&live.every(p=>p.hp===0||p.x>=next+280)){
+  if(g.beacon?.state==='watching')g.beacon.state='raised';
+  if(g.stage===story.first)g.moment=null;
+  g.zone++;spawn(g);
+  if(g.directed&&g.zone===g.last){
+   // Cut to the palisade before freezing the battle, even after a mounted dash.
+   g.cam=g.endX;g.opening=director.start('challenge');return;
+  }
+ }
  let origin=s.origins[g.zone];
  // A small tracking range within each sealed arena keeps the planes moving during combat.
  let bias=g.zone===g.last?700:220;

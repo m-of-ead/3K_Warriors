@@ -2,6 +2,51 @@ const ChapterCast={"master-rest":{"crop":[0,0,431,437],"width":246.09,"height":2
 
 // First chapter artwork is loaded only on the Zhuo battlefield.
 const FirstChapter = (() => {
+  // The woodcut advances from the riders' trailing cloaks in three dry passes.
+  // The lettering is on the plate, so the brush never depends on a device font.
+  function imprint(c,atlas,t){
+    const step=Director.ease((t-4.42)/.83);
+    if(!step)return;
+    c.save();
+    if(step<1){
+      c.beginPath();c.moveTo(-10,-10);
+      for(let y=-8;y<=490;y+=2){
+        const band=Math.floor((y+35)/175);
+        const bristle=31*Math.sin(81*y)+13*Math.sin(7*y)+16*Math.sin(y/6);
+        c.lineTo(1570*step-270+(y%175)*.72-102*band+bristle,y);
+      }
+      c.lineTo(-10,490);c.clip();
+    }
+    c.drawImage(atlas,0,1440,960,480,0,0,960,480);
+    // Light catches the gold on the downbeat, then dies away before the chant.
+    const x=(t-5.03)*1120;
+    c.globalCompositeOperation='overlay';
+    const sweep=c.createLinearGradient(x-128,0,x+92,76);
+    sweep.addColorStop(0,'#ffd57500');sweep.addColorStop(.53,'#fff1acbb');sweep.addColorStop(1,'#ffd57500');
+    c.fillStyle=sweep;c.fillRect(0,0,960,480);
+    c.globalCompositeOperation='source-over';
+    c.globalAlpha=.82*Director.ease((t-6.38)/.4);
+    c.fillStyle='#080e1d';c.fillRect(0,0,960,480);c.restore();
+  }
+  function glow(c,x,y,r,color,alpha){
+    c.save();c.globalAlpha=alpha;
+    const lamp=c.createRadialGradient(x,y,1,x,y,r);
+    lamp.addColorStop(0,color);lamp.addColorStop(1,color+'00');
+    c.fillStyle=lamp;c.fillRect(x-r,y-r,r*2,r*2);c.restore();
+  }
+  // A flock lifts off the fields to the west of the advance. At this
+  // distance a bird occupies only two tapered brush marks against the sky.
+  function birds(c,x,y,t){
+    c.save();c.fillStyle='#30211bc7';
+    for(const [i,dx] of [0,22,37,51,64].entries()){
+      const beat=Math.sin(t*12-i*3.8),lift=beat*4;
+      c.save();c.translate(x+dx,y+[0,-8,7,-5,2][i]+3*Math.sin(i+t*3));
+      c.scale(1-i*.08,1-i*.08);c.beginPath();
+      c.moveTo(-7,lift);c.quadraticCurveTo(-3,-2,0,0);c.quadraticCurveTo(3,-1,6,lift);
+      c.quadraticCurveTo(3,.5,0,2);c.quadraticCurveTo(-3,0,-7,lift);c.fill();c.restore();
+    }
+    c.restore();
+  }
   function drawComic(c,art,scene,shot) {
     const atlas=art.overture;
     const t=scene.local/60;
@@ -17,16 +62,17 @@ const FirstChapter = (() => {
     // Push into the kernels; follow the knot up to its owner; widen to the gate.
     // All camera axes share ONE optical scale. Each moving object has its own plane.
     const views=[
-      [1.035,1.19,500,354], [1.23,1.10,525,147], [1.29,1.026,765,155],
-      [1.23,1.032,330,392], [1.47,1.07,75,218]
+      [1.025,1.32,508,333], [1.32,1.085,545,148], [1.45,1.035,135,200],
+      [1.155,1.04,330,378], [1.51,1.055,76,121]
     ];
     const [from,to,cx,cy]=views[index];
     const u=index===1?Director.ease(t/2.13):index===2?Director.ease((t-2.13)/(shot.length/60-2.13)):progress;
-    const zoom=from+(to-from)*u;
+    const zoom=from+(to-from)*(index===4?Director.ease(t/3.92):u);
     c.save();
     // Start the last shot on refugees at the verge. Pan along the three mounts
     // before revealing the rider looking back at them. Keep the horizon level.
-    const focusX=index===4?cx+625*Director.ease(t/4.35):cx;
+    const focusX=index===4?cx+645*Director.ease(t/3.42):
+      index===2?cx+665*Director.ease((t-2.38)/1.89):index===3?cx+345*u:cx;
     c.translate(focusX,cy);c.scale(zoom,zoom);c.translate(-focusX,-cy);
     c.drawImage(atlas,index%3*960,Math.floor(index/3)*480,960,480,0,0,960,480);
     if(index===0) {
@@ -38,7 +84,14 @@ const FirstChapter = (() => {
           elapsed<.14?6*Math.sin(Math.PI*elapsed/.14):0;
         cel(350+i*30,185,28,18,x-14,y-9-lift);
       });
-      if(t<.13){c.fillStyle='rgba(22,14,10,'+(1-t/.13)+')';c.fillRect(0,0,960,480);}
+      // Only chaff in the shaft of light above the bottom of the measure.
+      glow(c,533,355,115,'#ffdc82',.10+.13*u);
+      for(let i=0;i<19;i++){
+        const h=(43*i+t*(16+i%7))%238;
+        c.fillStyle='rgba(255,223,165,'+.64*Math.sin(h*Math.PI/238)+')';
+        c.fillRect(704-.77*h+34*Math.sin(97*i+t),109+h,1.8,1.1);
+      }
+      if(t<.48){c.fillStyle='rgba(14,10,9,'+(1-Director.ease(t/.48))+')';c.fillRect(0,0,960,480);}
     } else if(index===1) {
       c.save();c.translate(232,126);
       c.rotate(.035*Math.sin(3.4*t)-.027*Math.sin(1.8*t));
@@ -54,22 +107,26 @@ const FirstChapter = (() => {
       const strike=Math.max(0,Math.cos(2*Math.PI*phase))**5;
       c.save();c.translate(104,322);c.rotate(-.10+.28*strike);
       layer(2190,0,58,71,-46,-62);c.restore();
+      glow(c,375+95*u,202,158,'#ffd790',.17);
+      birds(c,521-47*(t-2.13),80-28*u,wind);
     } else if(index===3) {
       // Foreground timber, poster and the reader stay registered with each other.
-      layer(960,0,960,480,-5.5*(1-u),1.5*(1-u));
+      layer(960,0,960,480,-8*u,1.5*(1-u));
     } else if(index===4) {
       const stride=wind*2*Math.PI/.75;
       // Whole horse and rider move together in the foreground. The bough passes
       // in the opposite direction while the refugees remain on the road behind.
-      const dx=-5+15*u,dy=-2.1*(1-Math.cos(stride));
+      const pass=Director.ease(t/4.47);
+      const dx=-12+24*pass,dy=-2.1*(1-Math.cos(stride));
       layer(0,0,700,433,260+dx,47+dy);
       for(let x=0;x<192;x+=4){
         const sag=3.8*Math.sin(Math.PI*x/192)*Math.sin(stride-.45);
         layer(2250+x,0,4,34,762+x+dx,303+dy+sag);
       }
-      cel(0,0,730,178,-18*u,-3*u);
+      cel(0,0,730,178,-47*pass,-7*pass);
     }
     c.restore();
+    if(index===4)imprint(c,atlas,t);
   }
   function comicCaption(c,drawText,scene) {
     const t=scene.t/60;
@@ -79,24 +136,29 @@ const FirstChapter = (() => {
     if(!line)return;
     // A single location inscription opens the sequence; the subsequent shots
     // share a subtitle track, including the voice that anticipates the gate.
-    const width=Math.min(554,line.length*25+76);
-    const shade=c.createLinearGradient(0,0,width,0);
-    shade.addColorStop(0,'#21170deb');shade.addColorStop(.84,'#21170de6');shade.addColorStop(1,'#21170d00');
-    c.fillStyle=shade;c.fillRect(0,409,width,53);
-    drawText(line,24,444,24,'#fff2d5');
-    if(t<3.8){c.fillStyle='#22180ed9';c.fillRect(26,24,182,34);drawText('光和七年　·　汉末',39,47,16,'#eed19d');}
+    c.save();
+    // Keep the farewell at the gate and the bowl visible above the lettering.
+    const gate=scene.index===2;
+    const shade=c.createLinearGradient(0,384,0,480);
+    shade.addColorStop(0,'#140e0a00');shade.addColorStop(.72,'#110b07b8');shade.addColorStop(1,'#100a07ed');
+    c.fillStyle=shade;c.fillRect(0,384,960,96);
+    c.globalAlpha=Math.min(Director.ease((t-.2)/.17),1-Director.ease((t-20)/.25));
+    c.shadowOffsetY=2;
+    drawText(line,gate?40:480,451,25,'#fff1cf',gate?'left':'center');
+    if(t<3.8){
+      c.globalAlpha*=1-Director.ease((t-3.21)/.59);
+      c.fillStyle='#b13f23';c.fillRect(39,31,4,25);
+      drawText('汉 末　光 和 七 年',54,51,19,'#ffe0a0');
+    }
+    c.restore();
   }
   function caption(c,drawText,shot) {
     const shade=c.createLinearGradient(0,370,0,480);
     shade.addColorStop(0,'#170f0900');shade.addColorStop(.48,'#170e0bbe');shade.addColorStop(1,'#120c0af5');
     c.fillStyle=shade;c.fillRect(0,370,960,110);
-    drawText(shot.speaker,39,421,15,'#efbd70');
-    drawText(shot.line,38,456,25,'#fff2d5');
-  }
-  function stamp(c,drawText,id,title){
-    c.fillStyle='#211712d9';c.fillRect(26,23,200,35);
-    c.fillStyle='#9d3c26';c.fillRect(26,23,4,35);
-    drawText(title,40,47,17,'#f1dcab');
+    c.fillStyle='#bf482f';c.fillRect(37,404,4,18);
+    drawText(shot.speaker,51,419,17,'#efbd70');
+    drawText(shot.line,36,455,25,'#fff2d5');
   }
   function cast(c,art,key,x,y,scale=1,face=1) {
     const m=ChapterCast[key];
@@ -122,7 +184,14 @@ const FirstChapter = (() => {
     const s=1.005+.025*Director.ease(t/180);
     c.save();c.translate(480,268);c.scale(s,s);c.translate(-480,-268);
     backdrop(c,art,0);
+    glow(c,642,74,94,'#fce6bc',.18);
+    for(const x of [343,384,561,611,674]){
+      const flame=.5+.26*Math.sin(t*.27+x)+.17*Math.cos(t*.69+x);
+      glow(c,x,169,17+14*flame,'#ff9030',.48*flame);
+      glow(c,x,168-flame*3,7,'#fff49e',flame);
+    }
     cast(c,art,t<92?'master-rest':'master-awake',480,348,1.06);
+    glow(c,325,339,62,'#ffa449',.21+.06*Math.sin(t*.19));
     c.lineWidth=2;
     for(let i=0;i<3;i++){
       c.strokeStyle='rgba(226,213,176,'+(.18-i*.039)+')';c.beginPath();
@@ -130,8 +199,9 @@ const FirstChapter = (() => {
       c.stroke();
     }
     c.restore();
+    if(t<23){c.fillStyle='rgba(8,14,29,'+(.82*(1-Director.ease(t/23)))+')';c.fillRect(0,0,960,480);}
   }
-  return {drawComic,comicCaption,caption,stamp,cast,camp,backdrop,uniform};
+  return {drawComic,comicCaption,caption,cast,camp,backdrop,uniform,glow,birds};
 })();
 
 const Paint=(()=>{
@@ -173,15 +243,18 @@ function shadow(x,y,rx,ry){
  grad.addColorStop(0,'#160c05a8');grad.addColorStop(.57,'#1b10096a');grad.addColorStop(1,'#24160a00');
  c.fillStyle=grad;c.beginPath();c.arc(0,0,1,0,Math.PI*2);c.fill();c.restore();
 }
-function actor(g,o){
- let p=g.p===o||g.p2===o,x=StageArt.project(o.x,g.cam),y=o.y-o.z-(o.arc||0),a=o.attack;
+function actor(g,o,p=g.p===o||g.p2===o){
+ let x=StageArt.project(o.x,g.cam),y=o.y-o.z-(o.arc||0),a=o.attack;
  let parts=StageArt.plan(o,p&&g.state==='won');
  let top=parts.at(-1),meta=Poses.frames[top.id][top.i];
  let faceY=top.y+meta.origin[1]+(meta.face?.[1]||0)-21;
  c.save();
  if(!p&&!o.hp)c.globalAlpha=o.dead/32;
  shadow(x,o.y,o.mount?94:55,o.mount?10:8);
- if(!p&&a&&a.t<=a.startup){c.strokeStyle='#f34824';c.lineWidth=3;c.beginPath();c.ellipse(x,o.y,34,6,0,0,Math.PI*2);c.stroke();text(a.label||'!',x,y+faceY,17,'#ffdf7c','center');}
+ if(!p&&a&&a.t<=a.startup){
+  c.strokeStyle='#f34824';c.lineWidth=3;c.beginPath();c.ellipse(x,o.y,34,6,0,0,Math.PI*2);c.stroke();
+  if(!o.command||g.stage!==Chronicle.first)text(a.label||'!',x,y+faceY,17,'#ffdf7c','center');
+ }
  if(o.command&&a&&a.mode!=='thunder'&&a.t<=a.startup){
   let w=a.reach+a.active*a.step,back=a.all?a.reach:0;
   c.save();c.translate(x,o.y);c.scale(o.face,1);c.fillStyle='#ff3e191f';
@@ -224,7 +297,9 @@ function actor(g,o){
  if(o.command&&Duel.exposed(o))text('隙',x,y+faceY,14,gold,'center');
  c.restore();
  if(p&&(g.t<120||g.p2))text((o.slot||1)+'P ▾',x,y+faceY,13,o.slot===2?'#96e6ff':gold,'center');
- if(!p&&o.hp&&o.hp<o.max){rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');}
+ if(!p&&o.hp&&o.hp<o.max&&!(g.stage===Chronicle.first&&o.command)){
+  rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');
+ }
 }
 function villageImage(m,x,y){
  c.drawImage(art['village-props'],...m.crop,x,y,m.crop[2]/m.density,m.crop[3]/m.density);
@@ -267,7 +342,9 @@ function extra(g,id,x,y,face,t,opts={}){
    StageArt.paint(c,art,[horse,seated],0,-floor,face,o.portrait,o.title);
   }
  }else{
-  shadow(0,1,34,4);StageArt.paint(c,art,StageArt.plan(o),0,0,face,o.portrait,o.title);
+  const pose=StageArt.plan(o);
+  shadow(0,1,34,4);StageArt.paint(c,art,pose,0,0,face,o.portrait,o.title);
+  if(o.yellow)FirstChapter.uniform(c,art,pose[0],0,0,face);
  }
  c.restore();
 }
@@ -299,10 +376,13 @@ function brothers(g,t,id){
  const progress=id==='C05'?Director.ease(t/119):0;
  const entry=-84*(1-enter),travel=84*enter;
  // All three halt on the same stretch of road, with room to see the hooves.
- extra(g,'liu',-303+entry,363,1,t,{walk:enter<.998,point:enter>.80,stride:travel,scale:.94});
- const party=K.party(g),cast=[...new Set(['guan','zhang',...party.map(q=>q.id)])];
- for(const [index,name] of cast.entries()){
-  const selected=party.find(q=>q.id===name),home=[-35,195,335,445][index],ground=375+index*12;
+ extra(g,'liu',-416+entry,350,1,t,{walk:enter<.998,point:enter>.80,stride:travel,scale:.94});
+ // The volunteer chosen by the player already rides in front at the halt.
+ // Do not drive through the other mount to get into position at the cut.
+ const party=K.party(g),cast=party.length===2?party.map(p=>p.id):[party[0].id==='guan'?'zhang':'guan',party[0].id];
+ for(const index of party.length===2?[1,0]:[0,1]){
+  const name=cast[index],selected=party.find(q=>q.id===name);
+  const home=index?108:-154,ground=party.length===2?(index?337:382):370+index*19;
   const goal=selected?selected.x:home;
   extra(g,name,home+entry+(goal-home)*progress,ground+(selected?selected.y-ground:0)*progress,1,t,
    {mount:650,walk:enter<.998||progress>0&&progress<1&&!!selected,stride:travel+Math.abs(goal-home)*progress,scale:(.96+Math.min(index*.015,.04))*(1-progress)+progress});
@@ -314,6 +394,11 @@ function aftermath(g,scene){
  const close=late?Director.ease(scene.local/88):0;
  c.save();c.translate(280,355);c.scale(1+close*.13,1+close*.13);c.translate(-280,-355);
  FirstChapter.backdrop(c,art,1);
+ FirstChapter.birds(c,183+scene.t*.54,117-39*Director.ease(scene.t/400),scene.t/60);
+ for(let i=0;i<9;i++){
+  const f=(scene.t/260+i/9)%1;
+  FirstChapter.glow(c,551+f*44,220-f*55,11+12*f,'#eed6b2',.12*(1-f));
+ }
  FirstChapter.cast(c,art,'fallen-colours',115,356,.86);
  // A villager supports a neighbour at the roadside until the troops clear a path.
  shadow(541,324,42,4);FirstChapter.cast(c,art,'villagers-aid',541,324,.74);
@@ -331,17 +416,43 @@ function departure(g,s){
   FirstChapter.comicCaption(c,text,scene);return;
 
  }else if(id==='C01'){
-  FirstChapter.camp(c,art,t);FirstChapter.stamp(c,text,id,'异地　·　黄巾军帐');
+  FirstChapter.camp(c,art,t);
  }else if(id==='B05'){
-  for(const o of [...g.enemies,...K.party(g)].sort((a,b)=>a.y-b.y))actor(g,o);
+  // Start on the commander. Open to the two sides on the last phrase,
+  // arriving at the simulation's actual positions before handing over.
+  const open=Director.ease((t-67)/137);
+  const party=K.party(g).filter(o=>o.hp>0);
+  for(const o of [...g.enemies,...party].sort((a,b)=>a.y-b.y)){
+   const index=party.indexOf(o);
+   if(index<0){actor(g,o);continue;}
+   const x=g.cam+(party.length===1?260:180+index*193);
+   const y=party.length===1?368:338+index*49;
+   const distance=Math.hypot(o.x-x,o.y-y);
+   actor(g,{...o,x:x+(o.x-x)*open,y:y+(o.y-y)*open,
+    walk:open>0&&open<1&&distance>18,stride:distance*open,attack:null,face:1},true);
+  }
+  c.restore();
  }else if(scene.kind==='ending'){
   aftermath(g,scene);
  }else{
   if(id==='C02'||id==='C03'){
    skirmish(g,scene.t);extra(g,'yan',1980,390,-1,t,{title:'程远志',mount:650,portrait:0});
   }
-  if(id==='C03'||id==='C04')for(const o of [...scene.people].sort((a,b)=>a.y-b.y))passerby({...o,x:o.x+270-g.cam*.36});
-  if(id==='C04'||id==='C05')brothers(g,t,id);
+  // Village.frame already culls on the left edge in screen coordinates.
+  // A second camera offset used to make the last carrier vanish mid-road.
+  if(id==='C03'||id==='C04'){
+   const people=[...scene.people].sort((a,b)=>a.y-b.y);
+   for(const o of people)if(id==='C03'||o.y<350)passerby(o);
+   if(id==='C04'){
+    brothers(g,t,id);
+    for(const o of people)if(o.y>=350)passerby(o);
+   }
+  }
+  if(id==='C05'){
+   // The same rear ranks are already visible when the first input is read.
+   roadParty(g,t+2*93-shot.length);
+   brothers(g,t,id);
+  }
   if(id==='C05')for(const e of g.enemies){c.save();c.translate(100*(1-Director.ease(t/119)),0);actor(g,e);c.restore();}
   village(g,'near');
  }
@@ -349,8 +460,16 @@ function departure(g,s){
 }
 function prop(g,o){
 let x=StageArt.project(o.x,g.cam);if(x< -140||x>1100)return;
- if(o.id==='horse'){shadow(x,o.y,94,10);StageArt.paint(c,art,StageArt.mounted(0),x,o.y,o.face||1);
- if(Math.abs(g.p.x-o.x)<75&&!g.p.mount)text(g.p.equipment&&(!g.p.armed||g.p.hp<=g.p.max*K.equipmentRules.unseat)?'伤重难骑':'A · 上马',x,o.y-165,12,gold,'center');return;}
+ if(o.id==='horse'){
+  const frame=o.walk?1+Math.floor(o.stride/16)%4:0,horse=StageArt.mounted(frame);
+  shadow(x,o.y,94,10);StageArt.paint(c,art,horse,x,o.y-horse[0].y-horse[0].h,o.face||1);
+  const p=K.party(g).find(p=>p.hp&&!p.mount&&Math.abs(p.x-o.x)<57&&Math.abs(p.y-o.y)<36);
+  if(p&&!o.walk){
+   const canRide=!p.equipment||p.armed&&p.hp>p.max*K.equipmentRules.unseat;
+   if(canRide||g.stage!==Chronicle.first)text(canRide?'A · 上马':'伤重难骑',x,o.y-165,12,gold,'center');
+  }
+  return;
+ }
  if(o.id==='torch'){shadow(x,o.y,18,4);rect(x-4,o.y-45,8,45,'#542916');flame(x,o.y-38,34,g.t);if(g.zone===g.last)text('伏火',x,o.y-85,14,gold,'center');return;}
  if(o.hidden){text('✧',x,o.y-4,14,gold);return;}
  if(o.id==='weapon'){
@@ -382,7 +501,7 @@ const middle=[[0,-88,292,315],[1,788,291,375],[0,1540,289,280]];
 const near=[[0,-94,496,306],[1,688,499,298],[0,1295,500,328],[1,1990,500,300],[0,2480,493,285]];
 function tile(g,id,plane,y,w,h){
  const off=StageArt.project(-12,g.cam,plane);
- for(let i=Math.max(0,Math.floor((-8-off)/w));off+i*w<969;i++){
+ for(let i=Math.floor((-8-off)/w);off+i*w<969;i++){
   let left=Math.round(off+i*w);c.save();c.translate(left+(i%2?w:0),y);c.scale(i%2?-1:1,1);c.drawImage(art[id],0,0,w+1,h);c.restore();
  }
 }
@@ -398,14 +517,70 @@ function village(g,plane){
   }
   return;
  }
- const layout=[[0,135,499,132],[1,824,505,178],[2,1360,511,215],[0,2020,502,150]],stride=2500;
- const cycle=Math.floor(g.cam*StageArt.rate[plane]/stride);
- for(let j=cycle-1;j<=cycle+1;j++)for(const [i,world,y,w] of layout){
-  const x=StageArt.project(world+j*stride,g.cam,plane);
+ const layout=[[2,-512,510,195],[0,135,499,132],[1,824,505,178],[2,1360,511,215],
+               [0,2020,502,150],[2,2730,507,205],[1,3515,516,245],[1,4135,509,209],[1,5400,501,194]];
+ for(const [i,world,y,w] of layout){
+  const x=StageArt.project(world,g.cam,plane);
   if(x+w<0||x>960)continue;
   const r=Poses.frames['village-props'][i].crop,h=w*r[3]/r[2];
   c.drawImage(art['village-props'],...r,x,y-h,w,h);
  }
+}
+// Zhuo is a single continuous painting. The camera moves from the distant
+// orchard towards a close camp wall, so its parallax gradually increases.
+function zhuo(g){
+ const im=art['scene-zhuo'],cam=g.cam;
+ const left=Math.max(8,Math.min(im.width-968,120+cam*(.5+.00005*cam)));
+ const t=(g.opening?.kind==='opening'?g.opening.t-2055:g.t+(g.opening?.t||g.challengeTime||0))/60;
+ c.save();c.translate(-left,0);
+ c.drawImage(im,0,0,im.width,302,0,0,im.width,302);
+ for(const [x,y,w,h] of [[433,113,114,72],[2134,91,50,34],[2996,18,232,90]]){
+  if(x+w<left-10||x>left+970)continue;
+  for(let i=0;i<w;i+=4){
+   const u=i/w,wind=t*4.4-i*.044;
+   const rise=u*h*(.067*Math.sin(wind)+.032*Math.sin(wind*1.8-.7));
+   const span=Math.min(4,w-i);
+   c.drawImage(im,x+i,310,span,h,x+i,y+rise,span+.45,h);
+  }
+ }
+ if(left<1950&&left>540){
+  FirstChapter.glow(c,1549,102,86,'#ffce70',.13+.06*Math.sin(t*1.2));
+  // The reflection follows the current between the bridge piles.
+  for(let i=0;i<21;i++){
+   const x=1772+Math.sin(i*11+t*1.25)*(8+i*1.14);
+   rect(x,237+i*1.78,5+i%6*3,.92,'rgba(255,228,145,'+(.29+.24*Math.sin(t*3+i*1.7))+')');
+  }
+ }
+ const flock=1820-((t%26+26)%26)*78;
+ if(flock>left-90&&flock<left+980)FirstChapter.birds(c,flock,81+23*Math.sin(flock/118),t);
+ const raised=g.beacon?.state==='raised';
+ for(const [x,y,signal] of [[2069,51,true],[2717,234,false],[3257,234,false]]){
+  if(x<left-95||x>left+997)continue;
+  const heat=signal&&raised?1.45:1;
+  FirstChapter.glow(c,x,y-9,53*heat,'#ffab39',.36+.09*Math.sin(t*9+x));
+  flame(x,y,19*heat,60*t);
+  for(let i=0;i<9;i++){
+   const f=(t*.38+i/9)%1;
+   const dx=f*(28+Math.sin(f*7+t*2)*11);
+   FirstChapter.glow(c,x+dx,y-17-f*71,12+f*24,signal&&raised?'#3c241c':'#f3cea4',.18*(1-f));
+  }
+ }
+ c.restore();
+ tile(g,'ground-zhuo','ground',252,1160,236);
+ const dusk=Director.ease((cam-1000)/2300);
+ if(dusk){
+  const light=c.createLinearGradient(0,267,0,480);
+  light.addColorStop(0,'#a2381900');light.addColorStop(.45,'#9b341a44');light.addColorStop(1,'#30182677');
+  c.save();c.globalAlpha=dusk;rect(0,267,960,213,light);c.restore();
+ }
+ if(g.secretSeen){
+  const storm=g.enemies.find(o=>o.thunder),high=storm?.phase===3;
+  const overcast=c.createLinearGradient(0,0,0,480);
+  overcast.addColorStop(0,high?'#111c42dc':'#232145b0');overcast.addColorStop(1,'#1f254542');
+  rect(0,0,960,480,overcast);
+  for(const b of g.bolts)FirstChapter.glow(c,b.x-cam,110,243,'#afdcff',.2);
+ }
+ village(g,'mid');
 }
 // A handscroll is one continuous painted landscape. Travel reveals its local
 // viewpoints in order. Only the unmarked earth texture repeats beneath the actors.
@@ -418,9 +593,7 @@ function landscape(g,id){
 }
 function field(g){
  if(K.stages[g.stage].battleScene==='scene-zhuo'){
-  landscape(g,'scene-zhuo');
-  tile(g,'ground-zhuo','ground',252,1160,236);
-  village(g,'mid');return;
+  zhuo(g);return;
  }
  const stage=K.stages[g.stage],scene=stage.fields?.[g.zone]||stage.battleScene||'scene'+g.stage;
  landscape(g,scene);
@@ -476,17 +649,50 @@ function banner(title,line,y){
  rect(480-w/2,y,w,58,'#211a13eb');rect(480-w/2,y,3,58,gold);
  text(title,480,y+22,18,gold,'center');text(line,480,y+46,14,cream,'center');
 }
+function roadParty(g,phase=g.t){
+ if(g.zone===0&&!g.frontRouted){
+  skirmish(g,phase,true);
+  extra(g,'yan',850,306,-1,g.t,{title:'程远志',mount:650,portrait:0,scale:.74});
+ }
+ const elapsed=g.t-g.frontRouted;
+ if(elapsed>=0&&elapsed<480){
+  extra(g,'yan',850+elapsed*4.4,306,1,elapsed,{title:'程远志',mount:650,portrait:0,walk:4,stride:elapsed*5,scale:.74});
+  for(const [i,id] of ['levy','retainer','guard'].entries()){
+   const scale=.62+i*.06,d=elapsed*(3.65-i*.22);
+   extra(g,id,660-i*46+d,290+i*13,1,elapsed,{walk:1,scale,march:d/scale,yellow:true});
+  }
+ }
+ if(g.zone===0&&g.frontRouted||g.bridge!=null&&g.zone<=4){
+  const lead=g.zone===0?498+Math.min(146,elapsed)*1.9:g.bridge;
+  const walk=g.zone===0?elapsed<146:!g.blocked;
+  for(const [i,id] of ['levy','guard','retainer'].entries()){
+   const scale=.62+i*.05,x=lead-[156,79,0][i];
+   extra(g,id,x,290+i*13,1,g.t,{walk,scale,march:x/scale});
+  }
+ }
+}
+function roadOrder(g){
+ if(g.zone===5)return g.secretSeen?'天公将军显圣':g.beacon?.state==='silenced'?'程远志孤军迎战':'击破程远志';
+ if(g.beacon?.state==='watching')return '破鼓断援　'+Math.ceil(g.beacon.time/60)+' 秒';
+ if(g.zone===4)return g.beacon?.state==='silenced'?'援鼓已破':'鼓声入营';
+ if(!g.locked)return ['乡道已清','粮场已保','前锋已破','后军过桥'][g.zone];
+ if(g.zone===3)return g.blocked?'清开桥头':'掩护后军过桥';
+ return ['护住退路',g.relief?'击退来援':'守住存粮','破邓茂前阵'][g.zone];
+}
 function draw(g){
  let w=Math.min(1920,Math.max(960,Math.round(canvas.clientWidth*(devicePixelRatio||1)/2)*2));if(canvas.width!==w){canvas.width=w;canvas.height=w/2;}
  c.setTransform(w/960,0,0,w/960,0,0);
  let s=K.stages[g.stage],p=g.p,h=K.heroes[g.hero];c.save();
  if(g.shake>.5&&!reduced)c.translate(Math.sin(g.t*2.2)*g.shake,Math.cos(g.t)*g.shake*.5);
+ if(g.opening?.kind==='challenge'){
+  c.save();
+  const focus=1-Director.ease((g.opening.local-67)/137),s=1+(g.p2?.10:.24)*focus;
+  c.translate(614,321);c.scale(s,s);c.translate(-614,-321);
+ }
  if(!g.opening||g.opening.kind!=='ending'&&!['P01','P02','P03','P04','C01'].includes(Director.cue(g.opening,K.party(g)).id))field(g);
  if(g.opening){departure(g,s);c.restore();return;}
- if(g.stage===Chronicle.first&&g.zone===0){
-  if(!g.frontRouted){skirmish(g,g.t,true);extra(g,'yan',850,306,-1,g.t,{title:'程远志',mount:650,portrait:0,scale:.74});}
-  else if(g.t-g.frontRouted<150){const t=g.t-g.frontRouted;extra(g,'yan',850+t*3.8,306,1,t,{title:'程远志',mount:650,portrait:0,walk:4,stride:t*5,scale:.74});}
- }
+ const first=g.stage===Chronicle.first;
+ if(first)roadParty(g);
  if(g.fire?.t)for(let j=0;j<28;j++)flame(g.fire.x-g.cam-211+j*16,385+14*Math.sin(j*4),60+29*Math.cos(j*7),g.t);
  for(const e of g.enemies)if(e.storm){
   const x=e.storm.x-g.cam,y=e.storm.y;
@@ -512,8 +718,19 @@ function draw(g){
  if(g.gate&&!g.gate.passed)text('护行　'+(g.escorted||0)+' / 5',850,102,14,gold,'right');
  if(g.rearguard)text('守桥　'+Math.ceil(g.rearguard/60),850,102,14,gold,'right');
  if(s.trait==='gallop'&&g.zone>=2){rect(0,0,960,480,'#281b533e');for(let x of [65,882]){rect(x,220,4,75,'#392714');flame(x+2,217,28,g.t);}}
- const people=[...g.items,...g.enemies,...K.party(g)];
+ const people=[];
+ for(const item of g.items){
+  // An empty saddle may not cover the dismounted pair or their warning marks.
+  if(first&&item.id==='horse')prop(g,item);
+  else people.push(item);
+ }
+ people.push(...g.enemies,...K.party(g));
  for(let o of people.sort((a,b)=>a.y-b.y))if(o.hp===undefined)prop(g,o);else if(o.hp||o===p||o.dead)actor(g,o);
+ if(g.beacon?.state==='watching'){
+  const d=g.beacon.drum;
+  rect(d.x-g.cam-28,d.y-99,56,25,'#231509e0');
+  text('援鼓 ▾',d.x-g.cam,d.y-81,15,gold,'center');
+ }
  for(let q of g.shots){
   let x=q.x-g.cam,y=q.y-q.height;
   if(q.kind==='arrow'){drawArrow(x,y,q.dir,q.length,q.slope);continue;}
@@ -528,10 +745,13 @@ function draw(g){
  if(s.battleScene==='scene-zhuo')village(g,'near');
  else {let offset=Math.floor(g.cam*1.32/3200);for(let j=offset;j<=offset+1;j++)scenery(g,'near',near.map(([i,x,y,w])=>[i,x+j*3200,y,w]));}
  c.restore();let grad=c.createLinearGradient(0,0,0,115);grad.addColorStop(0,'#100f0eeb');grad.addColorStop(1,'#120e0b00');rect(0,0,960,115,grad);
- text(h.name,24,34,23);text('1P   /   '+h.en,85,31,12,gold);text(p.hp+' / '+p.max,248,33,11,cream,'right');
+ text(h.name,24,34,23);text('1P / '+h.en,83,31,h.en.length>9?10:12,gold);text(p.hp+' / '+p.max,248,33,11,cream,'right');
  rect(24,44,226,11,'#b59d71');rect(25,45,224,9,'#332822');rect(26,46,222*p.hp/p.max,7,'#d54d33');
  rect(24,61,140,5,'#3c3430');rect(24,61,140*(p.classic?1:p.qi/100),5,gold);text(p.classic?h.signature:p.qi>=50?'绝技就绪':'蓄气',175,67,10,gold);
- text('CHAPTER   '+String(s.index!=null?s.index+1:s.number).padStart(2,'0')+'    /    '+s.name,480,29,14,gold,'center');text(s.zones[g.zone]+'   ·   '+(g.zone+1)+' / '+s.zones.length,480,54,18,cream,'center');
+ const cue=first&&g.moment?.until>g.t?g.moment:null;
+ text(cue?cue.title:'CHAPTER   '+String(s.index!=null?s.index+1:s.number).padStart(2,'0')+'    /    '+s.name,480,29,14,gold,'center');
+ const order=first?roadOrder(g):(g.zone+1)+' / '+s.zones.length;
+ text(cue?cue.line:s.zones[g.zone]+'   ·   '+order,480,54,18,cream,'center');
  if(g.p2){
   const two=g.p2,who=K.heroes[two.hero],blue='#8fdcf6';
   text('2P　'+who.name,652,32,20,blue);text(two.hp+' / '+two.max,870,32,12,cream,'right');
@@ -555,9 +775,14 @@ function draw(g){
    rect(331,y-2,33,33,'#d4a330');
    c.drawImage(art['officer-faces'],j%4*128,Math.floor(j/4)*192,128,128,332,y-1,31,31);
   }
-  rect(365,y,230,22,'#181512da');text((boss.title||Route.names[boss.id])+' · '+(boss.phase===3?'叁':boss.phase===2?'贰':'壹'),373,y+15,12);rect(436,y+8,149*boss.hp/boss.max,6,'#e35b38');});
+  rect(365,y,230,22,'#181512da');text((boss.title||Route.names[boss.id])+' · '+(boss.phase===3?'叁':boss.phase===2?'贰':'壹'),373,y+15,12);rect(436,y+8,149*boss.hp/boss.max,6,'#e35b38');
+  if(first&&boss.attack&&boss.attack.t<=boss.attack.startup){
+   rect(595,y,76,22,'#672414ec');text(boss.attack.label,633,y+16,14,cream,'center');
+  }
+ });
  if(g.combo>=2){text(g.combo,26,127,38);text('连 击',29,148,13,gold);}
- if(!g.locked&&g.state==='fight'){rect(800,122,135,36,'#181712db');text('继续行军  →',816,146,18,gold);}
+ if(!g.locked&&g.state==='fight'){rect(800,122,135,36,'#181712db');text(first?'往'+s.zones[g.zone+1]+'  →':'继续行军  →',816,146,18,gold);}
+ if(first)return;
  if(g.moment&&g.moment.until>g.t){banner(g.moment.title,g.moment.line,107);}
  else if(s.scene&&g.zone===0&&g.t<180&&!g.shownOpening){
   c.globalAlpha=Math.min(1,(180-g.t)/24);banner(s.date+'　·　'+s.name,s.event==='convoy'?(g.convoy?'魏延的粮队困在栈道。先援粮关，再赴涪水。':'主队沿山道直进涪水，迎战张任。'):s.intro,107);c.globalAlpha=1;
